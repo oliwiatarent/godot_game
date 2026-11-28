@@ -8,6 +8,8 @@ extends BaseRoom
 @onready var panel = $Panel
 @onready var riddle = $SamCommunicationRiddle
 @onready var extended_door = $DoorExtended
+@onready var door_lamp = $DoorLamp
+@onready var card_drop_area = $CardDropArea
 
 var window_opened = false
 var riddle_completed = false
@@ -19,6 +21,7 @@ func _ready() -> void:
 	set_item_active(door, false)
 	riddle.riddle_closed.connect(_on_close_riddle_button_pressed)
 	EventBus.enable_objects.connect(_on_voice_connection_established)
+	EventBus.sam_door_open.connect(_on_access_card_used)
 
 
 func _on_locker_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -58,12 +61,16 @@ func _on_locker_close_button_pressed() -> void:
 
 func _on_door_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-			
-		set_item_active(panel, false)
-		extended_door.show()
-		window_opened = handle_window_operation(window_opened)
+		print("klik")
+		
+		# Otwieranie powiększonych drzwi
+		
+		#if window_opened:
+			#return
+			#
+		#set_item_active(panel, false)
+		#extended_door.show()
+		#window_opened = handle_window_operation(window_opened)
 
 
 func _on_door_close_button_pressed() -> void:
@@ -102,5 +109,16 @@ func _on_voice_connection_established():
 	
 func change_active_all(active: bool):
 	set_item_active(locker, active)
-	set_item_active(door, active)
+	#set_item_active(door, active)
 	set_item_active(panel, active)
+	
+	
+func _on_access_card_used():
+	door_lamp.texture.gradient.colors = PackedColorArray([
+		Color(0.0, 1.0, 0.0, 1.0), 
+		Color(1.0, 1.0, 1.0, 0.0)
+	])
+	door_lamp.texture.gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	
+	set_item_active(door, true)
+	set_item_active(card_drop_area, false)

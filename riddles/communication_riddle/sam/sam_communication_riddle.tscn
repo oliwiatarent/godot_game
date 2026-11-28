@@ -19,21 +19,17 @@
 shader = ExtResource("2_yjvk0")
 shader_parameter/blur_amount = 2.5
 
-[sub_resource type="Gradient" id="Gradient_0sref"]
+[sub_resource type="Gradient" id="Gradient_yjvk0"]
 offsets = PackedFloat32Array(0, 0.003012048, 1)
 colors = PackedColorArray(1, 0, 0, 1, 1, 0.1931151, 0.1931151, 1, 1, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1yu8o"]
-gradient = SubResource("Gradient_0sref")
+gradient = SubResource("Gradient_yjvk0")
 width = 100
 height = 100
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8b08o"]
-radius = 89.0
-height = 178.0
 
 [node name="SamCommunicationRiddle" type="CanvasLayer" unique_id=93982433]
 script = ExtResource("1_0sref")
@@ -125,15 +121,6 @@ scale = Vector2(0.19097221, 0.17541185)
 texture = ExtResource("10_5tf7b")
 expand_mode = 1
 
-[node name="Gradient" type="TextureRect" parent="." unique_id=1356273844]
-z_index = 2
-offset_left = 463.0
-offset_top = 596.0
-offset_right = 692.27014
-offset_bottom = 824.0
-mouse_filter = 2
-texture = SubResource("GradientTexture2D_1yu8o")
-
 [node name="ButtonOff" type="Area2D" parent="." unique_id=2043650995]
 visible = false
 z_index = 1
@@ -143,20 +130,24 @@ position = Vector2(581, 756)
 scale = Vector2(0.4376148, 0.4376148)
 texture = ExtResource("12_44a37")
 
-[node name="ButtonOnOld" type="Area2D" parent="." unique_id=481793]
-visible = false
-z_index = 1
+[node name="Gradient" type="TextureRect" parent="." unique_id=1356273844]
+z_index = 2
+offset_left = 463.0
+offset_top = 596.0
+offset_right = 692.27014
+offset_bottom = 824.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_1yu8o")
 
-[node name="Texture" type="Sprite2D" parent="ButtonOnOld" unique_id=1004193350]
-visible = false
-position = Vector2(584, 719)
-scale = Vector2(0.43832487, 0.43832487)
-texture = ExtResource("11_t68ss")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonOnOld" unique_id=1367851227]
-visible = false
-position = Vector2(579, 755)
-shape = SubResource("CapsuleShape2D_8b08o")
+[node name="ButtonOn" type="TextureButton" parent="." unique_id=1839100851]
+anchors_preset = -1
+offset_left = 472.0
+offset_top = 594.20154
+offset_right = 703.0
+offset_bottom = 840.7197
+texture_normal = ExtResource("11_t68ss")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1263722444]
 custom_maximum_size = Vector2(70, 70)
@@ -186,15 +177,4 @@ theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 fit_content = true
 
-[node name="ButtonOn" type="TextureButton" parent="." unique_id=1839100851]
-anchors_preset = -1
-offset_left = 472.0
-offset_top = 594.20154
-offset_right = 703.0
-offset_bottom = 840.7197
-texture_normal = ExtResource("11_t68ss")
-ignore_texture_size = true
-stretch_mode = 0
-
-[connection signal="input_event" from="ButtonOnOld" to="." method="_on_button_on_input_event"]
 [connection signal="pressed" from="ButtonOn" to="." method="_on_button_on_pressed"]

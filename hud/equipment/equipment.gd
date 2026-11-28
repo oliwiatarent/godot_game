@@ -241,12 +241,16 @@ func handle_item_usage():
 	var usage_info = try_use_item()
 	var item_used = usage_info[0]
 	var multiuse = usage_info[1]
+	var action = usage_info[2]
 	
 	if item_used:
 		if selected_slot:
 			if not multiuse:
 				selected_slot.clear_slot()
 			clear_active_item()
+			
+	if action != null:
+		EventBus.emit_signal(action)
 
 
 func try_use_item():
@@ -267,14 +271,17 @@ func try_use_item():
 		if collider is ItemDropArea:
 			var item_id = selected_item.get("id", "")
 			var multiuse = selected_item.get("multiuse", false)
-
+			var action = collider.action
+			
+			print(action)
+			
 			if collider.receive_dropped_item(item_id):
 				if multiuse:
-					return [true, true]
+					return [true, true, action]
 				else:
-					return [true, false]
+					return [true, false, action]
 				
-	return [false, false]
+	return [false, false, null]
 
 
 func _on_equipment_icon_pressed() -> void:

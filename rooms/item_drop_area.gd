@@ -3,6 +3,7 @@ class_name ItemDropArea
 
 @export_group('Dropped Item Properties')
 @export var required_item_id: String
+@export var action: String
 
 func receive_dropped_item(item_id: String) -> bool:
 	if item_id == required_item_id:
