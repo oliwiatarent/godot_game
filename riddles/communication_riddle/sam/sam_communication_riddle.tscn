@@ -143,16 +143,19 @@ position = Vector2(581, 756)
 scale = Vector2(0.4376148, 0.4376148)
 texture = ExtResource("12_44a37")
 
-[node name="ButtonOn" type="Area2D" parent="." unique_id=481793]
+[node name="ButtonOnOld" type="Area2D" parent="." unique_id=481793]
+visible = false
 z_index = 1
 
-[node name="Texture" type="Sprite2D" parent="ButtonOn" unique_id=1004193350]
+[node name="Texture" type="Sprite2D" parent="ButtonOnOld" unique_id=1004193350]
+visible = false
 position = Vector2(584, 719)
 scale = Vector2(0.43832487, 0.43832487)
 texture = ExtResource("11_t68ss")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonOn" unique_id=1367851227]
-position = Vector2(578, 754)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonOnOld" unique_id=1367851227]
+visible = false
+position = Vector2(579, 755)
 shape = SubResource("CapsuleShape2D_8b08o")
 
 [node name="CloseButton" type="TextureButton" parent="." unique_id=1263722444]
@@ -183,4 +186,15 @@ theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 fit_content = true
 
-[connection signal="input_event" from="ButtonOn" to="." method="_on_button_on_input_event"]
+[node name="ButtonOn" type="TextureButton" parent="." unique_id=1839100851]
+anchors_preset = -1
+offset_left = 472.0
+offset_top = 594.20154
+offset_right = 703.0
+offset_bottom = 840.7197
+texture_normal = ExtResource("11_t68ss")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="input_event" from="ButtonOnOld" to="." method="_on_button_on_input_event"]
+[connection signal="pressed" from="ButtonOn" to="." method="_on_button_on_pressed"]
