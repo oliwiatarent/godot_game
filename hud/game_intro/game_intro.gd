@@ -22,6 +22,8 @@ func play_intro(should_play: bool = true, is_host: bool = true) -> void:
 		queue_free()
 		return
 	
+	EventBus.disable_walking.emit()
+	
 	story_label.text = intro_data.host_story_text if is_host else intro_data.client_story_text
 	story_label.visible_characters = 0
 	story_label.position.y = text_clip_area.size.y * 0.5
@@ -61,5 +63,6 @@ func _finish() -> void:
 		tween.tween_property(child, "modulate:a", 0.0, 0.5)
 	await tween.finished
 	
+	EventBus.enable_walking.emit()
 	intro_finished.emit()
 	queue_free()
