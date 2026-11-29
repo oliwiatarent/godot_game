@@ -4,27 +4,33 @@
 
 [node name="GameSaveTest" type="Control" unique_id=1712300394]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
 script = ExtResource("1_abrof")
 
-[node name="load" type="Button" parent="." unique_id=1295615740]
-layout_mode = 0
-offset_left = 1340.0
-offset_top = 337.0
-offset_right = 1409.0
-offset_bottom = 380.0
-text = "load
-"
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1477114107]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = 50.0
+offset_right = -33.0
+offset_bottom = 116.0
+grow_horizontal = 0
 
-[node name="save" type="Button" parent="." unique_id=1980649123]
-layout_mode = 0
-offset_left = 1340.0
-offset_top = 388.0
-offset_right = 1409.0
-offset_bottom = 431.0
+[node name="save" type="Button" parent="VBoxContainer" unique_id=1980649123]
+layout_mode = 2
 text = "save
 
 "
 
-[connection signal="pressed" from="load" to="." method="_on_load_pressed"]
-[connection signal="pressed" from="save" to="." method="_on_save_pressed"]
+[node name="load" type="Button" parent="VBoxContainer" unique_id=1295615740]
+layout_mode = 2
+text = "load
+"
+
+[connection signal="pressed" from="VBoxContainer/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="VBoxContainer/load" to="." method="_on_load_pressed"]
