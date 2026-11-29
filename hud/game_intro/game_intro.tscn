@@ -4,26 +4,11 @@
 [ext_resource type="Script" uid="uid://buoida4qfox" path="res://hud/game_intro/game_intro.gd" id="1_idh6t"]
 [ext_resource type="Resource" uid="uid://csa0ldtwtkid" path="res://assets/game_intro/game_intro.tres" id="2_jlwrx"]
 [ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="3_jlwrx"]
+[ext_resource type="StyleBox" uid="uid://dy14xd3ms3g87" path="res://assets/styles/rounded_button.tres" id="5_cugs6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yv7nh"]
 shader = ExtResource("1_bg16i")
 shader_parameter/blur_amount = 2.000000095
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7nh"]
-content_margin_left = 8.0
-content_margin_top = 0.0
-content_margin_right = 8.0
-content_margin_bottom = 0.0
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 0.827451)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.2509804, 0.2509804, 0.2509804, 0.56078434)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [node name="IntroOverlay" type="CanvasLayer" unique_id=1001994916]
 layer = 16
@@ -98,14 +83,10 @@ theme_override_constants/margin_bottom = 24
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="SpeedUpKey" type="PanelContainer" parent="MarginContainer/HintBar" unique_id=1748558414]
+[node name="SpeedUpButton" type="Button" parent="MarginContainer/HintBar" unique_id=384797316]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yv7nh")
-
-[node name="Label" type="Label" parent="MarginContainer/HintBar/SpeedUpKey" unique_id=739971911]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
-theme_override_font_sizes/font_size = 14
+focus_mode = 0
+theme_override_styles/normal = ExtResource("5_cugs6")
 text = "SPACE"
 
 [node name="SpeedUpLabel" type="Label" parent="MarginContainer/HintBar" unique_id=708936789]
@@ -120,14 +101,10 @@ text = "Speed Up"
 custom_minimum_size = Vector2(23.415, 0)
 layout_mode = 2
 
-[node name="SkipKey" type="PanelContainer" parent="MarginContainer/HintBar" unique_id=872807917]
+[node name="SkipButton" type="Button" parent="MarginContainer/HintBar" unique_id=612068033]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yv7nh")
-
-[node name="Label" type="Label" parent="MarginContainer/HintBar/SkipKey" unique_id=1044924304]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78352344, 0.7835234, 0.7835234, 1)
-theme_override_font_sizes/font_size = 14
+focus_mode = 0
+theme_override_styles/normal = ExtResource("5_cugs6")
 text = "ENTER"
 
 [node name="SkipLabel" type="Label" parent="MarginContainer/HintBar" unique_id=1091375643]
@@ -137,3 +114,7 @@ theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
 theme_override_fonts/font = ExtResource("3_jlwrx")
 theme_override_font_sizes/font_size = 17
 text = "Skip"
+
+[connection signal="button_down" from="MarginContainer/HintBar/SpeedUpButton" to="." method="_on_speed_up_button_button_down"]
+[connection signal="button_up" from="MarginContainer/HintBar/SpeedUpButton" to="." method="_on_speed_up_button_button_up"]
+[connection signal="pressed" from="MarginContainer/HintBar/SkipButton" to="." method="_on_skip_button_pressed"]

@@ -11,6 +11,7 @@ signal intro_finished
 var _char_progress: float = 0.0
 var _total_chars: int = 0
 var _ending: bool = false
+var _is_speed_button_held: bool = false
 
 func _ready() -> void:
 	hide()
@@ -38,15 +39,16 @@ func _process(delta: float) -> void:
 		_ending = true
 		_finish()
 		return
-
-	var speed = intro_data.fast_scroll_multiplier if Input.is_key_pressed(KEY_SPACE) else 1.0
-
+	
+	var is_fast = Input.is_key_pressed(KEY_SPACE) or _is_speed_button_held
+	var speed = intro_data.fast_scroll_multiplier if is_fast else 1.0
+	
 	if story_label.visible_characters < _total_chars:
 		_char_progress += intro_data.chars_per_second * speed * delta
 		story_label.visible_characters = int(_char_progress)
-
+	
 	story_label.position.y -= intro_data.base_scroll_speed * speed * delta
-
+	
 	if story_label.visible_characters >= _total_chars and not _ending:
 		_ending = true
 		await get_tree().create_timer(end_delay).timeout
@@ -66,3 +68,12 @@ func _finish() -> void:
 	EventBus.enable_walking.emit()
 	intro_finished.emit()
 	queue_free()
+
+func _on_speed_up_button_button_down() -> void:
+	_is_speed_button_held = true
+
+func _on_speed_up_button_button_up() -> void:
+	_is_speed_button_held = false
+
+func _on_skip_button_pressed() -> void:
+	_finish()
