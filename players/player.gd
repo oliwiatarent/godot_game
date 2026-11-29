@@ -29,6 +29,8 @@ func _ready():
 	navigation_agent.path_desired_distance = 10.0
 	navigation_agent.target_desired_distance = 60.0
 	
+	update_perspective_scale()
+
 
 func _physics_process(_delta):
 	movement_handler()
