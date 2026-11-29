@@ -13,7 +13,7 @@ var visible_y: float
 var hidden_y: float
 
 func _ready() -> void:
-	panel_container.visible = false
+	panel_container.visible = true
 	
 	var my_id = multiplayer.get_unique_id()
 	if my_id != 1:
