@@ -4,6 +4,8 @@ extends Node
 
 const SAM = 1
 
+const game_intro = preload("res://hud/game_intro/game_intro.tscn")
+
 const sam_room_1 = preload("res://rooms/sam_room_1/sam_room_1.tscn")
 const ellie_room_1 = preload("res://rooms/ellie_room_1/ellie_room_1.tscn")
 
@@ -21,3 +23,7 @@ func _ready() -> void:
 	
 	add_child(instance)
 	move_child(instance, 1)
+	
+	var intro: CanvasLayer = game_intro.instantiate()
+	add_child(intro)
+	intro.play_intro(true, multiplayer.is_server())

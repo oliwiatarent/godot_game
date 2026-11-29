@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="GameIntroData" format=3 uid="uid://csa0ldtwtkid"]
+
+[ext_resource type="Script" uid="uid://drod2sk8q3iyb" path="res://hud/game_intro/game_intro_data.gd" id="1_ay140"]
+
+[resource]
+script = ExtResource("1_ay140")
+host_story_text = "[b]Transkrypcja nagrania numer 348, nieudana próba wysłania:[/b]
+
+[i]Dzień sześćset… sześćset osiemdziesiąty… a może sześćset dziewięćdziesiąty? Cholera, nie mam bladego pojęcia. Czy to ważne? Mówi Sam, starszy specjalista do spraw katalogowania Przebudzonych, bla bla bla. Jestem zamknięty w tej podwodnej bazie już ponad dwa lata.
+Dwa lata, słyszycie?! Mam nadzieję, że tak, bo powoli tracę tutaj głowę!
+
+Nie ma się do kogo odezwać, wszyscy zginęli podczas pierwszego ataku Przebudzonych przed dwoma laty. Tylko ja miałem szczęście… szczęście? Dobre sobie! Razem z resztą załogi do śmieci poszły wszystkie łodzie ratunkowe. Także ten… mam się całkiem nieźle!
+
+Nie wiem, czy jest jakikolwiek sens wysyłać te wiadomości. Albo codzienny sygnał SOS. Kogo ja oszukuję, przecież i tak nigdy nikt ich nie usłyszy. Nasze systemy maskujące świetnie o to zadbają. W każdym razie… gdyby jednak ktoś kiedyś przechwycił którąś z moich transmisji… proszę, przekażcie je mojej żonie, Ellie. Jest największą miłością mojego życia, moim całym światem. Zapewne już wyprawiła mi pogrzeb…
+
+Mimo wszystko – Ellie, jeśli tego słuchasz… przepraszam. Wiem, że tysiąc razy powtarzałaś mi, że ta praca dla rządu to nic dobrego i kiedyś odbije mi się to czkawką. Gdybym cię tylko wtedy posłuchał… ale nie posłuchałem i teraz obydwoje za to płacimy. Dlatego… dlatego
+wybacz mi, skarbie. Wybacz mi, proszę…
+
+No nic, idę wysłać kolejny sygnał SOS. W końcu, co innego mam tu do roboty, póki nie zabraknie mi zapasów jedzenia i wody… Sam, koniec transmisji, wyślij.[/i]"
+client_story_text = "[b]Fragment pamiętnika:[/b]
+
+[i]Dwa lata, cztery miesiące i osiemnaście dni. Tyle czasu minęło, odkąd ostatni raz widziałam twarz mojego ukochanego. Mojego męża, Sama. Przez cały ten czas nawet na chwilę nie straciłam nadziei. Nie pozwoliłam, żeby do mojego serca wkradły się jakiekolwiek wątpliwości. On żyje, czuję to. Ja to wiem!
+
+Dwa lata bezowocnych poszukiwań. Dwa lata, w trakcie których przepuściłam cały nasz majątek na profesjonalny sprzęt śledzący, na wszystkie te sonary, radary, potężne komputery zdolne do hakowania nawet najpilniej strzeżonych miejsc. Tysiące dolarów wydane na najemników i ekipy poszukiwawcze, na misje ratunkowe i pomoc armii. Wszystko na nic… Pieniądze się skończyły, zostałam całkiem sama… ale nigdy, przenigdy nie utraciłam nadziei!
+
+Przez ostatni rok łapię się każdego najmniejszego skrawka informacji, czegokolwiek, co choćby w jednym procencie może mnie do niego doprowadzić. Wiem, że wraz z innymi naukowcami prowadzili jakieś badania na Oceanie Antarktycznym. Wiem, że były to ściśle tajne operacje pod okiem rządu, że wszystkie ich działania skrzętnie monitorowano. Przepłynęłam ten cholerny Ocean już dziesiątki razy… na próżno.
+
+Teraz, zmęczona i wykończona, gonię za kolejną złudną iskierką nadziei. Pojedynczy, sekundowy sygnał ze środka Oceanu. Nie był to nawet sygnał ratunkowy, bardziej coś jakby… powiadomienie o nadaniu wiadomości. Nie oczekuję zbyt wiele, ale… och, Sam. Jeśli gdzieś
+tam jesteś, jeśli wciąż żyjesz i czekasz na mnie… wytrzymaj, ukochany. Nie spocznę, póki znów nie weźmiesz mnie w swoje ramiona![/i]"
+fast_scroll_multiplier = 4.0
+metadata/_custom_type_script = "uid://drod2sk8q3iyb"
