@@ -45,6 +45,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="PanelContainer" type="TextureRect" parent="BoardBody" unique_id=142001314]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 mouse_filter = 0
 texture = ExtResource("2_buqrh")

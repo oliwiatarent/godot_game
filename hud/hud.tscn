@@ -32,7 +32,6 @@ offset_bottom = -690.0
 layer = 10
 
 [node name="DrawingBoard" parent="." unique_id=665837428 instance=ExtResource("2_318vg")]
-board_peek_height = 70.0
 
 [node name="VoiceChat" parent="." unique_id=2024313841 instance=ExtResource("3_318vg")]
 mouse_force_pass_scroll_events = false

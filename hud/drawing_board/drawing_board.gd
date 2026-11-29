@@ -13,10 +13,8 @@ var visible_y: float
 var hidden_y: float
 
 func _ready() -> void:
-	panel_container.visible = true
-	
-	var my_id = multiplayer.get_unique_id()
-	if my_id != 1:
+	var is_drawing = MultiplayerManager.is_player_drawing()
+	if not is_drawing:
 		for child in canvas_toolbar.get_children():
 			if child.name == "CloseBoardButton":
 				continue
@@ -25,9 +23,14 @@ func _ready() -> void:
 	visible_y = get_viewport_rect().size.y * 0.37
 	hidden_y = get_viewport_rect().size.y - board_peek_height
 	board_body.position.y = visible_y if is_open else hidden_y
+	set_board_active(false)
 	
 	panel_container.gui_input.connect(_on_panel_container_gui_input)
 	EventBus.enable_communication.connect(_on_communication_established)
+
+func set_board_active(is_active: bool) -> void:
+	panel_container.visible = is_active
+	set_board_open(is_active)
 
 func set_board_open(open_state: bool) -> void:
 	if is_open == open_state:
@@ -52,8 +55,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _on_communication_established():
-	panel_container.visible = true
-	pass
+	set_board_active(true)
 
 func _on_canvas_undo_button_pressed() -> void:
 	%CanvasSync.request_undo()
