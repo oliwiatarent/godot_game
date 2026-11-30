@@ -76,4 +76,5 @@ func _on_speed_up_button_button_up() -> void:
 	_is_speed_button_held = false
 
 func _on_skip_button_pressed() -> void:
+	_ending = true
 	_finish()
