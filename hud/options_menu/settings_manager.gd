@@ -23,8 +23,9 @@ func load_settings():
 
 func apply_settings() -> void:
 	var current_window_size = DisplayServer.window_get_size()
+	var current_fullscreen = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	
-	if current_window_size != settings_data.resolution:
+	if current_window_size != settings_data.resolution or current_fullscreen != settings_data.fullscreen:
 		if settings_data.fullscreen:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		else:
