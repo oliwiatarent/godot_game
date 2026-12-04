@@ -43,24 +43,7 @@ func start_flashing() -> void:
 
 
 func _on_button_on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		button_off.show()
-		button_gradient.hide()
-		button_on.hide()
-		
-		if not first_button_pressed:
-			display_on.show()
-			display_long_on.show()
-			display_off.hide()
-			display_long_off.hide()
-			
-			MultiplayerManager.send_message("CommunicationRiddle;sam_button_pressed")
-			append_log('Sent distress call')
-			waiting_for_response = true
-			first_button_pressed = true
-		else:
-			append_log('Response sent')
-			MultiplayerManager.send_message("CommunicationRiddle;sam_second_button_pressed")
+	pass
 		
 		
 
@@ -81,3 +64,23 @@ func _on_message_received(message: String):
 	if message == 'ellie_connection_established':
 		EventBus.enable_objects.emit()
 		EventBus.enable_communication.emit()
+
+
+func _on_button_on_pressed() -> void:
+	button_off.show()
+	button_gradient.hide()
+	button_on.hide()
+	
+	if not first_button_pressed:
+		display_on.show()
+		display_long_on.show()
+		display_off.hide()
+		display_long_off.hide()
+		
+		MultiplayerManager.send_message("CommunicationRiddle;sam_button_pressed")
+		append_log('Sent distress call')
+		waiting_for_response = true
+		first_button_pressed = true
+	else:
+		append_log('Response sent')
+		MultiplayerManager.send_message("CommunicationRiddle;sam_second_button_pressed")
