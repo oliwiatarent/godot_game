@@ -1,6 +1,8 @@
 extends Node
 class_name BaseRoom
 
+var main_controller: Node
+
 func handle_window_operation(window_opened):
 	if window_opened:
 		EventBus.enable_walking.emit()

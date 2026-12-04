@@ -7,6 +7,9 @@ extends BaseRoom
 @onready var desk = $Riddle
 @onready var riddle = $EllieCommunicationRiddle
 @onready var picture = $BoardExtended/Picture
+@onready var door_right = $DoorRight
+
+var room_right = 'ellie_room_2'
 
 const board_texture_without_pic = preload("res://assets/rooms/Ellie_room_1/pokoj_1_ellie_tablica_no_pic.png")
 const background_texture_without_pic = preload("res://assets/rooms/Ellie_room_1/pokoj_ellie_bez_zdj.png")
@@ -18,8 +21,9 @@ var riddle_completed = false
 
 
 func _ready() -> void:
-	#set_item_active(board, false)
+	set_item_active(board, false)
 	set_item_active(picture, false)
+	set_item_active(door_right, false)
 	riddle.riddle_closed.connect(_on_close_riddle_button_pressed)
 	EventBus.enable_objects.connect(_on_voice_connection_established)
 
@@ -92,3 +96,12 @@ func _on_voice_connection_established():
 func change_active_all(active: bool):
 	set_item_active(board, active)
 	set_item_active(desk, active)
+	set_item_active(door_right, active)
+
+
+func _on_door_right_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if window_opened:
+			return
+			
+		main_controller.change_room(room_right)

@@ -14,6 +14,7 @@ extends BaseRoom
 var window_opened = false
 var riddle_completed = false
 
+var room_right = 'sam_room_2'
 
 func _ready() -> void:
 	set_item_active(card, false)
@@ -61,16 +62,15 @@ func _on_locker_close_button_pressed() -> void:
 
 func _on_door_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		print("klik")
+		if window_opened:
+			return
+			
+		main_controller.change_room(room_right)
 		
 		# Otwieranie powiększonych drzwi
-		
-		#if window_opened:
-			#return
-			#
-		#set_item_active(panel, false)
-		#extended_door.show()
-		#window_opened = handle_window_operation(window_opened)
+		# set_item_active(panel, false)
+		# extended_door.show()
+		# window_opened = handle_window_operation(window_opened)
 
 
 func _on_door_close_button_pressed() -> void:
@@ -109,8 +109,8 @@ func _on_voice_connection_established():
 	
 func change_active_all(active: bool):
 	set_item_active(locker, active)
-	#set_item_active(door, active)
 	set_item_active(panel, active)
+	#set_item_active(door, active)
 	
 	
 func _on_access_card_used():

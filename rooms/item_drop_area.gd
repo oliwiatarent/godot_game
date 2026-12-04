@@ -7,8 +7,8 @@ class_name ItemDropArea
 
 func receive_dropped_item(item_id: String) -> bool:
 	if item_id == required_item_id:
-		print("Sukces! Użyto właściwego przedmiotu: ", item_id)
+		# print("Użyto właściwego przedmiotu: ", item_id)
 		return true
 	else:
-		print("To nie pasuje do tego obiektu. Próbowano użyć: ", item_id)
+		# print("Użyto niewłaściwego przedmiotu. Próbowano użyć: ", item_id)
 		return false

@@ -273,8 +273,6 @@ func try_use_item():
 			var multiuse = selected_item.get("multiuse", false)
 			var action = collider.action
 			
-			print(action)
-			
 			if collider.receive_dropped_item(item_id):
 				if multiuse:
 					return [true, true, action]

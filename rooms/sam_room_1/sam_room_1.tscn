@@ -45,6 +45,9 @@ size = Vector2(667, 435)
 [node name="SamRoom1" type="Node" unique_id=1154915183]
 script = ExtResource("1_g2qoj")
 
+[node name="SpawnPointRight" type="Marker2D" parent="." unique_id=341792175]
+position = Vector2(1733.3108, 947.83466)
+
 [node name="Background" type="Sprite2D" parent="." unique_id=770633200]
 visible = false
 position = Vector2(958, 540)
