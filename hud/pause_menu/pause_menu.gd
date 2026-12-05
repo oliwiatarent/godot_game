@@ -2,11 +2,22 @@ extends CanvasLayer
 
 @onready var pause_container = $PauseContainer
 @onready var options_menu = $OptionsMenu
+@onready var save_button = %SaveButton
+@onready var load_button = %LoadButton
 
 
 func _ready():
 	hide_pause_menu()
 	options_menu.closed.connect(_on_options_closed)
+	_update_game_state_buttons()
+
+
+func _update_game_state_buttons() -> void:
+	var is_host = MultiplayerManager.is_host()
+	save_button.visible = is_host
+	load_button.visible = is_host
+	if is_host:
+		load_button.disabled = not FileAccess.file_exists(GameState.SAVE_LOCATION)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -34,6 +45,7 @@ func toggle_pause():
 
 
 func show_pause_menu():
+	_update_game_state_buttons()
 	get_tree().paused = true
 	show()
 
@@ -68,3 +80,18 @@ func _on_options_pressed() -> void:
 func _on_options_closed() -> void:
 	options_menu.hide()
 	pause_container.show()
+
+
+func _on_save_button_pressed() -> void:
+	if not MultiplayerManager.is_host():
+		return
+	if GameState.save_game() == OK:
+		load_button.disabled = false
+
+
+func _on_load_button_pressed() -> void:
+	if not MultiplayerManager.is_host():
+		return
+	if GameState.load_game() == OK:
+		hide_pause_menu()
+		MultiplayerManager.load_synced_game_state(GameState.save_data)

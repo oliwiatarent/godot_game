@@ -23,7 +23,6 @@ var join_http: HTTPRequest
 var update_http: HTTPRequest
 var heartbeat_http: HTTPRequest
 
-var target_scene_path: String = ""
 var drawer_peer_id: int = 1 # tylko host może rysować
 var vc: Node = null
 
@@ -79,7 +78,7 @@ func host_game() -> Error:
 	_setup_voice_chat(false)
 	return OK
 
-func join_game(ip: String, port: int, scene_path: String) -> Error:
+func join_game(ip: String, port: int) -> Error:
 	var peer = ENetMultiplayerPeer.new()
 	var error = peer.create_client(ip, port)
 	if error != OK:
@@ -88,14 +87,13 @@ func join_game(ip: String, port: int, scene_path: String) -> Error:
 	multiplayer.multiplayer_peer = peer
 	_setup_voice_chat(true)
 	
-	target_scene_path = scene_path
 	connection_started.emit()
 	return OK
 
 func start_multiplayer_game() -> void:
 	if multiplayer.is_server():
 		is_game_started = true
-		rpc_load_game_scene.rpc(target_scene_path)
+		_rpc_load_game_state.rpc(GameState.save_data.to_dict())
 
 func close_game() -> void:
 	if not current_code.is_empty():
@@ -106,6 +104,18 @@ func close_game() -> void:
 	
 	_cleanup_network()
 
+func load_synced_game_state(state_data: GameStateData) -> void:
+	if not is_host() or state_data == null:
+		return
+	var state_data_dict = state_data.to_dict()
+	if is_network_active():
+		_rpc_load_game_state.rpc(state_data_dict)
+	else:
+		_rpc_load_game_state(state_data_dict)
+
+func send_message(text: String) -> void:
+	receive_message.rpc(multiplayer.get_unique_id(), text)
+
 func is_network_active() -> bool:
 	return multiplayer.has_multiplayer_peer() and \
 		   multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
@@ -115,10 +125,14 @@ func is_player_drawing() -> bool:
 		return true
 	return multiplayer.get_unique_id() == drawer_peer_id
 
+func is_host() -> bool:
+	return not multiplayer.has_multiplayer_peer() or multiplayer.is_server()
+
 # Session codes
 
-func host_game_with_code(scene_path: String) -> void:
-	target_scene_path = scene_path
+func host_game_with_code() -> void:
+	GameState.save_data = GameStateData.new()
+	
 	var err = host_game()
 	if err != OK:
 		api_error.emit("ENet error: %d" % err)
@@ -129,16 +143,32 @@ func host_game_with_code(scene_path: String) -> void:
 	var headers = ["Content-Type: application/json"]
 	host_http.request(RELAY_URL + "/host", headers, HTTPClient.METHOD_POST, body)
 
-func join_game_with_code(code: String, scene_path: String) -> void:
-	target_scene_path = scene_path
+func join_game_with_code(code: String) -> void:
 	current_code = code.to_upper()
 	join_http.request(RELAY_URL + "/join/" + current_code, [], HTTPClient.METHOD_GET)
 
 # Callbacks
 
-@rpc("call_local", "reliable")
-func rpc_load_game_scene(path: String) -> void:
-	get_tree().change_scene_to_file(path)
+@rpc("authority", "call_local", "reliable")
+func _rpc_load_game_state(state_data_dict: Dictionary) -> void:
+	get_tree().paused = false
+	var scene_path = state_data_dict.get("current_scene_path", "")
+	
+	if not is_host():
+		GameState.apply_remote_state(state_data_dict)
+	
+	if ResourceLoader.exists(scene_path):
+		get_tree().change_scene_to_file(scene_path)
+
+@rpc("any_peer", "reliable")
+func receive_message(_sender_id: int, message: String) -> void:
+	var parts = message.split(";")
+	if parts.size() == 2:
+		var message_name = parts[0]
+		var message_text = parts[1]
+		
+		if message_name == 'CommunicationRiddle':
+			EventBus.communication_riddle.emit(message_text)
 
 # Signals
 
@@ -180,7 +210,7 @@ func _on_join_request_completed(
 		var json = JSON.parse_string(body.get_string_from_utf8())
 		var ip = json["ip_address"]
 		var port = json["port"]
-		var err = join_game(ip, port, target_scene_path)
+		var err = join_game(ip, port)
 		if err != OK:
 			_cleanup_network()
 			connection_failed.emit("ENet client error: %s" % error_string(err))
@@ -196,7 +226,7 @@ func _on_join_request_completed(
 
 func _on_peer_connected(id: int) -> void:
 	if multiplayer.is_server() and is_game_started:
-		rpc_load_game_scene.rpc_id(id, target_scene_path)
+		_rpc_load_game_state.rpc_id(id, GameState.save_data.to_dict())
 	player_connected.emit()
 
 func _on_peer_disconnected(_id: int) -> void:
@@ -207,18 +237,3 @@ func _on_peer_disconnected(_id: int) -> void:
 func _on_heartbeat_timer_timeout() -> void:
 	if multiplayer.is_server() and not current_code.is_empty():
 		heartbeat_http.request(RELAY_URL + "/heartbeat/" + current_code, [], HTTPClient.METHOD_POST)
-	
-	
-@rpc("any_peer", "reliable")
-func receive_message(_sender_id: int, message: String) -> void:
-	var parts = message.split(";")
-	if parts.size() == 2:
-		var message_name = parts[0]
-		var message_text = parts[1]
-		
-		if message_name == 'CommunicationRiddle':
-			EventBus.communication_riddle.emit(message_text)
-	
-	
-func send_message(text: String) -> void:
-	receive_message.rpc(multiplayer.get_unique_id(), text)
