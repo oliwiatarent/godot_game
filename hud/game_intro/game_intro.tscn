@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://qlsl7smil4r0"]
+
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="1_bg16i"]
+[ext_resource type="Script" uid="uid://buoida4qfox" path="res://hud/game_intro/game_intro.gd" id="1_idh6t"]
+[ext_resource type="Resource" uid="uid://csa0ldtwtkid" path="res://assets/game_intro/game_intro.tres" id="2_jlwrx"]
+[ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="3_jlwrx"]
+[ext_resource type="StyleBox" uid="uid://dy14xd3ms3g87" path="res://assets/styles/rounded_button.tres" id="5_cugs6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yv7nh"]
+shader = ExtResource("1_bg16i")
+shader_parameter/blur_amount = 2.000000095
+
+[node name="IntroOverlay" type="CanvasLayer" unique_id=1001994916]
+layer = 16
+script = ExtResource("1_idh6t")
+intro_data = ExtResource("2_jlwrx")
+
+[node name="BlurBackground" type="ColorRect" parent="." unique_id=1484142309]
+material = SubResource("ShaderMaterial_yv7nh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkBackground" type="ColorRect" parent="." unique_id=1240724273]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="TextClipArea" type="Control" parent="." unique_id=1249890479]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -389.0
+offset_right = 389.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoryLabel" type="RichTextLabel" parent="TextClipArea" unique_id=1693526235]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_jlwrx")
+theme_override_fonts/bold_font = ExtResource("3_jlwrx")
+theme_override_fonts/bold_italics_font = ExtResource("3_jlwrx")
+theme_override_fonts/italics_font = ExtResource("3_jlwrx")
+theme_override_fonts/mono_font = ExtResource("3_jlwrx")
+theme_override_font_sizes/normal_font_size = 28
+theme_override_font_sizes/bold_font_size = 28
+theme_override_font_sizes/bold_italics_font_size = 26
+theme_override_font_sizes/italics_font_size = 26
+theme_override_font_sizes/mono_font_size = 26
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=831646699]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -227.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 24
+
+[node name="HintBar" type="HBoxContainer" parent="MarginContainer" unique_id=1746155308]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpeedUpButton" type="Button" parent="MarginContainer/HintBar" unique_id=384797316]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("5_cugs6")
+text = "SPACE"
+
+[node name="SpeedUpLabel" type="Label" parent="MarginContainer/HintBar" unique_id=708936789]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("3_jlwrx")
+theme_override_font_sizes/font_size = 17
+text = "Speed Up"
+
+[node name="Spacer" type="Control" parent="MarginContainer/HintBar" unique_id=190978377]
+custom_minimum_size = Vector2(23.415, 0)
+layout_mode = 2
+
+[node name="SkipButton" type="Button" parent="MarginContainer/HintBar" unique_id=612068033]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("5_cugs6")
+text = "ENTER"
+
+[node name="SkipLabel" type="Label" parent="MarginContainer/HintBar" unique_id=1091375643]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("3_jlwrx")
+theme_override_font_sizes/font_size = 17
+text = "Skip"
+
+[connection signal="button_down" from="MarginContainer/HintBar/SpeedUpButton" to="." method="_on_speed_up_button_button_down"]
+[connection signal="button_up" from="MarginContainer/HintBar/SpeedUpButton" to="." method="_on_speed_up_button_button_up"]
+[connection signal="pressed" from="MarginContainer/HintBar/SkipButton" to="." method="_on_skip_button_pressed"]
