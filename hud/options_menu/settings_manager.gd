@@ -22,11 +22,15 @@ func load_settings():
 	is_modified = false
 
 func apply_settings() -> void:
-	if settings_data.fullscreen:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		DisplayServer.window_set_size(settings_data.resolution)
+	var current_window_size = DisplayServer.window_get_size()
+	var current_fullscreen = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	
+	if current_window_size != settings_data.resolution or current_fullscreen != settings_data.fullscreen:
+		if settings_data.fullscreen:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(settings_data.resolution)
 		
 		@warning_ignore("integer_division")
 		var screen_center = DisplayServer.screen_get_position() + (DisplayServer.screen_get_size() / 2)

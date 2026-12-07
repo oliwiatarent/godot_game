@@ -29,6 +29,8 @@ func _ready():
 	navigation_agent.path_desired_distance = 10.0
 	navigation_agent.target_desired_distance = 60.0
 	
+	update_perspective_scale()
+
 
 func _physics_process(_delta):
 	movement_handler()
@@ -117,6 +119,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					target_item = collider
 					
 		var map = get_world_2d().navigation_map
+		
+		if NavigationServer2D.map_get_iteration_id(map) == 0:
+			return
+			
 		var closest_point = NavigationServer2D.map_get_closest_point(map, mouse_pos)
 		
 		navigation_agent.target_position = closest_point

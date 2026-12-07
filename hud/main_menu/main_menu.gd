@@ -1,7 +1,5 @@
 extends Control
 
-@export_file("*.tscn") var game_scene_path: String = "res://main.tscn"
-
 @onready var main_panel: VBoxContainer = $CenterContainer/MainPanel
 @onready var lobby_panel: VBoxContainer = $CenterContainer/LobbyPanel
 @onready var options_panel = $CenterContainer/OptionsMenu
@@ -80,7 +78,7 @@ func _on_quit_button_pressed() -> void:
 func _on_host_button_pressed() -> void:
 	show_panel(host_panel)
 	reset_host_ui()
-	MultiplayerManager.host_game_with_code(game_scene_path)
+	MultiplayerManager.host_game_with_code()
 
 func _on_join_button_pressed() -> void:
 	show_panel(join_panel)
@@ -115,7 +113,7 @@ func _on_connect_button_pressed() -> void:
 	
 	join_status_label.text = "Connecting..."
 	connect_button.disabled = true
-	MultiplayerManager.join_game_with_code(code, game_scene_path)
+	MultiplayerManager.join_game_with_code(code)
 
 func _on_join_back_button_pressed() -> void:
 	MultiplayerManager.close_game()
