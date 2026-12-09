@@ -11,7 +11,7 @@ script = ExtResource("1_lquwl")
 [node name="HUD" parent="." unique_id=37407074 instance=ExtResource("1_h2yge")]
 
 [node name="Player" parent="." unique_id=28115097 instance=ExtResource("2_0xm2m")]
-position = Vector2(568, 952)
+position = Vector2(732, 875)
 
 [node name="PauseMenu" parent="." unique_id=150079563 instance=ExtResource("5_lquwl")]
 visible = false

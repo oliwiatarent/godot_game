@@ -6,14 +6,7 @@ extends BaseCommunicationRiddle
 @onready var button_on = $ButtonOn
 @onready var button_off = $ButtonOff
 @onready var button_gradient = $Gradient
-@onready var display_off = $DisplayOff
 @onready var display_on = $DisplayOn
-@onready var display_long_off = $DisplayLongOff
-@onready var display_long_on = $DisplayLongOn
-
-
-var display_on_texture = preload("res://assets/rooms/Sam_room_1/radar_panel/ekran_on.png")
-var display_long_texture = preload("res://assets/rooms/Sam_room_1/radar_panel/dlugi_ekran_Sam.png")
 
 var dot_angle: float = 0.0
 var fade_speed: float = 1.5
@@ -40,11 +33,6 @@ func start_flashing() -> void:
 	flash_tween = create_tween().set_loops()
 	flash_tween.tween_property(button_gradient, "modulate:a", 0.3, 0.6).from(1.0)
 	flash_tween.tween_property(button_gradient, "modulate:a", 1.0, 0.6)
-
-
-func _on_button_on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	pass
-		
 		
 
 func _on_message_received(message: String):
@@ -73,11 +61,9 @@ func _on_button_on_pressed() -> void:
 	
 	if not first_button_pressed:
 		display_on.show()
-		display_long_on.show()
-		display_off.hide()
-		display_long_off.hide()
 		
 		MultiplayerManager.send_message("CommunicationRiddle;sam_button_pressed")
+		EventBus.panel_turned_on.emit()
 		append_log('Sent distress call')
 		waiting_for_response = true
 		first_button_pressed = true

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n7ru6wefcouj"
-path="res://.godot/imported/dlugi_ekran_Sam.png-ac8981c93ae5182474f74dbdfb9f1485.ctex"
+uid="uid://c25g1muwerqj3"
+path="res://.godot/imported/obj_sam_radar_dot.png-c79fabb4051c070529f18c80f2105065.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/radar_panel/dlugi_ekran_Sam.png"
-dest_files=["res://.godot/imported/dlugi_ekran_Sam.png-ac8981c93ae5182474f74dbdfb9f1485.ctex"]
+source_file="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_radar_dot.png"
+dest_files=["res://.godot/imported/obj_sam_radar_dot.png-c79fabb4051c070529f18c80f2105065.ctex"]
 
 [params]
 

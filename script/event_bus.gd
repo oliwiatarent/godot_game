@@ -8,3 +8,4 @@ extends Node
 
 # SAM
 @warning_ignore("unused_signal") signal sam_door_open
+@warning_ignore("unused_signal") signal panel_turned_on

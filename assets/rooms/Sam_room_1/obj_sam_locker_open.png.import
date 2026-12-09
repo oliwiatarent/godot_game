@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkyuunx06pbj"
-path="res://.godot/imported/przycisk_off.png-b7834e052e0eaf7d0d73a6022c1105ad.ctex"
+uid="uid://bcdn5vw6g5p0m"
+path="res://.godot/imported/obj_sam_locker_open.png-babc70552c793de1726582273fe3b008.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/radar_panel/przycisk_off.png"
-dest_files=["res://.godot/imported/przycisk_off.png-b7834e052e0eaf7d0d73a6022c1105ad.ctex"]
+source_file="res://assets/rooms/Sam_room_1/obj_sam_locker_open.png"
+dest_files=["res://.godot/imported/obj_sam_locker_open.png-babc70552c793de1726582273fe3b008.ctex"]
 
 [params]
 

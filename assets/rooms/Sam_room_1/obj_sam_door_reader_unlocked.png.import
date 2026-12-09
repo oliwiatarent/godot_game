@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ife2t0m3d4ys"
-path="res://.godot/imported/radar.png-4dd2f3e253d184779d7e90c6ec5ab8e2.ctex"
+uid="uid://cdlqpmuspmxxd"
+path="res://.godot/imported/obj_sam_door_reader_unlocked.png-f64172d56f78062965b0071ae4add0d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/radar_panel/radar.png"
-dest_files=["res://.godot/imported/radar.png-4dd2f3e253d184779d7e90c6ec5ab8e2.ctex"]
+source_file="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png"
+dest_files=["res://.godot/imported/obj_sam_door_reader_unlocked.png-f64172d56f78062965b0071ae4add0d4.ctex"]
 
 [params]
 

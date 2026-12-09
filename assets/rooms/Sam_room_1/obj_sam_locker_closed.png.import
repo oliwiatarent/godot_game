@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nouw3nbabekw"
-path="res://.godot/imported/ekran_on.png-552a1feb2e63feb00b285f57ebfe5c88.ctex"
+uid="uid://c612y585swtxg"
+path="res://.godot/imported/obj_sam_locker_closed.png-072cdeae355c3aa5b8f63b55aee08975.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/radar_panel/ekran_on.png"
-dest_files=["res://.godot/imported/ekran_on.png-552a1feb2e63feb00b285f57ebfe5c88.ctex"]
+source_file="res://assets/rooms/Sam_room_1/obj_sam_locker_closed.png"
+dest_files=["res://.godot/imported/obj_sam_locker_closed.png-072cdeae355c3aa5b8f63b55aee08975.ctex"]
 
 [params]
 

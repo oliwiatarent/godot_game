@@ -49,10 +49,7 @@ func change_radar_objects(radar_stripe, radar_dot, dot_angle, delta, fade_speed,
 		
 		
 func append_log(new_message: String) -> void:
-	if multiplayer.get_unique_id() == SAM:
-		prompts.text += "[bgcolor=#19601a] > " + new_message + "[/bgcolor]\n"
-	else:
-		prompts.text += '> ' + new_message + '\n'
+	prompts.text += '> ' + new_message + '\n'
 		
 	await get_tree().process_frame
 	await get_tree().process_frame

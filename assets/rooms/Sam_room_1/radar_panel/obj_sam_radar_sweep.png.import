@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7pdtwsu4yph8"
-path="res://.godot/imported/radar_kropa.png-35432f742007d56065397c8ae6a5463a.ctex"
+uid="uid://b7idqvisr8pf8"
+path="res://.godot/imported/obj_sam_radar_sweep.png-06d2ddeea62ebda600c74b4913835472.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/radar_panel/radar_kropa.png"
-dest_files=["res://.godot/imported/radar_kropa.png-35432f742007d56065397c8ae6a5463a.ctex"]
+source_file="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_radar_sweep.png"
+dest_files=["res://.godot/imported/obj_sam_radar_sweep.png-06d2ddeea62ebda600c74b4913835472.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://isydy1oaklfe"
-path="res://.godot/imported/Sam_pokoj_1_szafka_OPEN.png-6daf07e43f2f231ce960b407381c236f.ctex"
+uid="uid://ddcm4ycbowoh8"
+path="res://.godot/imported/obj_sam_room1_panel_glow.png-97d347f919a889949a7c8eacf78ded9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/Sam_pokoj_1_szafka_OPEN.png"
-dest_files=["res://.godot/imported/Sam_pokoj_1_szafka_OPEN.png-6daf07e43f2f231ce960b407381c236f.ctex"]
+source_file="res://assets/rooms/Sam_room_1/obj_sam_room1_panel_glow.png"
+dest_files=["res://.godot/imported/obj_sam_room1_panel_glow.png-97d347f919a889949a7c8eacf78ded9d.ctex"]
 
 [params]
 

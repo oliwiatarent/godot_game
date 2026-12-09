@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c84lvs4la7iqv"
-path="res://.godot/imported/Sam_pokoj_1_OFF.png-5e46dc4341f2c2168784fb4385151ca2.ctex"
+uid="uid://h5im48b5ispa"
+path="res://.godot/imported/item_keycard.png-31367ededd4a79a0e13d0feec6d7a040.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Sam_room_1/Sam_pokoj_1_OFF.png"
-dest_files=["res://.godot/imported/Sam_pokoj_1_OFF.png-5e46dc4341f2c2168784fb4385151ca2.ctex"]
+source_file="res://assets/rooms/Sam_room_1/item_keycard.png"
+dest_files=["res://.godot/imported/item_keycard.png-31367ededd4a79a0e13d0feec6d7a040.ctex"]
 
 [params]
 
