@@ -4,7 +4,7 @@ extends BaseRoom
 @onready var board_extended = $BoardExtended
 @onready var board_without_picture = $BoardExtended/BoardWithoutPicture
 @onready var background_without_picture = $BackgroundWithoutPicture
-@onready var desk = $Riddle
+@onready var desk = $Desk
 @onready var riddle = $EllieCommunicationRiddle
 @onready var picture = $BoardExtended/Picture
 @onready var door_right = $DoorRight
@@ -16,23 +16,27 @@ const ROOM_RIGHT = 'ellie_room_2'
 
 func _ready() -> void:
 	riddle.riddle_closed.connect(_on_close_riddle_button_pressed)
+	
+	board.interacted.connect(_on_board_interacted)
+	desk.interacted.connect(_on_desk_interacted)
+	door_right.interacted.connect(_on_door_right_interacted)
+	
 	EventBus.enable_objects.connect(_on_voice_connection_established)
 	
 	apply_room_state()
 
 
-func _on_board_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-		
-		change_active_all(false)
-		
-		if not GameState.get_room_state(ROOM_ID, 'picture_taken', false):
-			set_item_active(picture, true)
+func _on_board_interacted() -> void:
+	if window_opened:
+		return
+	
+	change_active_all(false)
+	
+	if not GameState.get_room_state(ROOM_ID, 'picture_taken', false):
+		set_item_active(picture, true)
 
-		handle_window_operation()
-		board_extended.show()
+	handle_window_operation()
+	board_extended.show()
 
 
 func _on_board_close_button_pressed() -> void:
@@ -57,15 +61,14 @@ func _on_picture_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 					
 
 
-func _on_riddle_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-			
-		change_active_all(false)
+func _on_desk_interacted() -> void:
+	if window_opened:
+		return
 		
-		handle_window_operation()
-		riddle.show()
+	change_active_all(false)
+	
+	handle_window_operation()
+	riddle.show()
 		
 		
 func _on_close_riddle_button_pressed():
@@ -91,12 +94,11 @@ func change_active_all(active: bool):
 	set_item_active(door_right, active)
 
 
-func _on_door_right_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
+func _on_door_right_interacted() -> void:
+	if window_opened:
+		return
 			
-		main_controller.change_room(ROOM_RIGHT)
+	main_controller.change_room(ROOM_RIGHT)
 		
 		
 func apply_room_state():

@@ -32,7 +32,7 @@ func try_interact() -> bool:
 	var player_center := _get_player_center(player)
 	var target_pos := _get_measure_position()
 	var distance := target_pos.distance_to(player_center)
-	#print(distance)
+	print(distance)
 
 	if distance > interact_distance:
 		return false

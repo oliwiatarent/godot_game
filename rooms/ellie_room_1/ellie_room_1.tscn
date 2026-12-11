@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bfv4ed65hkjea" path="res://assets/rooms/Ellie_room_1/pokoj_ellie_bez_zdj.png" id="3_c64ed"]
 [ext_resource type="PackedScene" uid="uid://cjg4n6yprixqb" path="res://riddles/communication_riddle/ellie/ellie_communication_riddle.tscn" id="4_8gpuk"]
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="4_k3gim"]
+[ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="4_rupc2"]
 [ext_resource type="Texture2D" uid="uid://ddhbn14nqffui" path="res://assets/rooms/Ellie_room_1/pokoj_1_ellie_tablica_no_pic.png" id="5_cjn1d"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4l57x"]
@@ -53,12 +54,17 @@ polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1923, 1081, 1874, 1081,
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1661921660]
 navigation_polygon = SubResource("NavigationPolygon_4l57x")
 
-[node name="Board" type="Area2D" parent="." unique_id=1816166209 groups=["interactive"]]
+[node name="Board" type="Area2D" parent="." unique_id=1096004020 groups=["interactive"]]
 z_index = 1
+script = ExtResource("4_rupc2")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="BoardCollision" type="CollisionPolygon2D" parent="Board" unique_id=310109756]
 position = Vector2(-1198, -96)
 polygon = PackedVector2Array(1483, 426, 1819, 456, 1820, 764, 1482, 812)
+
+[node name="MeasurePoint" type="Marker2D" parent="Board" unique_id=573537652]
+position = Vector2(470.44397, 648.7125)
 
 [node name="BoardExtended" type="Area2D" parent="." unique_id=2070237043]
 visible = false
@@ -101,22 +107,30 @@ stretch_mode = 0
 [node name="PictureCollision" type="CollisionPolygon2D" parent="BoardExtended/Picture" unique_id=58830278]
 polygon = PackedVector2Array(854, 640, 1135, 616, 1112, 267, 830, 297)
 
-[node name="Riddle" type="Area2D" parent="." unique_id=2046652977 groups=["interactive"]]
+[node name="Desk" type="Area2D" parent="." unique_id=623008743 groups=["interactive"]]
+script = ExtResource("4_rupc2")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Riddle" unique_id=1591527268]
+[node name="DeskCollision" type="CollisionPolygon2D" parent="Desk" unique_id=1591527268]
 polygon = PackedVector2Array(687, 658, 578, 724, 1412, 727, 1308, 658, 1292, 652, 1293, 545, 1279, 535, 1275, 514, 1092, 508, 1087, 657)
 
-[node name="DoorRight" type="Area2D" parent="." unique_id=897707367 groups=["interactive"]]
+[node name="MeasurePoint" type="Marker2D" parent="Desk" unique_id=2010246032]
+position = Vector2(1000.9824, 705.30334)
+
+[node name="DoorRight" type="Area2D" parent="." unique_id=1723289282 groups=["interactive"]]
+script = ExtResource("4_rupc2")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="DoorRightCollision" type="CollisionPolygon2D" parent="DoorRight" unique_id=214474142]
 position = Vector2(-70, -90)
 polygon = PackedVector2Array(1777, 318, 1782, 1064, 1864, 1105, 1890, 1036, 1925, 1020, 2017, 1055, 2017, 218)
 
+[node name="MeasurePoint" type="Marker2D" parent="DoorRight" unique_id=289049961]
+position = Vector2(1818.0114, 786.65247)
+
 [node name="EllieCommunicationRiddle" parent="." unique_id=1350311912 instance=ExtResource("4_8gpuk")]
 visible = false
 
-[connection signal="input_event" from="Board" to="." method="_on_board_input_event"]
 [connection signal="pressed" from="BoardExtended/BoardCloseButton" to="." method="_on_board_close_button_pressed"]
 [connection signal="input_event" from="BoardExtended/Picture" to="." method="_on_picture_input_event"]
-[connection signal="input_event" from="Riddle" to="." method="_on_riddle_input_event"]
-[connection signal="input_event" from="DoorRight" to="." method="_on_door_right_input_event"]

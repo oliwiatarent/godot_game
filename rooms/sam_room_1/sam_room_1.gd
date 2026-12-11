@@ -27,7 +27,7 @@ func _ready() -> void:
 	EventBus.sam_door_open.connect(_on_access_card_used)
 	EventBus.panel_turned_on.connect(_on_panel_turned_on)
 	
-	#apply_room_state()
+	apply_room_state()
 
 
 func _on_locker_interacted() -> void:
