@@ -19,6 +19,13 @@ func _update_current_scene_path() -> void:
 			save_data.current_scene_path = current_scene.scene_file_path
 			state_updated.emit()
 
+func has_save_file() -> bool:
+	return FileAccess.file_exists(SAVE_LOCATION)
+
+func reset_state() -> void:
+	save_data = GameStateData.new()
+	state_updated.emit()
+
 func save_game() -> Error:
 	_update_current_scene_path()
 	var err = ResourceSaver.save(save_data, SAVE_LOCATION)
@@ -27,7 +34,7 @@ func save_game() -> Error:
 	return err
 
 func load_game() -> Error:
-	if not FileAccess.file_exists(SAVE_LOCATION):
+	if not has_save_file():
 		push_warning("Warning: No save file found")
 		return ERR_FILE_NOT_FOUND
 	

@@ -143,9 +143,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 8
 
-[node name="StartGameButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=251715294]
+[node name="ContinueGameButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=1070177411]
 layout_mode = 2
-text = "Start the game"
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=251715294]
+layout_mode = 2
+text = "New game"
 
 [node name="CancelButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=1918364401]
 layout_mode = 2
@@ -210,7 +214,8 @@ layout_mode = 2
 [connection signal="pressed" from="CenterContainer/LobbyPanel/Buttons/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="CenterContainer/LobbyPanel/Buttons/BackButton" to="." method="_on_lobby_back_button_pressed"]
 [connection signal="pressed" from="CenterContainer/HostPanel/CodeBar/CopyCodeButton" to="." method="_on_copy_code_button_pressed"]
-[connection signal="pressed" from="CenterContainer/HostPanel/Buttons/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/HostPanel/Buttons/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/HostPanel/Buttons/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/HostPanel/Buttons/CancelButton" to="." method="_on_cancel_host_button_pressed"]
 [connection signal="pressed" from="CenterContainer/JoinPanel/Buttons/ConnectButton" to="." method="_on_connect_button_pressed"]
 [connection signal="pressed" from="CenterContainer/JoinPanel/Buttons/BackButton" to="." method="_on_join_back_button_pressed"]
