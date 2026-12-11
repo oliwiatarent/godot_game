@@ -142,6 +142,8 @@ scale = Vector2(0.05, 0.05)
 item_id = "access_card"
 label = "Access Card"
 multiuse = true
+picked_up_state = "access_card_picked_up"
+room = "sam_room_1"
 bypass_distance = true
 
 [node name="ItemIcon" parent="LockerOpened/Card" index="0" unique_id=1423757491]
@@ -166,7 +168,7 @@ offset_bottom = 122.0
 texture_normal = ExtResource("10_g2qoj")
 stretch_mode = 0
 
-[node name="DoorExtended" type="Area2D" parent="." unique_id=686376230 groups=["interactive"]]
+[node name="DoorExtended" type="Area2D" parent="." unique_id=686376230]
 visible = false
 z_index = 1
 
@@ -201,6 +203,11 @@ action = "sam_door_open"
 position = Vector2(-596, 113)
 polygon = PackedVector2Array(1763, 340, 1764, 464, 1842, 464, 1843, 339)
 
+[node name="DoorCollision" type="CollisionShape2D" parent="DoorExtended" unique_id=290236620]
+position = Vector2(915, 545)
+shape = SubResource("RectangleShape2D_8b08o")
+disabled = true
+
 [node name="DoorCloseButton" type="TextureButton" parent="DoorExtended" unique_id=2052621480]
 custom_maximum_size = Vector2(70, 70)
 offset_left = 1303.0
@@ -209,11 +216,6 @@ offset_right = 1373.0
 offset_bottom = 109.0
 texture_normal = ExtResource("10_g2qoj")
 stretch_mode = 0
-
-[node name="DoorCollision" type="CollisionShape2D" parent="DoorExtended" unique_id=290236620]
-position = Vector2(915, 545)
-shape = SubResource("RectangleShape2D_8b08o")
-disabled = true
 
 [node name="SamCommunicationRiddle" parent="." unique_id=422766175 instance=ExtResource("10_nc8jo")]
 visible = false

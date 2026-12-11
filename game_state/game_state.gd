@@ -52,6 +52,17 @@ func set_puzzle_flag(flag_name: String, value: Variant) -> void:
 
 func get_puzzle_flag(flag_name: String) -> Variant:
 	return save_data.puzzle_flags.get(flag_name)
+	
+func set_room_state(room_id: String, key: String, value: Variant) -> void:
+	if not save_data.rooms_state.has(room_id):
+		save_data.rooms_state[room_id] = {}
+	save_data.rooms_state[room_id][key] = value
+	state_updated.emit()
+	
+func get_room_state(room_id: String, key: String, default: Variant = null) -> Variant:
+	if not save_data.rooms_state.has(room_id):
+		return default
+	return save_data.rooms_state[room_id].get(key, default)
 
 func add_item(item_id: String) -> void:
 	if not save_data.inventory.has(item_id):

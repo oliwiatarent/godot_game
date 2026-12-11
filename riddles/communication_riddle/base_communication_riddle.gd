@@ -12,6 +12,14 @@ const SAM = 1
 signal riddle_closed
 
 
+func _ready():
+	visibility_changed.connect(_on_visibility_changed)
+
+
+func _exit_tree():
+	GameState.set_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', prompts.text)
+	
+
 func waiting_log(delta, message):
 	if waiting_for_response:
 		time_elapsed += delta
@@ -54,8 +62,23 @@ func append_log(new_message: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	scroll_container.scroll_vertical = scroll_container.get_v_scroll_bar().max_value
+	
+	
+func update_prompts():
+	prompts.text = GameState.get_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', '')
+	
+	scroll_prompts_to_bottom()
 		
 		
 func _on_close_button_pressed() -> void:
 	riddle_closed.emit()
 	
+	
+func _on_visibility_changed():
+	scroll_prompts_to_bottom()
+	
+
+func scroll_prompts_to_bottom():
+	await get_tree().process_frame
+	await get_tree().process_frame
+	scroll_container.scroll_vertical = scroll_container.get_v_scroll_bar().max_value

@@ -8,7 +8,11 @@ var dot_angle: float = 0.0
 var fade_speed: float = 1.5
 var sam_waiting_for_response = false
 
+var ROOM_ID = 'ellie_room_1'
+
 func _ready() -> void:
+	super._ready()
+	
 	close_button.pressed.connect(_on_close_button_pressed)
 	dot_angle = calculate_radar_properties(radar_stripe, radar_dot, 5)
 	EventBus.communication_riddle.connect(_on_message_received)

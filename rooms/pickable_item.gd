@@ -6,6 +6,8 @@ class_name PickableItem
 @export var label: String = ""
 @export var pickup_distance: float = 100.0
 @export var multiuse: bool = false
+@export var picked_up_state: String = ""
+@export var room: String = ""
 @export var bypass_distance: bool = false
 
 var is_picked: bool = false
@@ -21,13 +23,20 @@ func try_pick_up():
 			if distance > pickup_distance:
 				return false
 
-	var data = {"id": item_id, "icon": $ItemIcon.texture, "label": label, "multiuse": multiuse}
+	var data = {
+		"id": item_id, 
+		"icon": $ItemIcon.texture, 
+		"label": label, 
+		"multiuse": multiuse
+	}
 	var equipment = get_tree().get_first_node_in_group("equipment")
 	
 	if equipment and equipment.has_method("add_item"):
 		var success = equipment.add_item(data)
 		if success:
 			is_picked = true
+			if picked_up_state != "" and room != "":
+				GameState.set_room_state(room, picked_up_state, true)
 			queue_free()
 			return true
 			

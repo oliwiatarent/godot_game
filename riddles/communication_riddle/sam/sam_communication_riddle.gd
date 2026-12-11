@@ -13,14 +13,18 @@ var fade_speed: float = 1.5
 var flash_tween
 var first_button_pressed = false
 
+var ROOM_ID = 'sam_room_1'
 
 func _ready() -> void:
+	super._ready()
+	
 	close_button.pressed.connect(_on_close_button_pressed)
 	EventBus.communication_riddle.connect(_on_message_received)
 
 	dot_angle = calculate_radar_properties(radar_stripe, radar_dot, 0)
 	
 	start_flashing()
+	apply_riddle_state()
 
 
 func _process(delta: float) -> void:
@@ -70,3 +74,11 @@ func _on_button_on_pressed() -> void:
 	else:
 		append_log('Response sent')
 		MultiplayerManager.send_message("CommunicationRiddle;sam_second_button_pressed")
+
+
+func apply_riddle_state():
+	if GameState.get_room_state(self.get('ROOM_ID'), 'riddle_completed', false):
+		update_prompts()
+		display_on.show()
+		button_on.hide()
+		button_gradient.hide()
