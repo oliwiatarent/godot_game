@@ -87,5 +87,4 @@ func _on_message_received(message: String):
 		EventBus.enable_communication.emit()
 		
 		GameState.set_flag(THIS_PUZZLE_FLAG, true, "shared")
-		if GameState.autosave_enabled:
-			GameState.save_game()
+		GameState.trigger_autosave()

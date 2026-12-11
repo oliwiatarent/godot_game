@@ -8,6 +8,11 @@ const SAVE_LOCATION = "user://saved.tres"
 var autosave_enabled: bool = true
 var save_data: GameStateData = GameStateData.new()
 
+func trigger_autosave() -> void:
+	if not autosave_enabled:
+		return
+	MultiplayerManager.request_host_save()
+
 func get_local_role() -> String:
 	return "host" if MultiplayerManager.is_host() else "client"
 
@@ -23,7 +28,7 @@ func _resolve_flag_scope(scope: String) -> String:
 		return get_local_role()
 	return scope
 
-# Host save file operations
+# Save file
 
 func save_game() -> Error:
 	if not MultiplayerManager.is_host():
@@ -49,13 +54,7 @@ func load_game() -> Error:
 	state_updated.emit()
 	return OK
 
-# Syncing
-
-func apply_remote_state(state_data_dict: Dictionary) -> void:
-	save_data.from_dict(state_data_dict)
-	state_updated.emit()
-
-# Save data operations
+# Save data
 
 func set_player_location(scene_path: String, pos: Vector2) -> void:
 	var role = get_local_role()
@@ -86,3 +85,9 @@ func set_flag(flag_name: String, value: bool, scope: String = "local") -> void:
 func get_flag(flag_name: String, default_value: bool = false, scope: String = "local") -> bool:
 	var target_scope = _resolve_flag_scope(scope)
 	return save_data.puzzle_flags.get(target_scope, {}).get(flag_name, default_value)
+
+# Syncing
+
+func apply_remote_state(state_data_dict: Dictionary) -> void:
+	save_data.from_dict(state_data_dict)
+	state_updated.emit()

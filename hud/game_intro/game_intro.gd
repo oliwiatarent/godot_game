@@ -73,8 +73,7 @@ func _finish() -> void:
 	await tween.finished
 	
 	GameState.set_flag("intro_watched", true)
-	if GameState.autosave_enabled:
-		GameState.save_game()
+	GameState.trigger_autosave()
 	
 	_set_walking_blocked(false)
 	intro_finished.emit()

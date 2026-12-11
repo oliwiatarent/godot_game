@@ -161,6 +161,12 @@ func sync_flag(scope: String, flag_name: String, value: Variant) -> void:
 	if is_network_active():
 		_rpc_sync_flag.rpc(scope, flag_name, value)
 
+func request_host_save() -> void:
+	if is_host():
+		GameState.save_game()
+	elif is_network_active():
+		_rpc_request_save.rpc_id(1)
+
 # Callbacks
 
 @rpc("authority", "call_local", "reliable")
@@ -212,6 +218,11 @@ func _rpc_sync_flag(scope: String, flag_name: String, value: Variant) -> void:
 		GameState.save_data.puzzle_flags[scope] = {}
 	GameState.save_data.puzzle_flags[scope][flag_name] = value
 	GameState.state_updated.emit()
+
+@rpc("any_peer", "reliable")
+func _rpc_request_save() -> void:
+	if MultiplayerManager.is_host():
+		GameState.save_game()
 
 # Signals
 
