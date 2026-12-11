@@ -18,6 +18,7 @@ var last_position = Vector2.ZERO
 var stuck_frame_count = 0
 var target_item
 
+var stopped: bool = false
 
 func _ready():
 	var screen_size = get_viewport_rect().size
@@ -25,16 +26,30 @@ func _ready():
 	
 	EventBus.disable_walking.connect(_on_disable_walking)
 	EventBus.enable_walking.connect(_on_enable_walking)
+	GameState.game_loaded.connect(_on_game_loaded)
 	
 	navigation_agent.path_desired_distance = 10.0
 	navigation_agent.target_desired_distance = 60.0
 	
-	update_perspective_scale()
+	_on_game_loaded()
+	report_location()
 
 
 func _physics_process(_delta):
+	var prev_pos = global_position
 	movement_handler()
+	_sync_position(prev_pos)
+
+
+func _sync_position(prev_pos: Vector2) -> void:
+	var is_moving = global_position.distance_squared_to(prev_pos) > 0.01
 	
+	if is_moving:
+		stopped = true
+	elif stopped:
+		stopped = false
+		report_location()
+
 
 func movement_handler():
 	if is_walking_disabled:
@@ -135,8 +150,16 @@ func update_perspective_scale():
 	factor = clamp(factor, 0.0, 1.0)
 	var current_scale = lerp(min_scale, max_scale, factor)
 	scale = Vector2(current_scale, current_scale)
-	
-	
+
+
+func report_location() -> void:
+	if not is_inside_tree() or get_tree().current_scene == null:
+		return
+	var scene_path = get_tree().current_scene.scene_file_path
+	if not scene_path.is_empty():
+		GameState.set_player_location(scene_path, global_position)
+
+
 func handleItemAction():
 	if target_item != null:
 		if target_item is PickableItem:
@@ -158,3 +181,14 @@ func _on_disable_walking():
 func _on_enable_walking():
 	if is_walking_disabled != false:
 		is_walking_disabled = false
+
+
+func _on_game_loaded() -> void:
+	var role = GameState.get_local_role()
+	var current_scene = get_tree().current_scene.scene_file_path if get_tree().current_scene else ""
+	
+	if GameState.save_data.player_scenes.get(role) == current_scene \
+		and GameState.save_data.player_positions.has(role):
+		global_position = GameState.save_data.player_positions[role]
+	
+	update_perspective_scale()

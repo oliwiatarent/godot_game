@@ -8,6 +8,7 @@ var waiting_for_response = false
 var time_elapsed = 0.0
 
 const SAM = 1
+const THIS_PUZZLE_FLAG: String = "communication_riddle_solved"
 
 signal riddle_closed
 

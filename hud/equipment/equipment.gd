@@ -34,6 +34,9 @@ func _ready():
 	#update_equipment_visuals()
 	number_of_slots = len(seq_slots_container.get_children())
 	
+	restore_from_game_state()
+	GameState.game_loaded.connect(restore_from_game_state)
+
 
 func _process(_delta):
 	#change_slot()
@@ -41,8 +44,34 @@ func _process(_delta):
 	if not selected_item.is_empty():
 		var mouse_pos = get_viewport().get_mouse_position()
 		following_icon.global_position = mouse_pos + Vector2(-16, -45)
+
+
+func sync_to_game_state() -> void:
+	var items = []
+	for container in [seq_slots_container, leq_slots_container]:
+		for slot in container.get_children():
+			if not slot.item_data.is_empty():
+				var entry = slot.item_data.duplicate()
+				if entry.get("icon") is Texture2D:
+					entry["icon_path"] = entry["icon"].resource_path
+				entry.erase("icon")
+				items.append(entry)
+	GameState.set_local_inventory(items)
+
+
+func restore_from_game_state() -> void:
+	for container in [seq_slots_container, leq_slots_container]:
+		for slot in container.get_children():
+			slot.clear_slot()
 	
-	
+	for entry in GameState.get_local_inventory():
+		var data: Dictionary = entry.duplicate()
+		var icon_path: String = data.get("icon_path", "")
+		if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+			data["icon"] = load(icon_path)
+		add_item(data, false)
+
+
 func add_new_slot(item_data = null):
 	var new_slot = slot_scene.instantiate()
 	connect_slot_signals(new_slot)
@@ -83,19 +112,22 @@ func open_equipment():
 		is_equipment_open = false
 	
 	
-func add_item(item_data):
+func add_item(item_data, sync_state: bool = true):
 	var slots = seq_slots_container.get_children()
 	for slot in slots:
 		if slot.item_data.is_empty():
 			slot.set_item(item_data)
+			if sync_state:
+				sync_to_game_state()
 			return true
 			
 	slots = leq_slots_container.get_children()
-			
 	for slot in slots:
 		if slot.item_data.is_empty():
 			slot.set_item(item_data)
 			animate_equipment_icon()
+			if sync_state:
+				sync_to_game_state()
 			break
 		
 	var seq_len = len(seq_slots_container.get_children())
@@ -104,10 +136,10 @@ func add_item(item_data):
 	if filled_slots >= leq_number_of_slots and filled_slots % seq_len == 0:
 		for j in range(len(seq_slots_container.get_children())):
 			add_new_slot()
-		
+	
 	return true
-	
-	
+
+
 func count_filled_slots():
 	var slots = leq_slots_container.get_children()
 	var count = 0
@@ -246,6 +278,7 @@ func handle_item_usage():
 		if selected_slot:
 			if not multiuse:
 				selected_slot.clear_slot()
+				sync_to_game_state()
 			clear_active_item()
 
 

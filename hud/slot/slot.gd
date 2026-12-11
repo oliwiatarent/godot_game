@@ -21,8 +21,8 @@ func _process(_delta):
 func set_item(data):
 	item_data = data
 	
-	if item_data['label'] != null:
-		tooltip_text = item_data['label']
+	if item_data.get('label') != null:
+		tooltip_text = item_data.get('label')
 	else:
 		tooltip_text = ''
 		

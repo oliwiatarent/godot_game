@@ -147,18 +147,43 @@ func join_game_with_code(code: String) -> void:
 	current_code = code.to_upper()
 	join_http.request(RELAY_URL + "/join/" + current_code, [], HTTPClient.METHOD_GET)
 
+# Game state
+
+func sync_client_location(scene_path: String, pos: Vector2) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_location.rpc_id(1, scene_path, pos)
+
+func sync_client_inventory(item_ids: Array) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_inventory.rpc_id(1, item_ids)
+
+func sync_flag(scope: String, flag_name: String, value: Variant) -> void:
+	if is_network_active():
+		_rpc_sync_flag.rpc(scope, flag_name, value)
+
 # Callbacks
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_load_game_state(state_data_dict: Dictionary) -> void:
 	get_tree().paused = false
-	var scene_path = state_data_dict.get("current_scene_path", "")
 	
 	if not is_host():
 		GameState.apply_remote_state(state_data_dict)
 	
+	var role = GameState.get_local_role()
+	var scenes = state_data_dict.get("player_scenes", {})
+	var scene_path = scenes.get(role, GameStateData.DEFAULT_SCENE)
+	
 	if ResourceLoader.exists(scene_path):
-		get_tree().change_scene_to_file(scene_path)
+		var current = get_tree().current_scene
+		if current != null and current.scene_file_path == scene_path:
+			get_tree().reload_current_scene()
+		else:
+			get_tree().change_scene_to_file(scene_path)
+		await get_tree().scene_changed
+		GameState.game_loaded.emit()
+	else:
+		push_error("Multiplayer Manager: Scene '" + scene_path + "' not found")
 
 @rpc("any_peer", "reliable")
 func receive_message(_sender_id: int, message: String) -> void:
@@ -169,6 +194,24 @@ func receive_message(_sender_id: int, message: String) -> void:
 		
 		if message_name == 'CommunicationRiddle':
 			EventBus.communication_riddle.emit(message_text)
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_location(scene_path: String, pos: Vector2) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_scenes["client"] = scene_path
+		GameState.save_data.player_positions["client"] = pos
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_inventory(item_ids: Array) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_inventories["client"] = item_ids.duplicate(true)
+
+@rpc("any_peer", "reliable")
+func _rpc_sync_flag(scope: String, flag_name: String, value: Variant) -> void:
+	if not GameState.save_data.puzzle_flags.has(scope):
+		GameState.save_data.puzzle_flags[scope] = {}
+	GameState.save_data.puzzle_flags[scope][flag_name] = value
+	GameState.state_updated.emit()
 
 # Signals
 

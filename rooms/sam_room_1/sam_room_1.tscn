@@ -56,19 +56,13 @@ polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1923, 1081, 1912, 1013,
 navigation_polygon = SubResource("NavigationPolygon_8b08o")
 
 [node name="Key" parent="." unique_id=1677656622 instance=ExtResource("4_6t00p")]
-visible = false
 position = Vector2(960, 932)
 scale = Vector2(2, 2)
-item_id = "key"
-label = "Key"
-multiuse = true
+item_id = "sam_key_01"
+label = "Use this key to open a door."
 
 [node name="ItemIcon" parent="Key" index="0" unique_id=1423757491]
-visible = false
 texture = ExtResource("6_c55dk")
-
-[node name="CollisionShape" parent="Key" index="1" unique_id=979193828]
-visible = false
 
 [node name="Locker" type="Area2D" parent="." unique_id=1813518461]
 z_index = 1
@@ -138,9 +132,8 @@ texture = ExtResource("11_17qua")
 [node name="Card" parent="LockerOpened" unique_id=1486615200 instance=ExtResource("4_6t00p")]
 position = Vector2(1097, 548)
 scale = Vector2(0.05, 0.05)
-item_id = "card"
-label = "Access Card"
-multiuse = true
+item_id = "sam_access_card_01"
+label = "Use this card to open a door."
 bypass_distance = true
 
 [node name="ItemIcon" parent="LockerOpened/Card" index="0" unique_id=1423757491]

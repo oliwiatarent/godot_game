@@ -72,6 +72,10 @@ func _finish() -> void:
 		tween.tween_property(child, "modulate:a", 0.0, 0.5)
 	await tween.finished
 	
+	GameState.set_flag("intro_watched", true)
+	if GameState.autosave_enabled:
+		GameState.save_game()
+	
 	_set_walking_blocked(false)
 	intro_finished.emit()
 	queue_free()

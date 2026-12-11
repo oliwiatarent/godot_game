@@ -24,8 +24,12 @@ var first_button_pressed = false
 func _ready() -> void:
 	close_button.pressed.connect(_on_close_button_pressed)
 	EventBus.communication_riddle.connect(_on_message_received)
-
 	dot_angle = calculate_radar_properties(radar_stripe, radar_dot, 0)
+	
+	if GameState.get_flag(THIS_PUZZLE_FLAG, false, "shared"):
+		EventBus.enable_objects.emit()
+		EventBus.enable_communication.emit()
+		return
 	
 	start_flashing()
 
@@ -81,3 +85,7 @@ func _on_message_received(message: String):
 	if message == 'ellie_connection_established':
 		EventBus.enable_objects.emit()
 		EventBus.enable_communication.emit()
+		
+		GameState.set_flag(THIS_PUZZLE_FLAG, true, "shared")
+		if GameState.autosave_enabled:
+			GameState.save_game()

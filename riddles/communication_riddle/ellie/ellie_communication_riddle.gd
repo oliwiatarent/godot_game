@@ -12,6 +12,11 @@ func _ready() -> void:
 	close_button.pressed.connect(_on_close_button_pressed)
 	dot_angle = calculate_radar_properties(radar_stripe, radar_dot, 5)
 	EventBus.communication_riddle.connect(_on_message_received)
+	
+	if GameState.get_flag(THIS_PUZZLE_FLAG, false, "shared"):
+		EventBus.enable_objects.emit()
+		EventBus.enable_communication.emit()
+		return
 
 
 func _process(delta: float) -> void:

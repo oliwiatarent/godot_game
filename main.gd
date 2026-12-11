@@ -24,6 +24,7 @@ func _ready() -> void:
 	add_child(instance)
 	move_child(instance, 1)
 	
+	var intro_should_play = not GameState.get_flag("intro_watched")
 	var intro: CanvasLayer = game_intro.instantiate()
 	add_child(intro)
-	intro.play_intro(true, multiplayer.is_server())
+	intro.play_intro(intro_should_play, MultiplayerManager.is_host())
