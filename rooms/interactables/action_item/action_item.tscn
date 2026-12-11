@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfkn3d7brjctf"]
 
-[ext_resource type="Script" uid="uid://1felkdmco583" path="res://rooms/action_item.gd" id="1_oghfa"]
+[ext_resource type="Script" uid="uid://1felkdmco583" path="res://rooms/interactables/action_item/action_item.gd" id="1_oghfa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1yu8o"]
 

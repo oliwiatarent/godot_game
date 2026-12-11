@@ -18,21 +18,25 @@ const ROOM_RIGHT = 'sam_room_2'
 
 func _ready() -> void:
 	riddle.riddle_closed.connect(_on_close_riddle_button_pressed)
+	
+	panel.interacted.connect(_on_panel_interacted)
+	locker.interacted.connect(_on_locker_interacted)
+	door.interacted.connect(_on_door_interacted)
+	
 	EventBus.enable_objects.connect(_on_voice_connection_established)
 	EventBus.sam_door_open.connect(_on_access_card_used)
 	EventBus.panel_turned_on.connect(_on_panel_turned_on)
 	
-	apply_room_state()
+	#apply_room_state()
 
 
-func _on_locker_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-		
-		set_item_active(panel, false)
-		extended_locker.show()
-		handle_window_operation()
+func _on_locker_interacted() -> void:
+	if window_opened:
+		return
+	
+	set_item_active(panel, false)
+	extended_locker.show()
+	handle_window_operation()
 
 
 func _on_locker_extended_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -64,16 +68,15 @@ func _on_locker_close_button_pressed() -> void:
 	handle_window_operation()
 
 
-func _on_door_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-			
-		change_active_all(false)
-		extended_door.show()
-		if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
-			change_door_status()
-		handle_window_operation()
+func _on_door_interacted() -> void:
+	if window_opened:
+		return
+		
+	change_active_all(false)
+	extended_door.show()
+	if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
+		change_door_status()
+	handle_window_operation()
 		
 
 func _on_door_extended_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -89,15 +92,15 @@ func _on_door_close_button_pressed() -> void:
 	handle_window_operation()
 
 
-func _on_panel_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if window_opened:
-			return
-			
-		change_active_all(false)
-			
-		riddle.show()
-		handle_window_operation()
+func _on_panel_interacted() -> void:
+	#if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if window_opened:
+		return
+		
+	change_active_all(false)
+		
+	riddle.show()
+	handle_window_operation()
 		
 		
 func _on_close_riddle_button_pressed():

@@ -35,3 +35,6 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_8b08o")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1984722540]
+
+[node name="CenterPoint" type="Marker2D" parent="." unique_id=1956814023]
+position = Vector2(-0.5, -185.5)

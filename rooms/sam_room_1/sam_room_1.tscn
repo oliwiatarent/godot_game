@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://b5n66eyocnorv" path="res://rooms/sam_room_1/sam_room_1.gd" id="1_g2qoj"]
 [ext_resource type="Texture2D" uid="uid://tsylbkpoi76e" path="res://assets/rooms/Sam_room_1/bg_sam_room1_normal.png" id="2_0scn8"]
 [ext_resource type="Texture2D" uid="uid://ddcm4ycbowoh8" path="res://assets/rooms/Sam_room_1/obj_sam_room1_panel_glow.png" id="3_crou2"]
-[ext_resource type="PackedScene" uid="uid://c4ot2tohx1s1d" path="res://rooms/pickable_item.tscn" id="4_6t00p"]
-[ext_resource type="PackedScene" uid="uid://by5kmeqssli5g" path="res://rooms/item_drop_area.tscn" id="6_crou2"]
+[ext_resource type="PackedScene" uid="uid://c4ot2tohx1s1d" path="res://rooms/interactables/pickable_item/pickable_item.tscn" id="4_6t00p"]
+[ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="4_a88op"]
+[ext_resource type="PackedScene" uid="uid://by5kmeqssli5g" path="res://rooms/interactables/item_drop_area/item_drop_area.tscn" id="6_crou2"]
 [ext_resource type="Texture2D" uid="uid://c612y585swtxg" path="res://assets/rooms/Sam_room_1/obj_sam_locker_closed.png" id="7_0scn8"]
 [ext_resource type="Texture2D" uid="uid://bcdn5vw6g5p0m" path="res://assets/rooms/Sam_room_1/obj_sam_locker_open.png" id="9_crou2"]
 [ext_resource type="Texture2D" uid="uid://h5im48b5ispa" path="res://assets/rooms/Sam_room_1/item_keycard.png" id="10_0scn8"]
@@ -20,9 +21,6 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedIn
 outlines = Array[PackedVector2Array]([PackedVector2Array(609, 984, 513, 922, 513, 849, 359, 849, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728, 736, 774, 1184, 772, 1501, 768, 1921, 991, 1922, 1083, 606, 1081)])
 agent_radius = 0.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1yu8o"]
-size = Vector2(443.5, 250.5)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crou2"]
 shader = ExtResource("12_0scn8")
 shader_parameter/blur_amount = 2.5
@@ -35,6 +33,9 @@ size = Vector2(458, 1002)
 
 [node name="SamRoom1" type="Node" unique_id=1154915183]
 script = ExtResource("1_g2qoj")
+
+[node name="SpawnPointInitial" type="Marker2D" parent="." unique_id=1308973521]
+position = Vector2(785.5522, 860.6017)
 
 [node name="SpawnPointRight" type="Marker2D" parent="." unique_id=341792175]
 position = Vector2(1486.638, 814.3813)
@@ -61,24 +62,40 @@ polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1920, 1080, 1919, 992, 
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_8b08o")
 
-[node name="Panel" type="Area2D" parent="." unique_id=996672647 groups=["interactive"]]
+[node name="Panel" type="Area2D" parent="." unique_id=700962028 groups=["interactive"]]
+script = ExtResource("4_a88op")
+interact_distance = 150.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel" unique_id=1257712595]
-position = Vector2(958, 471.75)
-shape = SubResource("RectangleShape2D_1yu8o")
+[node name="PanelCollision" type="CollisionPolygon2D" parent="Panel" unique_id=1920595811]
+polygon = PackedVector2Array(740, 348, 731, 548, 702, 593, 702, 627, 1217, 627, 1217, 589, 1190, 547, 1181, 349)
 
-[node name="Locker" type="Area2D" parent="." unique_id=1813518461 groups=["interactive"]]
+[node name="MeasurePoint" type="Marker2D" parent="Panel" unique_id=578056040]
+position = Vector2(962.09296, 526.6991)
+
+[node name="Locker" type="Area2D" parent="." unique_id=749808888 groups=["interactive"]]
 z_index = 1
+script = ExtResource("4_a88op")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="LockerCollision" type="CollisionPolygon2D" parent="Locker" unique_id=442081282]
 position = Vector2(-214, -133)
 polygon = PackedVector2Array(1484, 434, 1523, 409, 1674, 409, 1672, 899, 1524, 900, 1486, 867)
 
-[node name="Door" type="Area2D" parent="." unique_id=1253959193 groups=["interactive"]]
+[node name="MeasurePoint" type="Marker2D" parent="Locker" unique_id=2065844483]
+position = Vector2(1387.0964, 526.3509)
+
+[node name="Door" type="Area2D" parent="." unique_id=2087407834 groups=["interactive"]]
+script = ExtResource("4_a88op")
+interact_distance = 160.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=11015390]
 position = Vector2(-217, -120)
 polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 274)
+
+[node name="MeasurePoint" type="Marker2D" parent="Door" unique_id=1250871570]
+position = Vector2(1645.9697, 572.73883)
 
 [node name="LockerExtended" type="Area2D" parent="." unique_id=1999452425]
 visible = false
@@ -220,9 +237,6 @@ stretch_mode = 0
 [node name="SamCommunicationRiddle" parent="." unique_id=422766175 instance=ExtResource("10_nc8jo")]
 visible = false
 
-[connection signal="input_event" from="Panel" to="." method="_on_panel_input_event"]
-[connection signal="input_event" from="Locker" to="." method="_on_locker_input_event"]
-[connection signal="input_event" from="Door" to="." method="_on_door_input_event"]
 [connection signal="input_event" from="LockerExtended" to="." method="_on_locker_extended_input_event"]
 [connection signal="pressed" from="LockerExtended/LockerCloseButton" to="." method="_on_locker_close_button_pressed"]
 [connection signal="input_event" from="LockerOpened" to="." method="_on_locker_opened_input_event"]

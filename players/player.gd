@@ -115,7 +115,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			for item in result:
 				var collider = item["collider"]
 				
-				if collider.has_method("try_pick_up") or collider.has_method("open_riddle"):
+				if collider is PickableItem or \
+					collider is ActionItem or \
+					collider is InteractableArea:
 					target_item = collider
 					
 		var map = get_world_2d().navigation_map
@@ -141,6 +143,11 @@ func handleItemAction():
 	if target_item != null:
 		if target_item is PickableItem:
 			if target_item.try_pick_up():
+				target_item = null
+				is_navigating_with_mouse = false
+				
+		if target_item is InteractableArea:
+			if target_item.try_interact():
 				target_item = null
 				is_navigating_with_mouse = false
 				
