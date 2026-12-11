@@ -28,6 +28,7 @@ func _ready() -> void:
 	
 	add_child(instance)
 	move_child(instance, 1)
+	change_player_position(instance, 'Initial')
 
 	var intro: CanvasLayer = game_intro.instantiate()
 	add_child(intro)
@@ -47,12 +48,16 @@ func change_room(room_name, suffix = null) -> void:
 		add_child(instance)
 		move_child(instance, 1)
 		
-		var spawn_point_name
-		if suffix:
-			spawn_point_name = spawn_point_prefix + suffix
-		else:
-			spawn_point_name = spawn_point_prefix
-		
-		if instance.has_node(spawn_point_name):
-			var spawn_node = instance.get_node(spawn_point_name)
-			player.global_position = spawn_node.global_position
+		change_player_position(instance, suffix)
+
+
+func change_player_position(instance, suffix = null):
+	var spawn_point_name
+	if suffix:
+		spawn_point_name = spawn_point_prefix + suffix
+	else:
+		spawn_point_name = spawn_point_prefix
+	
+	if instance.has_node(spawn_point_name):
+		var spawn_node = instance.get_node(spawn_point_name)
+		player.global_position = spawn_node.global_position

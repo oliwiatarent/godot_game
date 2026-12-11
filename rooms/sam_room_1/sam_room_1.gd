@@ -13,10 +13,8 @@ extends BaseRoom
 @onready var reader_unlocked = $DoorExtended/ReaderUnlockedTexture
 @onready var door_collision = $DoorExtended/DoorCollision
 
-var window_opened = false
-
-var ROOM_ID = 'sam_room_1'
-var ROOM_RIGHT = 'sam_room_2'
+const ROOM_ID = 'sam_room_1'
+const ROOM_RIGHT = 'sam_room_2'
 
 func _ready() -> void:
 	riddle.riddle_closed.connect(_on_close_riddle_button_pressed)
@@ -34,7 +32,7 @@ func _on_locker_input_event(_viewport: Node, event: InputEvent, _shape_idx: int)
 		
 		set_item_active(panel, false)
 		extended_locker.show()
-		window_opened = handle_window_operation(window_opened)
+		handle_window_operation()
 
 
 func _on_locker_extended_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -63,7 +61,7 @@ func _on_locker_close_button_pressed() -> void:
 	extended_locker.hide()
 	set_item_active(card, false)
 	set_item_active(panel, true)
-	window_opened = handle_window_operation(window_opened)
+	handle_window_operation()
 
 
 func _on_door_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -75,7 +73,7 @@ func _on_door_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		extended_door.show()
 		if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
 			change_door_status()
-		window_opened = handle_window_operation(window_opened)
+		handle_window_operation()
 		
 
 func _on_door_extended_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -88,7 +86,7 @@ func _on_door_extended_input_event(_viewport: Node, event: InputEvent, _shape_id
 func _on_door_close_button_pressed() -> void:
 	extended_door.hide()
 	change_active_all(true)
-	window_opened = handle_window_operation(window_opened)
+	handle_window_operation()
 
 
 func _on_panel_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -99,7 +97,7 @@ func _on_panel_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) 
 		change_active_all(false)
 			
 		riddle.show()
-		window_opened = handle_window_operation(window_opened)
+		handle_window_operation()
 		
 		
 func _on_close_riddle_button_pressed():
@@ -109,7 +107,7 @@ func _on_close_riddle_button_pressed():
 		set_item_active(panel, true)
 		
 	riddle.hide()
-	window_opened = handle_window_operation(window_opened)
+	handle_window_operation()
 	
 
 func _on_voice_connection_established():

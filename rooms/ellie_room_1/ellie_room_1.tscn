@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bfm1whqpy66yd" path="res://assets/rooms/Ellie_room_1/Ellie_pokoj_1.png" id="1_4l57x"]
 [ext_resource type="Script" uid="uid://bsahq67tosqll" path="res://rooms/ellie_room_1/ellie_room_1.gd" id="1_txf1a"]
 [ext_resource type="Texture2D" uid="uid://hxw6oqsfd6c1" path="res://assets/rooms/Ellie_room_1/pokoj_1_ellie_tablica_pic.png" id="2_f61i1"]
+[ext_resource type="Texture2D" uid="uid://bfv4ed65hkjea" path="res://assets/rooms/Ellie_room_1/pokoj_ellie_bez_zdj.png" id="3_c64ed"]
 [ext_resource type="PackedScene" uid="uid://cjg4n6yprixqb" path="res://riddles/communication_riddle/ellie/ellie_communication_riddle.tscn" id="4_8gpuk"]
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="4_k3gim"]
+[ext_resource type="Texture2D" uid="uid://ddhbn14nqffui" path="res://assets/rooms/Ellie_room_1/pokoj_1_ellie_tablica_no_pic.png" id="5_cjn1d"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4l57x"]
 vertices = PackedVector2Array(1926, 1086, 119, 1086, 331, 960, 617, 980, 1392, 983, 1675, 954, 1459, 951)
@@ -22,6 +24,9 @@ load_path = "res://.godot/imported/close_button.png-ab99d24f6a639a40194dcc234c89
 [node name="EllieRoom1" type="Node" unique_id=876153472]
 script = ExtResource("1_txf1a")
 
+[node name="SpawnPointInitial" type="Marker2D" parent="." unique_id=580058634]
+position = Vector2(454.66846, 980.562)
+
 [node name="SpawnPointRight" type="Marker2D" parent="." unique_id=213634999]
 position = Vector2(1579.2085, 968.9923)
 
@@ -29,6 +34,12 @@ position = Vector2(1579.2085, 968.9923)
 position = Vector2(971.0833, 540)
 scale = Vector2(0.7096354, 0.70963544)
 texture = ExtResource("1_4l57x")
+
+[node name="BackgroundWithoutPicture" type="Sprite2D" parent="." unique_id=1035303201]
+visible = false
+position = Vector2(971.1666, 540)
+scale = Vector2(0.709908, 0.70963544)
+texture = ExtResource("3_c64ed")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=149595868]
 visible = false
@@ -65,10 +76,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.637)
 
-[node name="Texture" type="Sprite2D" parent="BoardExtended" unique_id=1955175550]
+[node name="BoardWithPicture" type="Sprite2D" parent="BoardExtended" unique_id=1955175550]
 position = Vector2(986.00006, 485.99997)
 scale = Vector2(0.63331795, 0.633318)
 texture = ExtResource("2_f61i1")
+
+[node name="BoardWithoutPicture" type="Sprite2D" parent="BoardExtended" unique_id=772380194]
+visible = false
+position = Vector2(985.5, 486.56137)
+scale = Vector2(0.6328617, 0.6328617)
+texture = ExtResource("5_cjn1d")
 
 [node name="BoardCloseButton" type="TextureButton" parent="BoardExtended" unique_id=2120843177]
 custom_maximum_size = Vector2(70, 70)

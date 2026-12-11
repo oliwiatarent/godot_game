@@ -13,7 +13,7 @@ var fade_speed: float = 1.5
 var flash_tween
 var first_button_pressed = false
 
-var ROOM_ID = 'sam_room_1'
+const ROOM_ID = 'sam_room_1'
 
 func _ready() -> void:
 	super._ready()
@@ -78,7 +78,6 @@ func _on_button_on_pressed() -> void:
 
 func apply_riddle_state():
 	if GameState.get_room_state(self.get('ROOM_ID'), 'riddle_completed', false):
-		update_prompts()
 		display_on.show()
 		button_on.hide()
 		button_gradient.hide()

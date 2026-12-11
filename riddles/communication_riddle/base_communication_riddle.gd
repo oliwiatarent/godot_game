@@ -14,6 +14,7 @@ signal riddle_closed
 
 func _ready():
 	visibility_changed.connect(_on_visibility_changed)
+	update_prompts()
 
 
 func _exit_tree():

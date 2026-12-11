@@ -8,7 +8,7 @@ var dot_angle: float = 0.0
 var fade_speed: float = 1.5
 var sam_waiting_for_response = false
 
-var ROOM_ID = 'ellie_room_1'
+const ROOM_ID = 'ellie_room_1'
 
 func _ready() -> void:
 	super._ready()
