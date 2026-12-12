@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ddcm4ycbowoh8" path="res://assets/rooms/Sam_room_1/obj_sam_room1_panel_glow.png" id="3_crou2"]
 [ext_resource type="PackedScene" uid="uid://c4ot2tohx1s1d" path="res://rooms/interactables/pickable_item/pickable_item.tscn" id="4_6t00p"]
 [ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="4_a88op"]
+[ext_resource type="Texture2D" uid="uid://b0abiargsxb3" path="res://assets/rooms/Sam_room_1/obj_sam_room1_reader_unlocked.png" id="5_vyql7"]
 [ext_resource type="PackedScene" uid="uid://by5kmeqssli5g" path="res://rooms/interactables/item_drop_area/item_drop_area.tscn" id="6_crou2"]
 [ext_resource type="Texture2D" uid="uid://c612y585swtxg" path="res://assets/rooms/Sam_room_1/obj_sam_locker_closed.png" id="7_0scn8"]
 [ext_resource type="Texture2D" uid="uid://bcdn5vw6g5p0m" path="res://assets/rooms/Sam_room_1/obj_sam_locker_open.png" id="9_crou2"]
@@ -96,6 +97,12 @@ polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 274)
 
 [node name="MeasurePoint" type="Marker2D" parent="Door" unique_id=1250871570]
 position = Vector2(1645.9697, 572.73883)
+
+[node name="ReaderUnlocked" type="Sprite2D" parent="." unique_id=863968731]
+visible = false
+modulate = Color(1, 1, 1, 0.5254902)
+position = Vector2(1811, 509)
+texture = ExtResource("5_vyql7")
 
 [node name="LockerExtended" type="Area2D" parent="." unique_id=1999452425]
 visible = false

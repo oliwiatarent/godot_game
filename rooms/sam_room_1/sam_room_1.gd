@@ -12,6 +12,7 @@ extends BaseRoom
 @onready var panel_glow = $PanelGlow
 @onready var reader_unlocked = $DoorExtended/ReaderUnlockedTexture
 @onready var door_collision = $DoorExtended/DoorCollision
+@onready var room_reader_unlocked = $ReaderUnlocked
 
 const ROOM_ID = 'sam_room_1'
 const ROOM_RIGHT = 'sam_room_2'
@@ -128,6 +129,7 @@ func change_active_all(active: bool):
 	
 func _on_access_card_used():
 	change_door_status()
+	room_reader_unlocked.show()
 	GameState.set_room_state(ROOM_ID, 'door_unlocked', true)
 	
 
@@ -145,6 +147,9 @@ func apply_room_state():
 		set_item_active(locker, false)
 		set_item_active(door, false)
 		set_item_active(card, false)
+		
+	if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
+		room_reader_unlocked.show()
 
 	
 func change_door_status():
