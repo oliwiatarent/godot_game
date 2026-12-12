@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cwkbq7fre1p1u" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_panel_screen_on.png" id="6_xt065"]
 [ext_resource type="Texture2D" uid="uid://b7uummsb3uinp" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_sos_button_down.png" id="7_xt065"]
 [ext_resource type="Texture2D" uid="uid://bd3agbmrj75tw" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_sos_button_up.png" id="9_xt065"]
-[ext_resource type="Texture2D" uid="uid://doe01r086nay0" path="res://assets/hud/close_button.png" id="13_jfq70"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="10_1p2j1"]
 [ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="14_yjvk0"]
 [ext_resource type="Texture2D" uid="uid://c25g1muwerqj3" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_radar_dot.png" id="16_8buvy"]
 
@@ -107,14 +107,11 @@ offset_bottom = 827.0
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_1yu8o")
 
-[node name="CloseButton" type="TextureButton" parent="." unique_id=1263722444]
-custom_maximum_size = Vector2(70, 70)
-offset_left = 1693.0
-offset_top = 100.0
-offset_right = 1763.0
-offset_bottom = 170.0
-texture_normal = ExtResource("13_jfq70")
-stretch_mode = 0
+[node name="CloseButton" parent="." unique_id=1662553915 instance=ExtResource("10_1p2j1")]
+offset_left = 1698.0
+offset_top = 102.0
+offset_right = 1768.0
+offset_bottom = 172.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1422982981]
 offset_left = 1226.0

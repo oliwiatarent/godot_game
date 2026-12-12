@@ -3,6 +3,9 @@ class_name BaseCommunicationRiddle
 
 @onready var prompts = $ScrollContainer/Prompts
 @onready var scroll_container = $ScrollContainer
+@onready var close_button = $CloseButton
+@onready var radar_stripe: TextureRect = $RadarStripe
+@onready var radar_dot: TextureRect = $RadarDot
 
 var waiting_for_response = false
 var time_elapsed = 0.0
@@ -14,6 +17,8 @@ signal riddle_closed
 
 func _ready():
 	visibility_changed.connect(_on_visibility_changed)
+	close_button.pressed.connect(_on_close_button_pressed)
+	
 	update_prompts()
 
 
@@ -32,7 +37,7 @@ func waiting_log(delta, message):
 		time_elapsed = 0.0
 
 
-func calculate_radar_properties(radar_stripe, radar_dot, pivot_offset_x):
+func calculate_radar_properties(pivot_offset_x):
 	radar_stripe.pivot_offset = Vector2(pivot_offset_x, radar_stripe.size.y)
 	
 	var stripe_center = radar_stripe.global_position + radar_stripe.pivot_offset
@@ -43,7 +48,7 @@ func calculate_radar_properties(radar_stripe, radar_dot, pivot_offset_x):
 	return rad_to_deg((dot_center - stripe_center).angle())
 
 
-func change_radar_objects(radar_stripe, radar_dot, dot_angle, delta, fade_speed, diff_1, diff_2):
+func change_radar_objects(dot_angle, delta, fade_speed, diff_1, diff_2):
 	radar_stripe.rotation_degrees += 90.0 * delta
 	
 	var current = wrapf(radar_stripe.rotation_degrees - 45.0, 0.0, 360.0)

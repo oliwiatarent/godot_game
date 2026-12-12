@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://bcdn5vw6g5p0m" path="res://assets/rooms/Sam_room_1/obj_sam_locker_open.png" id="9_crou2"]
 [ext_resource type="Texture2D" uid="uid://h5im48b5ispa" path="res://assets/rooms/Sam_room_1/item_keycard.png" id="10_0scn8"]
 [ext_resource type="Texture2D" uid="uid://d35isgydh7vd0" path="res://assets/rooms/Sam_room_1/obj_sam_door_right_locked.png" id="10_crou2"]
-[ext_resource type="Texture2D" uid="uid://doe01r086nay0" path="res://assets/hud/close_button.png" id="10_g2qoj"]
 [ext_resource type="PackedScene" uid="uid://d0u8c1ve2j4v" path="res://riddles/communication_riddle/sam/sam_communication_riddle.tscn" id="10_nc8jo"]
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="16_ttexi"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
 vertices = PackedVector2Array(1501, 768, 1921, 991, 1922, 1083, 606, 1081, 609, 984, 1184, 772, 736, 774, 513, 922, 513, 849, 359, 849, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728)
@@ -129,14 +129,11 @@ texture = ExtResource("7_0scn8")
 position = Vector2(799, 147)
 polygon = PackedVector2Array(-8, -36, -8, 815, 68, 880, 345, 878, 344, -79, 63, -82)
 
-[node name="LockerCloseButton" type="TextureButton" parent="LockerExtended" unique_id=946234912]
-custom_maximum_size = Vector2(70, 70)
-offset_left = 1264.0
-offset_top = 50.0
-offset_right = 1334.0
-offset_bottom = 120.0
-texture_normal = ExtResource("10_g2qoj")
-stretch_mode = 0
+[node name="LockerCloseButton" parent="LockerExtended" unique_id=1662553915 instance=ExtResource("16_ttexi")]
+offset_left = 1266.0
+offset_top = 66.0
+offset_right = 1336.0
+offset_bottom = 136.0
 
 [node name="LockerOpened" type="Area2D" parent="." unique_id=1367854015]
 visible = false
@@ -183,14 +180,11 @@ shape = SubResource("CircleShape2D_irhwn")
 position = Vector2(293, 23)
 polygon = PackedVector2Array(568, 41, 845, 44, 943, 31, 943, 993, 847, 1002, 567, 1007, 496, 940, 499, 87)
 
-[node name="LockerCloseButton" type="TextureButton" parent="LockerOpened" unique_id=1095338288]
-custom_maximum_size = Vector2(70, 70)
-offset_left = 1265.0
-offset_top = 52.0
-offset_right = 1335.0
-offset_bottom = 122.0
-texture_normal = ExtResource("10_g2qoj")
-stretch_mode = 0
+[node name="LockerCloseButton" parent="LockerOpened" unique_id=906383868 instance=ExtResource("16_ttexi")]
+offset_left = 1266.0
+offset_top = 66.0
+offset_right = 1336.0
+offset_bottom = 136.0
 
 [node name="DoorExtended" type="Area2D" parent="." unique_id=686376230]
 visible = false
@@ -232,14 +226,11 @@ position = Vector2(915, 545)
 shape = SubResource("RectangleShape2D_8b08o")
 disabled = true
 
-[node name="DoorCloseButton" type="TextureButton" parent="DoorExtended" unique_id=2052621480]
-custom_maximum_size = Vector2(70, 70)
-offset_left = 1303.0
-offset_top = 39.0
-offset_right = 1373.0
-offset_bottom = 109.0
-texture_normal = ExtResource("10_g2qoj")
-stretch_mode = 0
+[node name="DoorCloseButton" parent="DoorExtended" unique_id=467179328 instance=ExtResource("16_ttexi")]
+offset_left = 1304.0
+offset_top = 44.0
+offset_right = 1374.0
+offset_bottom = 114.0
 
 [node name="SamCommunicationRiddle" parent="." unique_id=422766175 instance=ExtResource("10_nc8jo")]
 visible = false

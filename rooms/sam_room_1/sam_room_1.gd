@@ -139,6 +139,8 @@ func _on_panel_turned_on():
 	
 	
 func apply_room_state():
+	set_item_active(card, false)
+	
 	var panel_on = GameState.get_room_state(ROOM_ID, 'panel_turned_on', false)
 	panel_glow.visible = panel_on
 
@@ -146,7 +148,6 @@ func apply_room_state():
 	if not riddle_completed:
 		set_item_active(locker, false)
 		set_item_active(door, false)
-		set_item_active(card, false)
 		
 	if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
 		room_reader_unlocked.show()

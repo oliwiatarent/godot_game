@@ -1,8 +1,6 @@
 extends BaseCommunicationRiddle
 
-@onready var radar_stripe: TextureRect = $RadarStripe
-@onready var radar_dot: TextureRect = $RadarDot
-@onready var close_button: TextureButton = $CloseButton
+
 @onready var button_on = $ButtonOn
 @onready var button_off = $ButtonOff
 @onready var button_gradient = $Gradient
@@ -18,17 +16,16 @@ const ROOM_ID = 'sam_room_1'
 func _ready() -> void:
 	super._ready()
 	
-	close_button.pressed.connect(_on_close_button_pressed)
 	EventBus.communication_riddle.connect(_on_message_received)
 
-	dot_angle = calculate_radar_properties(radar_stripe, radar_dot, 0)
+	dot_angle = calculate_radar_properties(0)
 	
 	start_flashing()
 	apply_riddle_state()
 
 
 func _process(delta: float) -> void:
-	change_radar_objects(radar_stripe, radar_dot, dot_angle, delta, fade_speed, -5.0, 50.0)
+	change_radar_objects(dot_angle, delta, fade_speed, -5.0, 50.0)
 	
 	waiting_log(delta, 'Waiting for the response...')
 	
