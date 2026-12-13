@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://xkf7jc2anr8d"]
+
+[ext_resource type="Script" uid="uid://c5kwlu0nl0kai" path="res://hud/info_bubble/info_bubble.gd" id="1_jhlet"]
+[ext_resource type="StyleBox" uid="uid://bjjwow31avgu5" path="res://assets/styles/rounded_info_bubble.tres" id="2_78n7v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cqka4"]
+
+[node name="InfoBubble" type="CanvasLayer" unique_id=1244011385 groups=["info_bubble"]]
+layer = 16
+script = ExtResource("1_jhlet")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1171009738]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = ExtResource("2_78n7v")
+
+[node name="InfoLabel" type="Label" parent="PanelContainer" unique_id=420906064]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_cqka4")
+
+[node name="FadeoutTimer" type="Timer" parent="." unique_id=896810391]
+wait_time = 4.0
+one_shot = true

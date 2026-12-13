@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://isydy1oaklfe" path="res://assets/rooms/Sam_room_1/Sam_pokoj_1_szafka_OPEN.png" id="11_17qua"]
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
 [ext_resource type="Texture2D" uid="uid://ciberkkjnlb8g" path="res://assets/rooms/Sam_room_1/Sam_pokoj_drzwi.png" id="12_thfc0"]
+[ext_resource type="PackedScene" uid="uid://nbmipa4syxv3" path="res://rooms/inspectable_item.tscn" id="13_crou2"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
 vertices = PackedVector2Array(1728, 913, 1920, 1003, 1922, 1083, 0, 1080, 1627, 921, 244, 884, 1409, 884, 0, 1006)
@@ -53,6 +54,7 @@ polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
 polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1923, 1081, 1912, 1013, 1724, 915, 1624, 921, 1399, 886, 241, 885, 5, 1008, 2, 1081)
 
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1882325018]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_8b08o")
 
 [node name="Key" parent="." unique_id=1677656622 instance=ExtResource("4_6t00p")]
@@ -200,6 +202,16 @@ stretch_mode = 0
 position = Vector2(730.5, 539.5)
 shape = SubResource("RectangleShape2D_1yu8o")
 
+[node name="LeftDoorInspect" parent="." unique_id=1554368502 groups=["interactive"] instance=ExtResource("13_crou2")]
+position = Vector2(93, 503)
+info_text = "That door won't be here much longer..."
+display_time = 3.0
+
+[node name="CollisionShape2D" parent="LeftDoorInspect" index="0" unique_id=467028015]
+position = Vector2(5.0000005, 138.99997)
+scale = Vector2(9.781251, 27.124998)
+polygon = PackedVector2Array(-10, -13.66, 10, -11.6, 10, 9.76, -10, 13.345)
+
 [node name="SamCommunicationRiddle" parent="." unique_id=422766175 instance=ExtResource("10_nc8jo")]
 visible = false
 
@@ -214,3 +226,4 @@ visible = false
 
 [editable path="Key"]
 [editable path="LockerOpened/Card"]
+[editable path="LeftDoorInspect"]

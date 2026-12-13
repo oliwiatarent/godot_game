@@ -17,6 +17,7 @@ var is_walking_disabled = false
 var last_position = Vector2.ZERO
 var stuck_frame_count = 0
 var target_item
+var target_click_pos = Vector2.ZERO
 
 
 func _ready():
@@ -62,8 +63,8 @@ func movement_handler():
 		is_navigating_with_mouse = false
 		velocity = keyboard_input * speed
 	elif is_navigating_with_mouse:
-		handleItemAction()
 		if navigation_agent.is_navigation_finished():
+			handleItemAction()
 			is_navigating_with_mouse = false
 			velocity = Vector2.ZERO
 		else:
@@ -115,8 +116,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			for item in result:
 				var collider = item["collider"]
 				
-				if collider.has_method("try_pick_up") or collider.has_method("open_riddle"):
+				if collider.has_method("try_pick_up") \
+				or collider.has_method("open_riddle") \
+				or collider.has_method("inspect"):
 					target_item = collider
+					target_click_pos = event.position
 					
 		var map = get_world_2d().navigation_map
 		
@@ -138,16 +142,21 @@ func update_perspective_scale():
 	
 	
 func handleItemAction():
-	if target_item != null:
-		if target_item is PickableItem:
-			if target_item.try_pick_up():
-				target_item = null
-				is_navigating_with_mouse = false
-				
-		if target_item is ActionItem:
-			if target_item.open_riddle():
-				target_item = null
-				is_navigating_with_mouse = false
+	if target_item == null:
+		return
+		
+	if target_item is PickableItem:
+		if target_item.try_pick_up():
+			target_item = null
+			is_navigating_with_mouse = false
+	if target_item is ActionItem:
+		if target_item.open_riddle():
+			target_item = null
+			is_navigating_with_mouse = false
+	if target_item is InspectableItem:
+		if target_item.inspect(target_click_pos):
+			target_item = null
+			is_navigating_with_mouse = false
 
 
 func _on_disable_walking():
