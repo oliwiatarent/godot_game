@@ -7,7 +7,6 @@ class_name BaseCommunicationRiddle
 @onready var radar_stripe: TextureRect = $RadarStripe
 @onready var radar_dot: TextureRect = $RadarDot
 
-var waiting_for_response = false
 var time_elapsed = 0.0
 
 const SAM = 1
@@ -22,12 +21,8 @@ func _ready():
 	update_prompts()
 
 
-func _exit_tree():
-	GameState.set_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', prompts.text)
-	
-
 func waiting_log(delta, message):
-	if waiting_for_response:
+	if GameState.get_room_state(self.get('ROOM_ID'), 'waiting_for_response', false):
 		time_elapsed += delta
 
 		if time_elapsed >= 2.0:
@@ -64,6 +59,7 @@ func change_radar_objects(dot_angle, delta, fade_speed, diff_1, diff_2):
 		
 func append_log(new_message: String) -> void:
 	prompts.text += '> ' + new_message + '\n'
+	GameState.set_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', prompts.text)
 		
 	await get_tree().process_frame
 	await get_tree().process_frame

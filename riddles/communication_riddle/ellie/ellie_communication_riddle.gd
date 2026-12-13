@@ -20,25 +20,25 @@ func _process(delta: float) -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if not sam_waiting_for_response:
+	if not GameState.get_room_state(ROOM_ID, 'sam_waiting_for_response', false):
 		return
 		
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_Y:
-			sam_waiting_for_response = false
 			append_log('Y')
-			waiting_for_response = true
+			GameState.set_room_state(ROOM_ID, 'sam_waiting_for_response', false)
+			GameState.set_room_state(ROOM_ID, 'waiting_for_response', true)
 			MultiplayerManager.send_message('CommunicationRiddle;ellie_responded')
 	
 	
 func _on_message_received(message: String):
 	if message == 'sam_button_pressed':
 		append_log('Attempt to establish communication [Y]')
-		sam_waiting_for_response = true
+		GameState.set_room_state(ROOM_ID, 'sam_waiting_for_response', true)
 		
 	if message == 'sam_second_button_pressed':
 		append_log('Voice transmission established')
-		waiting_for_response = false
+		GameState.set_room_state(ROOM_ID, 'waiting_for_response', false)
 		EventBus.enable_objects.emit()
 		EventBus.enable_communication.emit()
 		MultiplayerManager.send_message('CommunicationRiddle;ellie_connection_established')

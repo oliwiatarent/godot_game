@@ -9,7 +9,6 @@ extends BaseCommunicationRiddle
 var dot_angle: float = 0.0
 var fade_speed: float = 1.5
 var flash_tween
-var first_button_pressed = false
 
 const ROOM_ID = 'sam_room_1'
 
@@ -38,7 +37,7 @@ func start_flashing() -> void:
 
 func _on_message_received(message: String):
 	if message == 'ellie_responded':
-		waiting_for_response = false
+		GameState.set_room_state(ROOM_ID, 'waiting_for_response', false)
 		
 		append_log('Connecting...')
 		await get_tree().create_timer(4).timeout
@@ -60,21 +59,32 @@ func _on_button_on_pressed() -> void:
 	button_gradient.hide()
 	button_on.hide()
 	
-	if not first_button_pressed:
+	if not GameState.get_room_state(ROOM_ID, 'first_button_pressed', false):
 		display_on.show()
 		
 		MultiplayerManager.send_message("CommunicationRiddle;sam_button_pressed")
 		EventBus.panel_turned_on.emit()
 		append_log('Sent distress call')
-		waiting_for_response = true
-		first_button_pressed = true
+		GameState.set_room_state(ROOM_ID, 'waiting_for_response', true)
+		GameState.set_room_state(ROOM_ID, 'first_button_pressed', true)
 	else:
 		append_log('Response sent')
 		MultiplayerManager.send_message("CommunicationRiddle;sam_second_button_pressed")
 
 
 func apply_riddle_state():
-	if GameState.get_room_state(self.get('ROOM_ID'), 'riddle_completed', false):
+	var first_button_pressed = GameState.get_room_state(ROOM_ID, 'first_button_pressed', false)
+	var riddle_completed = GameState.get_room_state(ROOM_ID, 'riddle_completed', false)
+	var waiting_for_response = GameState.get_room_state(ROOM_ID, 'waiting_for_response', false)
+	
+	if first_button_pressed:
 		display_on.show()
+		
+	if first_button_pressed and not riddle_completed:
+		if waiting_for_response:
+			button_on.hide()
+			button_gradient.hide()
+			
+	if riddle_completed:
 		button_on.hide()
 		button_gradient.hide()

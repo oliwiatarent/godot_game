@@ -56,6 +56,7 @@ func _on_picture_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 				var success = equipment.add_item(data)
 				if success:
 					change_picture_visibility_status()
+					set_item_active(picture, false)
 					GameState.set_room_state(ROOM_ID, 'picture_taken', true)
 					set_item_active(picture, false)
 					
@@ -102,18 +103,18 @@ func _on_door_right_interacted() -> void:
 		
 		
 func apply_room_state():
+	set_item_active(picture, false)
+	
 	var riddle_completed = GameState.get_room_state(ROOM_ID, 'riddle_completed', false)
 	if not riddle_completed:
 		set_item_active(board, false)
-		set_item_active(picture, false)
 		set_item_active(door_right, false)
 		
 	var picture_taken = GameState.get_room_state(ROOM_ID, 'picture_taken', false)
-	if riddle_completed and picture_taken:
+	if picture_taken:
 		change_picture_visibility_status()
 		
 		
 func change_picture_visibility_status():
-	set_item_active(picture, false)
 	board_without_picture.visible = true
 	background_without_picture.visible = true
