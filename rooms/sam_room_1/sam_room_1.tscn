@@ -93,7 +93,7 @@ metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=11015390]
 position = Vector2(-217, -120)
-polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 274)
+polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 676, 2057, 680, 2057, 580, 1985, 580, 1982, 274)
 
 [node name="MeasurePoint" type="Marker2D" parent="Door" unique_id=1250871570]
 position = Vector2(1645.9697, 572.73883)
