@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfm1whqpy66yd"
-path="res://.godot/imported/Ellie_pokoj_1.png-45b19ffe94ea9192de5ecf86368b0c7c.ctex"
+uid="uid://bo0ncidsla8yl"
+path="res://.godot/imported/obj_ellie_radar_sweep.png-d74e3de8a13d5ebcd5ad4c1f6c22e77c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Ellie_room_1/Ellie_pokoj_1.png"
-dest_files=["res://.godot/imported/Ellie_pokoj_1.png-45b19ffe94ea9192de5ecf86368b0c7c.ctex"]
+source_file="res://assets/rooms/Ellie_room_1/biurko/obj_ellie_radar_sweep.png"
+dest_files=["res://.godot/imported/obj_ellie_radar_sweep.png-d74e3de8a13d5ebcd5ad4c1f6c22e77c.ctex"]
 
 [params]
 

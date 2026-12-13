@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs6lxf04pghgg"
-path="res://.godot/imported/item3.png-bf33042ecc498413decb01f4a46d633a.ctex"
+uid="uid://ds4y1ohorvopq"
+path="res://.godot/imported/bg_ellie_room1_normal.png-2639cf04eb2e07e1a529c2d4a40704ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/item3.png"
-dest_files=["res://.godot/imported/item3.png-bf33042ecc498413decb01f4a46d633a.ctex"]
+source_file="res://assets/rooms/Ellie_room_1/bg_ellie_room1_normal.png"
+dest_files=["res://.godot/imported/bg_ellie_room1_normal.png-2639cf04eb2e07e1a529c2d4a40704ab.ctex"]
 
 [params]
 

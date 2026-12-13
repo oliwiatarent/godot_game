@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0x5hxe6pojsr"
-path="res://.godot/imported/pokoj_1_Ellie_zagadka_1_pasek_radaru.png-c22202630df35ca53b96a3d9bc846335.ctex"
+uid="uid://b3updqdmw4r0y"
+path="res://.godot/imported/obj_ellie_board_closeup_pic.png-ad372e24a9dad9c36dbef7edade3b0aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Ellie_room_1/biurko/pokoj_1_Ellie_zagadka_1_pasek_radaru.png"
-dest_files=["res://.godot/imported/pokoj_1_Ellie_zagadka_1_pasek_radaru.png-c22202630df35ca53b96a3d9bc846335.ctex"]
+source_file="res://assets/rooms/Ellie_room_1/obj_ellie_board_closeup_pic.png"
+dest_files=["res://.godot/imported/obj_ellie_board_closeup_pic.png-ad372e24a9dad9c36dbef7edade3b0aa.ctex"]
 
 [params]
 

@@ -32,8 +32,8 @@ func waiting_log(delta, message):
 		time_elapsed = 0.0
 
 
-func calculate_radar_properties(pivot_offset_x):
-	radar_stripe.pivot_offset = Vector2(pivot_offset_x, radar_stripe.size.y)
+func calculate_radar_properties():
+	radar_stripe.pivot_offset = Vector2(0, radar_stripe.size.y)
 	
 	var stripe_center = radar_stripe.global_position + radar_stripe.pivot_offset
 	var dot_center = radar_dot.global_position + (radar_dot.size / 2.0)

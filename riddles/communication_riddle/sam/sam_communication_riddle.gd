@@ -17,7 +17,7 @@ func _ready() -> void:
 	
 	EventBus.communication_riddle.connect(_on_message_received)
 
-	dot_angle = calculate_radar_properties(0)
+	dot_angle = calculate_radar_properties()
 	
 	start_flashing()
 	apply_riddle_state()

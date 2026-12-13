@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddhbn14nqffui"
-path="res://.godot/imported/pokoj_1_ellie_tablica_no_pic.png-2533bec62990b6d2c3e36d946a97f1b6.ctex"
+uid="uid://ce1rtli2820t5"
+path="res://.godot/imported/obj_ellie_radar_dot.png-ee287c3209f46fac866d9647d083f1c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Ellie_room_1/pokoj_1_ellie_tablica_no_pic.png"
-dest_files=["res://.godot/imported/pokoj_1_ellie_tablica_no_pic.png-2533bec62990b6d2c3e36d946a97f1b6.ctex"]
+source_file="res://assets/rooms/Ellie_room_1/biurko/obj_ellie_radar_dot.png"
+dest_files=["res://.godot/imported/obj_ellie_radar_dot.png-ee287c3209f46fac866d9647d083f1c5.ctex"]
 
 [params]
 

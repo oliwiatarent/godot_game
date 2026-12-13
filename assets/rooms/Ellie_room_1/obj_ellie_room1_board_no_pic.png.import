@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmbrnrucwb5pp"
-path="res://.godot/imported/pokoj_1_Ellie_zagadka_1.png-7a7b25b1953a818718ff160b1d5eb98c.ctex"
+uid="uid://cbgislwm82a6j"
+path="res://.godot/imported/obj_ellie_room1_board_no_pic.png-a47f9a56170095b66eb534c1198a4235.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Ellie_room_1/biurko/pokoj_1_Ellie_zagadka_1.png"
-dest_files=["res://.godot/imported/pokoj_1_Ellie_zagadka_1.png-7a7b25b1953a818718ff160b1d5eb98c.ctex"]
+source_file="res://assets/rooms/Ellie_room_1/obj_ellie_room1_board_no_pic.png"
+dest_files=["res://.godot/imported/obj_ellie_room1_board_no_pic.png-a47f9a56170095b66eb534c1198a4235.ctex"]
 
 [params]
 

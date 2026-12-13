@@ -3,13 +3,13 @@ extends BaseRoom
 @onready var board = $Board
 @onready var board_extended = $BoardExtended
 @onready var board_without_picture = $BoardExtended/BoardWithoutPicture
-@onready var background_without_picture = $BackgroundWithoutPicture
+@onready var room_board_no_pic = $BoardNoPic
 @onready var desk = $Desk
 @onready var riddle = $EllieCommunicationRiddle
 @onready var picture = $BoardExtended/Picture
 @onready var door_right = $DoorRight
 
-const picture_texture = preload("res://assets/items/item_Ellie_zdjecie.png")
+const picture_texture = preload("res://assets/items/item_ellie_photo.png")
 
 const ROOM_ID = 'ellie_room_1'
 const ROOM_RIGHT = 'ellie_room_2'
@@ -117,4 +117,4 @@ func apply_room_state():
 		
 func change_picture_visibility_status():
 	board_without_picture.visible = true
-	background_without_picture.visible = true
+	room_board_no_pic.visible = true
