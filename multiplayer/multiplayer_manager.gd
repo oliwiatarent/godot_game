@@ -167,6 +167,15 @@ func request_host_save() -> void:
 	elif is_network_active():
 		_rpc_request_save.rpc_id(1)
 
+func sync_room_state(scope: String, room_id: String, key: String, value: Variant) -> void:
+	if not is_network_active():
+		return
+	if is_host():
+		if scope == "shared":
+			_rpc_sync_room_state.rpc(scope, room_id, key, value)
+	else:
+		_rpc_sync_room_state.rpc_id(1, scope, room_id, key, value)
+
 # Callbacks
 
 @rpc("authority", "call_local", "reliable")
@@ -217,12 +226,25 @@ func _rpc_sync_flag(scope: String, flag_name: String, value: Variant) -> void:
 	if not GameState.save_data.puzzle_flags.has(scope):
 		GameState.save_data.puzzle_flags[scope] = {}
 	GameState.save_data.puzzle_flags[scope][flag_name] = value
-	GameState.state_updated.emit()
+	if is_host():
+		GameState.trigger_autosave()
 
 @rpc("any_peer", "reliable")
 func _rpc_request_save() -> void:
 	if MultiplayerManager.is_host():
 		GameState.save_game()
+
+@rpc("any_peer", "reliable")
+func _rpc_sync_room_state(scope: String, room_id: String, key: String, value: Variant) -> void:
+	if not GameState.save_data.rooms_state.has(scope):
+		GameState.save_data.rooms_state[scope] = {}
+	if not GameState.save_data.rooms_state[scope].has(room_id):
+		GameState.save_data.rooms_state[scope][room_id] = {}
+	
+	GameState.save_data.rooms_state[scope][room_id][key] = value
+	
+	if is_host():
+		GameState.trigger_autosave()
 
 # Signals
 

@@ -8,6 +8,9 @@ const SAVE_LOCATION = "user://saved.tres"
 var autosave_enabled: bool = true
 var save_data: GameStateData = GameStateData.new()
 
+func _ready() -> void:
+	state_updated.connect(trigger_autosave)
+
 func trigger_autosave() -> void:
 	if not autosave_enabled:
 		return
@@ -51,7 +54,7 @@ func load_game() -> Error:
 		return ERR_FILE_CORRUPT
 	
 	save_data = loaded.duplicate(true)
-	state_updated.emit()
+	game_loaded.emit()
 	return OK
 
 # Save data
@@ -93,7 +96,7 @@ func set_room_state(room_id: String, key: String, value: Variant, scope: String 
 	if not save_data.rooms_state[target_scope].has(room_id):
 		save_data.rooms_state[target_scope][room_id] = {}
 	save_data.rooms_state[target_scope][room_id][key] = value
-	# TODO: MultiplayerManager.sync_room_state(target_scope, room_id, key, value)
+	MultiplayerManager.sync_room_state(target_scope, room_id, key, value)
 	state_updated.emit()
 
 func get_room_state(room_id: String, key: String, default: Variant = null, scope: String = "local") -> Variant:
@@ -104,4 +107,3 @@ func get_room_state(room_id: String, key: String, default: Variant = null, scope
 
 func apply_remote_state(state_data_dict: Dictionary) -> void:
 	save_data.from_dict(state_data_dict)
-	state_updated.emit()
