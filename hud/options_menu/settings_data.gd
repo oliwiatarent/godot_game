@@ -9,3 +9,4 @@ class_name SettingsData
 	"SFX": 100.0,
 	"Communication": 100.0
 }
+@export var autosave_enabled: bool = true
