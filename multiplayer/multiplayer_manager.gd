@@ -149,9 +149,13 @@ func join_game_with_code(code: String) -> void:
 
 # Game state
 
-func sync_client_location(scene_path: String, pos: Vector2) -> void:
+func sync_client_position(pos: Vector2) -> void:
 	if not is_host() and is_network_active():
-		_rpc_update_client_location.rpc_id(1, scene_path, pos)
+		_rpc_update_client_position.rpc_id(1, pos)
+
+func sync_client_scene(scene_path: String) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_scene.rpc_id(1, scene_path)
 
 func sync_client_inventory(item_ids: Array) -> void:
 	if not is_host() and is_network_active():
@@ -181,13 +185,10 @@ func sync_room_state(scope: String, room_id: String, key: String, value: Variant
 @rpc("authority", "call_local", "reliable")
 func _rpc_load_game_state(state_data_dict: Dictionary) -> void:
 	get_tree().paused = false
+	var scene_path = GameStateData.DEFAULT_SCENE
 	
 	if not is_host():
 		GameState.apply_remote_state(state_data_dict)
-	
-	var role = GameState.get_local_role()
-	var scenes = state_data_dict.get("player_scenes", {})
-	var scene_path = scenes.get(role, GameStateData.DEFAULT_SCENE)
 	
 	if ResourceLoader.exists(scene_path):
 		var current = get_tree().current_scene
@@ -211,10 +212,14 @@ func receive_message(_sender_id: int, message: String) -> void:
 			EventBus.communication_riddle.emit(message_text)
 
 @rpc("any_peer", "reliable")
-func _rpc_update_client_location(scene_path: String, pos: Vector2) -> void:
+func _rpc_update_client_position(pos: Vector2) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_positions["client"] = pos
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_scene(scene_path: String) -> void:
 	if multiplayer.is_server():
 		GameState.save_data.player_scenes["client"] = scene_path
-		GameState.save_data.player_positions["client"] = pos
 
 @rpc("any_peer", "reliable")
 func _rpc_update_client_inventory(item_ids: Array) -> void:

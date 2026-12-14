@@ -59,12 +59,25 @@ func load_game() -> Error:
 
 # Save data
 
-func set_player_location(scene_path: String, pos: Vector2) -> void:
+func set_player_position(pos: Vector2) -> void:
+	var role = get_local_role()
+	save_data.player_positions[role] = pos
+	MultiplayerManager.sync_client_position(pos)
+	state_updated.emit()
+
+func get_player_position() -> Variant:
+	var role = get_local_role()
+	return save_data.player_positions.get(role, null)
+
+func set_player_scene(scene_path: String) -> void:
 	var role = get_local_role()
 	save_data.player_scenes[role] = scene_path
-	save_data.player_positions[role] = pos
-	MultiplayerManager.sync_client_location(scene_path, pos)
+	MultiplayerManager.sync_client_scene(scene_path)
 	state_updated.emit()
+
+func get_player_scene() -> String:
+	var role = get_local_role()
+	return save_data.player_scenes.get(role, GameStateData.DEFAULT_SCENE)
 
 func set_local_inventory(item_ids: Array) -> void:
 	var role = get_local_role()

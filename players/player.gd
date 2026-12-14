@@ -155,11 +155,9 @@ func update_perspective_scale():
 
 
 func report_location() -> void:
-	if not is_inside_tree() or get_tree().current_scene == null:
+	if not is_inside_tree():
 		return
-	var scene_path = get_tree().current_scene.scene_file_path
-	if not scene_path.is_empty():
-		GameState.set_player_location(scene_path, global_position)
+	GameState.set_player_position(global_position)
 
 
 func handleItemAction():
@@ -191,11 +189,8 @@ func _on_enable_walking():
 
 
 func _on_game_loaded() -> void:
-	var role = GameState.get_local_role()
-	var current_scene = get_tree().current_scene.scene_file_path if get_tree().current_scene else ""
-	
-	if GameState.save_data.player_scenes.get(role) == current_scene \
-		and GameState.save_data.player_positions.has(role):
-		global_position = GameState.save_data.player_positions[role]
+	var saved_pos = GameState.get_player_position()
+	if saved_pos != null:
+		global_position = saved_pos
 	
 	update_perspective_scale()
