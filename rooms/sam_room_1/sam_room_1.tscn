@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d0u8c1ve2j4v" path="res://riddles/communication_riddle/sam/sam_communication_riddle.tscn" id="10_nc8jo"]
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
+[ext_resource type="Texture2D" uid="uid://b2cl07c7ai2p0" path="res://assets/items/item_01_karta_dostepu.png" id="12_qcbfl"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="16_ttexi"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
@@ -99,7 +100,6 @@ polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 676, 2057, 
 position = Vector2(1645.9697, 572.73883)
 
 [node name="ReaderUnlocked" type="Sprite2D" parent="." unique_id=863968731]
-visible = false
 modulate = Color(1, 1, 1, 0.5254902)
 position = Vector2(1811, 509)
 texture = ExtResource("5_vyql7")
@@ -160,8 +160,8 @@ texture = ExtResource("9_crou2")
 position = Vector2(971.99994, 377.00003)
 rotation = 0.80808747
 scale = Vector2(0.05, 0.05)
-item_id = "access_card"
-label = "Access Card"
+item_id = "sam_access_card_01"
+label = "Use this card to open a door."
 multiuse = true
 picked_up_state = "access_card_picked_up"
 room = "sam_room_1"
@@ -185,6 +185,18 @@ offset_left = 1266.0
 offset_top = 66.0
 offset_right = 1336.0
 offset_bottom = 136.0
+
+[node name="Keycard" parent="." unique_id=1769548073 instance=ExtResource("4_6t00p")]
+position = Vector2(960, 932)
+scale = Vector2(2, 2)
+item_id = "sam_access_card_01"
+label = "Use this access card to open a door."
+picked_up_state = "sam_access_card_01_picked_up"
+room = "sam_room_1"
+
+[node name="ItemIcon" parent="Keycard" index="0" unique_id=1423757491]
+scale = Vector2(0.039840646, 0.03984064)
+texture = ExtResource("12_qcbfl")
 
 [node name="DoorExtended" type="Area2D" parent="." unique_id=686376230]
 visible = false
@@ -214,7 +226,7 @@ scale = Vector2(1.0890411, 1.0890411)
 texture = ExtResource("12_a88op")
 
 [node name="CardDropArea" parent="DoorExtended" unique_id=753373900 instance=ExtResource("6_crou2")]
-required_item_id = "access_card"
+required_item_id = "sam_access_card_01"
 action = "sam_door_open"
 
 [node name="CollisionArea" parent="DoorExtended/CardDropArea" index="0" unique_id=1869377970]
@@ -243,4 +255,5 @@ visible = false
 [connection signal="pressed" from="DoorExtended/DoorCloseButton" to="." method="_on_door_close_button_pressed"]
 
 [editable path="LockerOpened/Card"]
+[editable path="Keycard"]
 [editable path="DoorExtended/CardDropArea"]

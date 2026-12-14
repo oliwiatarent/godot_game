@@ -29,12 +29,13 @@ func _ready() -> void:
 	add_child(instance)
 	move_child(instance, 1)
 	change_player_position(instance, 'Initial')
-
+	
+	var intro_should_play = not GameState.get_flag("intro_watched")
 	var intro: CanvasLayer = game_intro.instantiate()
 	add_child(intro)
-	intro.play_intro(true, multiplayer.is_server())
-	
-	
+	intro.play_intro(intro_should_play, MultiplayerManager.is_host())
+
+
 func change_room(room_name, suffix = null) -> void:
 	for child in get_children():
 		if "Room" in child.name:

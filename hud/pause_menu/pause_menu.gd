@@ -17,7 +17,7 @@ func _update_game_state_buttons() -> void:
 	save_button.visible = is_host
 	load_button.visible = is_host
 	if is_host:
-		load_button.disabled = not FileAccess.file_exists(GameState.SAVE_LOCATION)
+		load_button.disabled = not GameState.has_save_file()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -3,7 +3,7 @@ class_name PickableItem
 
 @export_group('Pickable Item Properties')
 @export var item_id: String = ""
-@export var label: String = ""
+@export_multiline var label: String = ""
 @export var pickup_distance: float = 100.0
 @export var multiuse: bool = false
 @export var picked_up_state: String = ""
@@ -11,6 +11,12 @@ class_name PickableItem
 @export var bypass_distance: bool = false
 
 var is_picked: bool = false
+
+func _ready():
+	if picked_up_state != "" and room != "":
+		if GameState.get_room_state(room, picked_up_state, false):
+			queue_free()
+
 
 func try_pick_up():
 	if is_picked:
@@ -41,7 +47,7 @@ func try_pick_up():
 			return true
 			
 	return false
-	
+
 
 func _input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:

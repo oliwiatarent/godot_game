@@ -1,33 +1,47 @@
 extends Node
 
-signal game_loaded
+@warning_ignore("unused_signal") signal game_loaded
 signal state_updated
 
 const SAVE_LOCATION = "user://saved.tres"
 
+var autosave_enabled: bool = true
 var save_data: GameStateData = GameStateData.new()
 
-func _ready() -> void:
-	_update_current_scene_path()
-
-func _update_current_scene_path() -> void:
-	if not is_inside_tree():
+func trigger_autosave() -> void:
+	if not autosave_enabled:
 		return
-	var current_scene = get_tree().current_scene
-	if current_scene != null and not current_scene.scene_file_path.is_empty():
-		if save_data.current_scene_path != current_scene.scene_file_path:
-			save_data.current_scene_path = current_scene.scene_file_path
-			state_updated.emit()
+	MultiplayerManager.request_host_save()
+
+func get_local_role() -> String:
+	return "host" if MultiplayerManager.is_host() else "client"
+
+func has_save_file() -> bool:
+	return FileAccess.file_exists(SAVE_LOCATION)
+
+func reset_state() -> void:
+	save_data = GameStateData.new()
+	state_updated.emit()
+
+func _resolve_flag_scope(scope: String) -> String:
+	if scope == "local":
+		return get_local_role()
+	return scope
+
+# Save file
 
 func save_game() -> Error:
-	_update_current_scene_path()
+	if not MultiplayerManager.is_host():
+		return OK
 	var err = ResourceSaver.save(save_data, SAVE_LOCATION)
 	if err != OK:
 		push_error("Error: Could not save game (%s)" % error_string(err))
 	return err
 
 func load_game() -> Error:
-	if not FileAccess.file_exists(SAVE_LOCATION):
+	if not MultiplayerManager.is_host():
+		return OK
+	if not has_save_file():
 		push_warning("Warning: No save file found")
 		return ERR_FILE_NOT_FOUND
 	
@@ -37,39 +51,57 @@ func load_game() -> Error:
 		return ERR_FILE_CORRUPT
 	
 	save_data = loaded.duplicate(true)
-	game_loaded.emit()
 	state_updated.emit()
 	return OK
 
+# Save data
+
+func set_player_location(scene_path: String, pos: Vector2) -> void:
+	var role = get_local_role()
+	save_data.player_scenes[role] = scene_path
+	save_data.player_positions[role] = pos
+	MultiplayerManager.sync_client_location(scene_path, pos)
+	state_updated.emit()
+
+func set_local_inventory(item_ids: Array) -> void:
+	var role = get_local_role()
+	save_data.player_inventories[role] = item_ids.duplicate(true)
+	MultiplayerManager.sync_client_inventory(item_ids)
+	state_updated.emit()
+
+func get_local_inventory() -> Array:
+	var role = get_local_role()
+	var result = []
+	for id in save_data.player_inventories.get(role, []):
+		result.append(id)
+	return result
+
+func set_flag(flag_name: String, value: Variant, scope: String = "local") -> void:
+	var target_scope = _resolve_flag_scope(scope)
+	save_data.puzzle_flags[target_scope][flag_name] = value
+	MultiplayerManager.sync_flag(target_scope, flag_name, value)
+	state_updated.emit()
+
+func get_flag(flag_name: String, default_value: Variant = false, scope: String = "local") -> Variant:
+	var target_scope = _resolve_flag_scope(scope)
+	return save_data.puzzle_flags.get(target_scope, {}).get(flag_name, default_value)
+
+func set_room_state(room_id: String, key: String, value: Variant, scope: String = "local") -> void:
+	var target_scope = _resolve_flag_scope(scope)
+	if not save_data.rooms_state.has(target_scope):
+		save_data.rooms_state[target_scope] = {}
+	if not save_data.rooms_state[target_scope].has(room_id):
+		save_data.rooms_state[target_scope][room_id] = {}
+	save_data.rooms_state[target_scope][room_id][key] = value
+	# TODO: MultiplayerManager.sync_room_state(target_scope, room_id, key, value)
+	state_updated.emit()
+
+func get_room_state(room_id: String, key: String, default: Variant = null, scope: String = "local") -> Variant:
+	var target_scope = _resolve_flag_scope(scope)
+	return save_data.rooms_state.get(target_scope, {}).get(room_id, {}).get(key, default)
+
+# Syncing
+
 func apply_remote_state(state_data_dict: Dictionary) -> void:
 	save_data.from_dict(state_data_dict)
-	game_loaded.emit()
 	state_updated.emit()
-
-func set_puzzle_flag(flag_name: String, value: Variant) -> void:
-	save_data.puzzle_flags[flag_name] = value
-	state_updated.emit()
-
-func get_puzzle_flag(flag_name: String) -> Variant:
-	return save_data.puzzle_flags.get(flag_name)
-	
-func set_room_state(room_id: String, key: String, value: Variant) -> void:
-	if not save_data.rooms_state.has(room_id):
-		save_data.rooms_state[room_id] = {}
-	save_data.rooms_state[room_id][key] = value
-	state_updated.emit()
-	
-func get_room_state(room_id: String, key: String, default: Variant = null) -> Variant:
-	if not save_data.rooms_state.has(room_id):
-		return default
-	return save_data.rooms_state[room_id].get(key, default)
-
-func add_item(item_id: String) -> void:
-	if not save_data.inventory.has(item_id):
-		save_data.inventory.append(item_id)
-		state_updated.emit()
-
-func remove_item(item_id: String) -> void:
-	if save_data.inventory.has(item_id):
-		save_data.inventory.erase(item_id)
-		state_updated.emit()
