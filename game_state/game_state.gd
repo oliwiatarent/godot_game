@@ -94,6 +94,11 @@ func get_local_inventory() -> Array:
 
 func set_flag(flag_name: String, value: Variant, scope: String = "local") -> void:
 	var target_scope = _resolve_flag_scope(scope)
+	if target_scope == "shared" and not MultiplayerManager.is_host():
+		MultiplayerManager.sync_flag(target_scope, flag_name, value)
+		return
+	if not save_data.rooms_state.has(target_scope):
+		save_data.rooms_state[target_scope] = {}
 	save_data.puzzle_flags[target_scope][flag_name] = value
 	MultiplayerManager.sync_flag(target_scope, flag_name, value)
 	state_updated.emit()
@@ -104,6 +109,9 @@ func get_flag(flag_name: String, default_value: Variant = false, scope: String =
 
 func set_room_state(room_id: String, key: String, value: Variant, scope: String = "local") -> void:
 	var target_scope = _resolve_flag_scope(scope)
+	if target_scope == "shared" and not MultiplayerManager.is_host():
+		MultiplayerManager.sync_room_state(target_scope, room_id, key, value)
+		return
 	if not save_data.rooms_state.has(target_scope):
 		save_data.rooms_state[target_scope] = {}
 	if not save_data.rooms_state[target_scope].has(room_id):
