@@ -18,7 +18,8 @@ const DEFAULT_SCENE: String = "res://main.tscn"
 }
 @export var rooms_state: Dictionary = {
 	"host": {},
-	"client": {}
+	"client": {},
+	"shared": {}
 }
 @export var player_positions: Dictionary = {}
 
@@ -32,10 +33,20 @@ func to_dict() -> Dictionary:
 	}
 
 func from_dict(data: Dictionary) -> void:
-	player_scenes = data.get("player_scenes").duplicate(true)
-	player_inventories = data.get("player_inventories").duplicate(true)
-	player_positions = data.get("player_positions").duplicate(true)
-	rooms_state = data.get("rooms_state").duplicate(true)
+	player_scenes = data.get("player_scenes", {
+		"host": DEFAULT_SCENE,
+		"client": DEFAULT_SCENE
+	}).duplicate(true)
+	player_inventories = data.get("player_inventories", {
+		"host": [],
+		"client": []
+	}).duplicate(true)
+	rooms_state = data.get("rooms_state", {
+		"host": {},
+		"client": {},
+		"shared": {}
+	}).duplicate(true)
+	player_positions = data.get("player_positions", {}).duplicate(true)
 	
 	var loaded_flags = data.get("puzzle_flags", {})
 	puzzle_flags = {
