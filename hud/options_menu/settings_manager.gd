@@ -22,6 +22,8 @@ func load_settings():
 	is_modified = false
 
 func apply_settings() -> void:
+	GameState.autosave_enabled = settings_data.autosave_enabled
+	
 	var current_window_size = DisplayServer.window_get_size()
 	var current_fullscreen = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	

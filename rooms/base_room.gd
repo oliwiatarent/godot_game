@@ -1,13 +1,16 @@
 extends Node
 class_name BaseRoom
 
-func handle_window_operation(window_opened):
+var main_controller: Node
+var window_opened = false
+
+func handle_window_operation():
 	if window_opened:
 		EventBus.enable_walking.emit()
-		return false
+		window_opened = false
 	else:
 		EventBus.disable_walking.emit()
-		return true
+		window_opened = true
 
 
 func set_item_active(item, active: bool) -> void:
