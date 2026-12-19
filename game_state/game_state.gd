@@ -97,8 +97,8 @@ func set_flag(flag_name: String, value: Variant, scope: String = "local") -> voi
 	if target_scope == "shared" and not MultiplayerManager.is_host():
 		MultiplayerManager.sync_flag(target_scope, flag_name, value)
 		return
-	if not save_data.rooms_state.has(target_scope):
-		save_data.rooms_state[target_scope] = {}
+	if not save_data.puzzle_flags.has(target_scope):
+		save_data.puzzle_flags[target_scope] = {}
 	save_data.puzzle_flags[target_scope][flag_name] = value
 	MultiplayerManager.sync_flag(target_scope, flag_name, value)
 	state_updated.emit()
