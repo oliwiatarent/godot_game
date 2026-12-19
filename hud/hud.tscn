@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://3ttce3y31klv" path="res://hud/equipment/equipment.tscn" id="2_2gk58"]
 [ext_resource type="PackedScene" uid="uid://20vdcnp17lqu" path="res://hud/drawing_board/drawing_board.tscn" id="2_318vg"]
 [ext_resource type="PackedScene" uid="uid://bnta1a83nie7g" path="res://hud/voice_chat/voice_chat.tscn" id="3_318vg"]
+[ext_resource type="PackedScene" uid="uid://xkf7jc2anr8d" path="res://hud/info_bubble/info_bubble.tscn" id="4_fjv1a"]
 [ext_resource type="PackedScene" uid="uid://dk41hq1mkqp0m" path="res://hud/activity_feed/activity_feed.tscn" id="5_svhta"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yv7nh"]
@@ -30,6 +31,8 @@ offset_bottom = -690.0
 
 [node name="Equipment" parent="." unique_id=980494502 instance=ExtResource("2_2gk58")]
 layer = 10
+
+[node name="InfoBubble" parent="." unique_id=1244011385 instance=ExtResource("4_fjv1a")]
 
 [node name="DrawingBoard" parent="." unique_id=665837428 instance=ExtResource("2_318vg")]
 

@@ -15,12 +15,13 @@
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
 [ext_resource type="Texture2D" uid="uid://b2cl07c7ai2p0" path="res://assets/items/item_01_karta_dostepu.png" id="12_qcbfl"]
+[ext_resource type="PackedScene" uid="uid://nbmipa4syxv3" path="res://rooms/inspectable_item.tscn" id="13_crou2"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="16_ttexi"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
-vertices = PackedVector2Array(1501, 768, 1921, 991, 1922, 1083, 606, 1081, 609, 984, 1184, 772, 736, 774, 513, 922, 513, 849, 359, 849, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 5, 4, 7, 8), PackedInt32Array(9, 10, 11), PackedInt32Array(9, 11, 12), PackedInt32Array(8, 9, 12, 13), PackedInt32Array(14, 15, 6, 8, 13)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(609, 984, 513, 922, 513, 849, 359, 849, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728, 736, 774, 1184, 772, 1501, 768, 1921, 991, 1922, 1083, 606, 1081)])
+vertices = PackedVector2Array(473, 880, 357, 877, 210, 870, 419, 764, 475, 769, 1501, 768, 1921, 991, 1922, 1083, 606, 1081, 609, 984, 1184, 772, 736, 774, 551, 724, 723, 728)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9, 10), PackedInt32Array(11, 10, 9, 0), PackedInt32Array(11, 0, 4, 12, 13)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(609, 984, 473, 880, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728, 736, 774, 1184, 772, 1501, 768, 1921, 991, 1922, 1083, 606, 1081)])
 agent_radius = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crou2"]
@@ -47,21 +48,18 @@ position = Vector2(960, 540)
 texture = ExtResource("2_0scn8")
 
 [node name="PanelGlow" type="Sprite2D" parent="." unique_id=1526513588]
-visible = false
 position = Vector2(969, 639)
 texture = ExtResource("3_crou2")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=1446041254]
-visible = false
 
 [node name="ScreenBoundaries" type="CollisionPolygon2D" parent="Boundaries" unique_id=1456958526]
 polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
 
 [node name="RoomObjects" type="CollisionPolygon2D" parent="Boundaries" unique_id=1307150337]
-polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1920, 1080, 1919, 992, 1504, 767, 1310, 768, 1267, 729, 1198, 728, 1183, 777, 736, 775, 725, 729, 539, 724, 209, 865, 353, 877, 358, 856, 411, 841, 512.0523, 861.8198, 510, 920, 527, 965, 609, 967, 607, 1083, 2, 1081)
+polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1920, 1080, 1919, 992, 1504, 767, 1310, 768, 1267, 729, 1198, 728, 1183, 777, 736, 775, 725, 729, 553, 723, 474, 770, 423, 765, 209, 870, 333, 874, 384, 856, 492, 877, 518, 914, 610, 984, 607, 1083, 2, 1081)
 
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1882325018]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_8b08o")
 
 [node name="Panel" type="Area2D" parent="." unique_id=700962028 groups=["interactive"]]
@@ -244,6 +242,17 @@ offset_top = 44.0
 offset_right = 1374.0
 offset_bottom = 114.0
 
+[node name="LeftDoorInspect" parent="." unique_id=1554368502 groups=["interactive"] instance=ExtResource("13_crou2")]
+position = Vector2(93, 503)
+info_text = "That door won't be here much longer..."
+display_time = 3.0
+one_shot = true
+
+[node name="CollisionShape2D" parent="LeftDoorInspect" index="0" unique_id=467028015]
+position = Vector2(5.0000005, 138.99997)
+scale = Vector2(9.781251, 27.124998)
+polygon = PackedVector2Array(7.1565475, -17.732721, 29.853031, -14.525347, 29.64856, 5.0138245, 7.0543118, 9.032257)
+
 [node name="SamCommunicationRiddle" parent="." unique_id=422766175 instance=ExtResource("10_nc8jo")]
 visible = false
 
@@ -257,3 +266,4 @@ visible = false
 [editable path="LockerOpened/Card"]
 [editable path="Keycard"]
 [editable path="DoorExtended/CardDropArea"]
+[editable path="LeftDoorInspect"]
