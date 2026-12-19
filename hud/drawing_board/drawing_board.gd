@@ -27,9 +27,7 @@ func _ready() -> void:
 		undo_button.visible = false
 		clear_button.visible = false
 	
-	_setup_button_feedback(close_board_button)
-	_setup_button_feedback(undo_button)
-	_setup_button_feedback(clear_button)
+	_update_interactive_group()
 	
 	visible_y = get_viewport_rect().size.y * board_open_y_ratio
 	hidden_y = get_viewport_rect().size.y - board_peek_height
@@ -50,6 +48,7 @@ func set_board_open(open_state: bool) -> void:
 		return
 	is_open = open_state
 	close_board_button.visible = is_open
+	_update_interactive_group()
 	
 	if tween and tween.is_valid():
 		tween.kill()
@@ -80,21 +79,10 @@ func _on_canvas_clear_button_pressed() -> void:
 func _on_close_board_button_pressed() -> void:
 	set_board_open(false)
 
-func _setup_button_feedback(btn: TextureButton) -> void:
-	if not btn:
-		return
-	btn.self_modulate = Color(1.0, 1.0, 1.0)
-	
-	btn.mouse_entered.connect(func():
-		if not btn.button_pressed:
-			btn.self_modulate = Color(1.25, 1.25, 1.25)
-	)
-	btn.mouse_exited.connect(func():
-		btn.self_modulate = Color(1.0, 1.0, 1.0)
-	)
-	btn.button_down.connect(func():
-		btn.self_modulate = Color(0.8, 0.8, 0.8)
-	)
-	btn.button_up.connect(func():
-		btn.self_modulate = Color(1.25, 1.25, 1.25) if btn.is_hovered() else Color(1.0, 1.0, 1.0)
-	)
+func _update_interactive_group() -> void:
+	if is_open:
+		panel_container.remove_from_group("interactive")
+		panel_container.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	else:
+		panel_container.add_to_group("interactive")
+		panel_container.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
