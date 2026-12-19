@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://nbmipa4syxv3"]
+
+[ext_resource type="Script" uid="uid://dfgjkm6810pf5" path="res://rooms/inspectable_item.gd" id="1_r7mje"]
+
+[node name="InspectableItem" type="Area2D" unique_id=1554368502]
+script = ExtResource("1_r7mje")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=467028015]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)

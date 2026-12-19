@@ -42,11 +42,6 @@ func start_flashing() -> void:
 	flash_tween.tween_property(button_gradient, "modulate:a", 1.0, 0.6)
 
 
-func _on_button_on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	pass
-		
-		
-
 func _on_message_received(message: String):
 	if message == 'ellie_responded':
 		waiting_for_response = false
