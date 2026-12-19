@@ -21,10 +21,13 @@ func show_info_bubble(text: String, pos: Vector2, duration: float = 4.0) -> void
 	bubble.modulate.a = 1.0
 	bubble.show()
 	
+	bubble.reset_size()
+	var bubble_size = bubble.get_combined_minimum_size()
+	
 	var viewport_size = get_viewport().get_visible_rect().size
 	var target_pos = Vector2(
-		clamp(pos.x, 16.0, viewport_size.x - bubble.size.x - 16.0),
-		clamp(pos.y, 16.0, viewport_size.y - bubble.size.y - 16.0)
+		clamp(pos.x, 16.0, viewport_size.x - bubble_size.x - 16.0),
+		clamp(pos.y, 16.0, viewport_size.y - bubble_size.y - 16.0)
 	)
 	bubble.position = target_pos
 	is_showing = true

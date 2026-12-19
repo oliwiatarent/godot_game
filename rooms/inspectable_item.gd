@@ -11,8 +11,10 @@ func inspect(pos: Vector2) -> bool:
 		return false
 	
 	var bubble = get_tree().get_first_node_in_group("info_bubble")
-	if bubble:
-		bubble.show_info_bubble(info_text, pos + offset, display_time)
+	if not bubble:
+		return false
+	
+	bubble.show_info_bubble(info_text, pos + offset, display_time)
 	
 	if one_shot:
 		queue_free()
