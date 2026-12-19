@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d1uox31sloev2"]
+
+[ext_resource type="Texture2D" uid="uid://bbvjwf5xa0myw" path="res://assets/rooms/Ellie_room_2/Ellie_pokoj_techniczny.jpeg" id="1_5h12a"]
+[ext_resource type="Script" uid="uid://bdmq5xolvhj2d" path="res://rooms/ellie_room_2/ellie_room_2.gd" id="1_e7aap"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5h12a"]
+vertices = PackedVector2Array(1387, 997, 1600, 1083, 130, 1082, 598, 1006, 317, 967, 604, 969)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(317, 967, 604, 969, 598, 1006, 1387, 997, 1600, 1083, 147, 1081)])
+agent_radius = 0.0
+
+[node name="EllieRoom2" type="Node" unique_id=23112742]
+script = ExtResource("1_e7aap")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=2000543380]
+position = Vector2(350.32593, 989.6732)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1247685314]
+position = Vector2(968, 543)
+scale = Vector2(0.71191394, 0.711914)
+texture = ExtResource("1_5h12a")
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1035702333]
+visible = false
+
+[node name="ScreenBoundaries" type="CollisionPolygon2D" parent="Boundaries" unique_id=802122545]
+polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
+
+[node name="RoomObjects" type="CollisionPolygon2D" parent="Boundaries" unique_id=49215680]
+polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1600, 1082, 1388, 996, 604, 1005, 605, 968, 319, 966, 131, 1082, 2, 1081)
+
+[node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=671056862]
+navigation_polygon = SubResource("NavigationPolygon_5h12a")
+
+[node name="Door" type="Area2D" parent="." unique_id=1968990135 groups=["interactive"]]
+position = Vector2(968, 543)
+scale = Vector2(0.71191394, 0.711914)
+
+[node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=697745354]
+position = Vector2(-3035.4792, -726.2113)
+polygon = PackedVector2Array(1706.6669, 269.6955, 1696.8342, 1483.3252, 1858.3706, 1483.3252, 2042.3816, 1365.3335, 2045.1909, 353.97534, 1736.1648, 264.07684)
+
+[connection signal="input_event" from="Door" to="." method="_on_door_input_event"]

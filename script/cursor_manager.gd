@@ -18,8 +18,8 @@ func _ready() -> void:
 	hand_clicked_img = hand_clicked_img.get_image()
 	hand_clicked_img.resize(50, 50, Image.INTERPOLATE_LANCZOS)
 	
-	Input.set_custom_mouse_cursor(arrow_img, Input.CURSOR_ARROW, Vector2(0, 0))
-	Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(4, 0))
+	set_cursor_arrow()
+	set_cursor_hand()
 	
 	change_default_cursor(get_tree().root)
 	get_tree().node_added.connect(_on_node_added)
@@ -70,10 +70,10 @@ func check_intersection() -> bool:
 		
 		if not is_mouse_button_pressed:
 			if is_hand_active:
-				Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(4, 0))
+				set_cursor_hand()
 				Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 			else:
-				Input.set_custom_mouse_cursor(arrow_img, Input.CURSOR_ARROW, Vector2(0, 0))
+				set_cursor_arrow()
 				Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 				
 	return found_interactable
@@ -85,10 +85,10 @@ func _input(event: InputEvent) -> void:
 		
 		if is_mouse_button_pressed:
 			if is_hand_active:
-				Input.set_custom_mouse_cursor(hand_clicked_img, Input.CURSOR_POINTING_HAND, Vector2(4, 0))
+				set_cursor_hand_clicked()
 		else:
 			if is_hand_active:
-				Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(4, 0))
+				set_cursor_hand()
 			_reset_cursor_delayed()
 
 
@@ -99,10 +99,10 @@ func _reset_cursor_delayed() -> void:
 		return
 	
 	if check_intersection():
-		Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(4, 0))
+		set_cursor_hand()
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 	else:
-		Input.set_custom_mouse_cursor(arrow_img, Input.CURSOR_ARROW, Vector2(0, 0))
+		set_cursor_arrow()
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		
 		
@@ -116,3 +116,15 @@ func change_default_cursor(node: Node) -> void:
 func _on_node_added(node: Node) -> void:
 	if node is BaseButton:
 		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		
+		
+func set_cursor_arrow():
+	Input.set_custom_mouse_cursor(arrow_img, Input.CURSOR_ARROW, Vector2(0, 0))
+	
+		
+func set_cursor_hand():
+	Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(1, 1))
+	
+	
+func set_cursor_hand_clicked():
+	Input.set_custom_mouse_cursor(hand_clicked_img, Input.CURSOR_POINTING_HAND, Vector2(6, 6))

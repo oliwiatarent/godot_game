@@ -19,6 +19,7 @@ var stuck_frame_count = 0
 var target_item
 var target_click_pos = Vector2.ZERO
 
+var stopped: bool = false
 
 func _ready():
 	var screen_size = get_viewport_rect().size
@@ -26,16 +27,30 @@ func _ready():
 	
 	EventBus.disable_walking.connect(_on_disable_walking)
 	EventBus.enable_walking.connect(_on_enable_walking)
+	GameState.game_loaded.connect(_on_game_loaded)
 	
 	navigation_agent.path_desired_distance = 10.0
 	navigation_agent.target_desired_distance = 60.0
 	
-	update_perspective_scale()
+	_on_game_loaded()
+	report_location()
 
 
 func _physics_process(_delta):
+	var prev_pos = global_position
 	movement_handler()
+	_sync_position(prev_pos)
+
+
+func _sync_position(prev_pos: Vector2) -> void:
+	var is_moving = global_position.distance_squared_to(prev_pos) > 0.01
 	
+	if is_moving:
+		stopped = true
+	elif stopped:
+		stopped = false
+		report_location()
+
 
 func movement_handler():
 	if is_walking_disabled:
@@ -116,12 +131,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			for item in result:
 				var collider = item["collider"]
 				
-				if collider.has_method("try_pick_up") \
-				or collider.has_method("open_riddle") \
-				or collider.has_method("inspect"):
+				if collider is PickableItem or \
+					collider is ActionItem or \
+					collider is InteractableArea or \
+					collider is InspectableItem:
 					target_item = collider
 					target_click_pos = event.position
-					
+		
 		var map = get_world_2d().navigation_map
 		
 		if NavigationServer2D.map_get_iteration_id(map) == 0:
@@ -139,12 +155,18 @@ func update_perspective_scale():
 	factor = clamp(factor, 0.0, 1.0)
 	var current_scale = lerp(min_scale, max_scale, factor)
 	scale = Vector2(current_scale, current_scale)
-	
-	
+
+
+func report_location() -> void:
+	if not is_inside_tree():
+		return
+	GameState.set_player_position(global_position)
+
+
 func handleItemAction():
 	if target_item == null:
 		return
-		
+	
 	if target_item is PickableItem:
 		if target_item.try_pick_up():
 			target_item = null
@@ -157,6 +179,10 @@ func handleItemAction():
 		if target_item.inspect(target_click_pos):
 			target_item = null
 			is_navigating_with_mouse = false
+	if target_item is InteractableArea:
+		if target_item.try_interact():
+			target_item = null
+			is_navigating_with_mouse = false
 
 
 func _on_disable_walking():
@@ -167,3 +193,11 @@ func _on_disable_walking():
 func _on_enable_walking():
 	if is_walking_disabled != false:
 		is_walking_disabled = false
+
+
+func _on_game_loaded() -> void:
+	var saved_pos = GameState.get_player_position()
+	if saved_pos != null:
+		global_position = saved_pos
+	
+	update_perspective_scale()

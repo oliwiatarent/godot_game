@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ia2ju0il7eln"]
+
+[ext_resource type="Script" uid="uid://bmhov4r0dun85" path="res://rooms/sam_room_2/sam_room_2.gd" id="1_8d6ml"]
+[ext_resource type="Texture2D" uid="uid://cvxrpwxsvjmoh" path="res://assets/rooms/Sam_room_2/Sam_pokoj_2.jpeg" id="2_xfxro"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7fhwk"]
+vertices = PackedVector2Array(1922, 1083, 0, 1080, 446, 861, 557, 862, 676, 811, 1841, 806, 1920, 838)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5, 6)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(446, 861, 557, 862, 676, 811, 1841, 806, 1920, 838, 1922, 1083, 0, 1080)])
+agent_radius = 0.0
+
+[node name="SamRoom2" type="Node" unique_id=555774167]
+script = ExtResource("1_8d6ml")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1742251972]
+position = Vector2(315.1834, 985.77124)
+gizmo_extents = 417.9
+
+[node name="Door" type="Area2D" parent="SpawnPoint" unique_id=930720027 groups=["interactive"]]
+visible = false
+
+[node name="DoorCollision" type="CollisionPolygon2D" parent="SpawnPoint/Door" unique_id=1938750516]
+visible = false
+polygon = PackedVector2Array(1759, 323, 1759, 930, 1862.7867, 980.7986, 1996, 1046, 1996, 251)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=375639654]
+position = Vector2(1248, 538)
+scale = Vector2(0.8164063, 0.8164063)
+texture = ExtResource("2_xfxro")
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1493126318]
+visible = false
+
+[node name="ScreenBoundaries" type="CollisionPolygon2D" parent="Boundaries" unique_id=196516583]
+polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
+
+[node name="RoomObjects" type="CollisionPolygon2D" parent="Boundaries" unique_id=812059334]
+polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1921, 839, 1845, 808, 675, 812, 555, 862, 456, 863, -3, 1080, -1, 1079)
+
+[node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1713214279]
+navigation_polygon = SubResource("NavigationPolygon_7fhwk")
+
+[node name="DoorLeft" type="Area2D" parent="." unique_id=1452542865 groups=["interactive"]]
+
+[node name="DoorLeftCollision" type="CollisionPolygon2D" parent="DoorLeft" unique_id=884497589]
+polygon = PackedVector2Array(73, 258, 28, 320, 30, 1032, 58, 1038, 353, 909, 350, 361, 321, 311, 120, 255)
+
+[node name="Door" type="Area2D" parent="." unique_id=1014547878 groups=["interactive"]]
+visible = false
+
+[node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=349739492]
+visible = false
+polygon = PackedVector2Array(1759, 323, 1759, 930, 1862.7867, 980.7986, 1996, 1046, 1996, 251)
+
+[connection signal="input_event" from="DoorLeft" to="." method="_on_door_left_input_event"]

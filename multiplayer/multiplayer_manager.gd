@@ -147,18 +147,69 @@ func join_game_with_code(code: String) -> void:
 	current_code = code.to_upper()
 	join_http.request(RELAY_URL + "/join/" + current_code, [], HTTPClient.METHOD_GET)
 
+# Game state
+
+func request_host_save() -> void:
+	if is_host():
+		GameState.save_game()
+	elif is_network_active():
+		_rpc_request_save.rpc_id(1)
+
+func sync_client_position(pos: Vector2) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_position.rpc_id(1, pos)
+
+func sync_client_scene(scene_path: String) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_scene.rpc_id(1, scene_path)
+
+func sync_client_inventory(item_ids: Array) -> void:
+	if not is_host() and is_network_active():
+		_rpc_update_client_inventory.rpc_id(1, item_ids)
+
+func sync_flag(scope: String, flag_name: String, value: Variant) -> void:
+	if not is_network_active():
+		return
+	if is_host():
+		if scope == "shared":
+			_rpc_apply_flag.rpc(scope, flag_name, value)
+	else:
+		_rpc_request_flag.rpc_id(1, scope, flag_name, value)
+
+func sync_room_state(scope: String, room_id: String, key: String, value: Variant) -> void:
+	if not is_network_active():
+		return
+	if is_host():
+		if scope == "shared":
+			_rpc_apply_room_state.rpc(scope, room_id, key, value)
+	else:
+		_rpc_request_room_state.rpc_id(1, scope, room_id, key, value)
+
 # Callbacks
+
+@rpc("any_peer", "reliable")
+func _rpc_request_save() -> void:
+	if MultiplayerManager.is_host():
+		GameState.save_game()
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_load_game_state(state_data_dict: Dictionary) -> void:
 	get_tree().paused = false
-	var scene_path = state_data_dict.get("current_scene_path", "")
+	var scene_path = GameStateData.DEFAULT_SCENE
 	
 	if not is_host():
 		GameState.apply_remote_state(state_data_dict)
 	
 	if ResourceLoader.exists(scene_path):
-		get_tree().change_scene_to_file(scene_path)
+		var current = get_tree().current_scene
+		if current != null and current.scene_file_path == scene_path:
+			get_tree().reload_current_scene()
+		else:
+			get_tree().change_scene_to_file(scene_path)
+		await get_tree().scene_changed
+		GameState.game_loaded.emit()
+	else:
+		push_error("Multiplayer Manager: Scene '" + scene_path + "' not found")
 
 @rpc("any_peer", "reliable")
 func receive_message(_sender_id: int, message: String) -> void:
@@ -169,6 +220,47 @@ func receive_message(_sender_id: int, message: String) -> void:
 		
 		if message_name == 'CommunicationRiddle':
 			EventBus.communication_riddle.emit(message_text)
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_position(pos: Vector2) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_positions["client"] = pos
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_scene(scene_path: String) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_scenes["client"] = scene_path
+
+@rpc("any_peer", "reliable")
+func _rpc_update_client_inventory(item_ids: Array) -> void:
+	if multiplayer.is_server():
+		GameState.save_data.player_inventories["client"] = item_ids.duplicate(true)
+
+@rpc("authority", "reliable")
+func _rpc_apply_flag(scope: String, flag_name: String, value: Variant) -> void:
+	if not GameState.save_data.puzzle_flags.has(scope):
+		GameState.save_data.puzzle_flags[scope] = {}
+	GameState.save_data.puzzle_flags[scope][flag_name] = value
+
+@rpc("any_peer", "reliable")
+func _rpc_request_flag(scope: String, flag_name: String, value: Variant) -> void:
+	if not is_host():
+		return
+	GameState.set_flag(flag_name, value, scope)
+
+@rpc("any_peer", "reliable")
+func _rpc_request_room_state(scope: String, room_id: String, key: String, value: Variant) -> void:
+	if not is_host():
+		return
+	GameState.set_room_state(room_id, key, value, scope)
+
+@rpc("authority", "reliable")
+func _rpc_apply_room_state(scope: String, room_id: String, key: String, value: Variant) -> void:
+	if not GameState.save_data.rooms_state.has(scope):
+		GameState.save_data.rooms_state[scope] = {}
+	if not GameState.save_data.rooms_state[scope].has(room_id):
+		GameState.save_data.rooms_state[scope][room_id] = {}
+	GameState.save_data.rooms_state[scope][room_id][key] = value
 
 # Signals
 

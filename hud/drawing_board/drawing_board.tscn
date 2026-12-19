@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://n48dd63i33rj" path="res://hud/drawing_board/canvas_sync.gd" id="4_lp1ro"]
 [ext_resource type="Texture2D" uid="uid://02aukr5lsfk" path="res://assets/hud/drawing_board/tablet_undo.png" id="4_pupaf"]
 [ext_resource type="Texture2D" uid="uid://c173snr4ofyf6" path="res://assets/hud/drawing_board/tablet_undo_pressed.png" id="5_g3lsc"]
-[ext_resource type="Texture2D" uid="uid://doe01r086nay0" path="res://assets/hud/close_button.png" id="7_pupaf"]
+[ext_resource type="Texture2D" uid="uid://cgxbuay57wfnd" path="res://assets/hud/close_button.png" id="7_pupaf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7nh"]
 bg_color = Color(1, 1, 1, 1)
