@@ -2,11 +2,17 @@ extends Control
 
 @export var animation_duration: float = 0.3
 @export var board_peek_height: float = 70.0
+@export var board_open_y_ratio: float = 0.37
 @export var is_open: bool = false
+
+@export var host_board_texture: Texture2D
+@export var client_board_texture: Texture2D
 
 @onready var board_body: Control = %BoardBody
 @onready var panel_container: Control = %PanelContainer
-@onready var canvas_toolbar: Control = %CanvasToolbar
+@onready var close_board_button: TextureButton = %CloseBoardButton
+@onready var undo_button: TextureButton = %CanvasUndoButton
+@onready var clear_button: TextureButton = %CanvasClearButton
 
 var tween: Tween
 var visible_y: float
@@ -14,15 +20,19 @@ var hidden_y: float
 
 func _ready() -> void:
 	var is_drawing = MultiplayerManager.is_player_drawing()
-	if not is_drawing:
-		for child in canvas_toolbar.get_children():
-			if child.name == "CloseBoardButton":
-				continue
-			child.visible = false
+	if is_drawing:
+		panel_container.texture = host_board_texture
+	else:
+		panel_container.texture = client_board_texture
+		undo_button.visible = false
+		clear_button.visible = false
 	
-	visible_y = get_viewport_rect().size.y * 0.37
+	_update_interactive_group()
+	
+	visible_y = get_viewport_rect().size.y * board_open_y_ratio
 	hidden_y = get_viewport_rect().size.y - board_peek_height
 	board_body.position.y = visible_y if is_open else hidden_y
+	close_board_button.visible = is_open
 	
 	set_board_active(false)
 	set_board_open(false)
@@ -37,6 +47,8 @@ func set_board_open(open_state: bool) -> void:
 	if is_open == open_state:
 		return
 	is_open = open_state
+	close_board_button.visible = is_open
+	_update_interactive_group()
 	
 	if tween and tween.is_valid():
 		tween.kill()
@@ -66,3 +78,11 @@ func _on_canvas_clear_button_pressed() -> void:
 
 func _on_close_board_button_pressed() -> void:
 	set_board_open(false)
+
+func _update_interactive_group() -> void:
+	if is_open:
+		panel_container.remove_from_group("interactive")
+		panel_container.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	else:
+		panel_container.add_to_group("interactive")
+		panel_container.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

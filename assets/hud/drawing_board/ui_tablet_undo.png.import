@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c173snr4ofyf6"
-path="res://.godot/imported/tablet_undo_pressed.png-013f9ad2350e3db6e093676638f4f07e.ctex"
+uid="uid://dngju7pk8h6k2"
+path="res://.godot/imported/ui_tablet_undo.png-b60f348e23795054e5309bfdf2ee2fbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/hud/drawing_board/tablet_undo_pressed.png"
-dest_files=["res://.godot/imported/tablet_undo_pressed.png-013f9ad2350e3db6e093676638f4f07e.ctex"]
+source_file="res://assets/hud/drawing_board/ui_tablet_undo.png"
+dest_files=["res://.godot/imported/ui_tablet_undo.png-b60f348e23795054e5309bfdf2ee2fbe.ctex"]
 
 [params]
 

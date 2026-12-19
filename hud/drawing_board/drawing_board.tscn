@@ -1,22 +1,21 @@
 [gd_scene format=3 uid="uid://20vdcnp17lqu"]
 
 [ext_resource type="Script" uid="uid://bfx1n6pkysi1a" path="res://hud/drawing_board/drawing_board.gd" id="1_xghm6"]
-[ext_resource type="Texture2D" uid="uid://qg1iagtotmij" path="res://assets/hud/drawing_board/tablet_clear.png" id="2_3rcss"]
-[ext_resource type="Texture2D" uid="uid://i4q76u3hwfmk" path="res://assets/hud/drawing_board/tablet.png" id="2_buqrh"]
+[ext_resource type="Texture2D" uid="uid://btcnbkf3ktb11" path="res://assets/hud/drawing_board/ui_drawing_tablet.png" id="2_3rcss"]
 [ext_resource type="Script" uid="uid://bbs5w05ytog2i" path="res://hud/drawing_board/canvas.gd" id="2_xghm6"]
-[ext_resource type="Texture2D" uid="uid://derusurk6ltr4" path="res://assets/hud/drawing_board/tablet_clear_pressed.png" id="3_buqrh"]
+[ext_resource type="Texture2D" uid="uid://bj3ddv6t5llms" path="res://assets/hud/drawing_board/ui_drawing_tablet_no_island.png" id="3_buqrh"]
 [ext_resource type="Script" uid="uid://bekkd2ofep1cq" path="res://hud/drawing_board/canvas_input.gd" id="3_xghm6"]
 [ext_resource type="Script" uid="uid://n48dd63i33rj" path="res://hud/drawing_board/canvas_sync.gd" id="4_lp1ro"]
-[ext_resource type="Texture2D" uid="uid://02aukr5lsfk" path="res://assets/hud/drawing_board/tablet_undo.png" id="4_pupaf"]
-[ext_resource type="Texture2D" uid="uid://c173snr4ofyf6" path="res://assets/hud/drawing_board/tablet_undo_pressed.png" id="5_g3lsc"]
-[ext_resource type="Texture2D" uid="uid://cgxbuay57wfnd" path="res://assets/hud/close_button.png" id="7_pupaf"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="5_pupaf"]
+[ext_resource type="Texture2D" uid="uid://dngju7pk8h6k2" path="res://assets/hud/drawing_board/ui_tablet_undo.png" id="7_buqrh"]
+[ext_resource type="Texture2D" uid="uid://dijxbyg6qgwyc" path="res://assets/hud/drawing_board/ui_tablet_clear.png" id="8_pupaf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7nh"]
 bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
 corner_detail = 9
 
 [node name="DrawingBoard" type="Control" unique_id=665837428]
@@ -31,6 +30,10 @@ size_flags_vertical = 0
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 script = ExtResource("1_xghm6")
+board_peek_height = 45.0
+board_open_y_ratio = 0.36
+host_board_texture = ExtResource("2_3rcss")
+client_board_texture = ExtResource("3_buqrh")
 
 [node name="BoardBody" type="AspectRatioContainer" parent="." unique_id=1463274361]
 unique_name_in_owner = true
@@ -40,55 +43,54 @@ anchor_left = 0.05
 anchor_top = 0.35
 anchor_right = 0.32
 anchor_bottom = 1.0
-ratio = 0.72
+ratio = 0.6745
 metadata/_edit_use_anchors_ = true
 
 [node name="PanelContainer" type="TextureRect" parent="BoardBody" unique_id=142001314]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 mouse_filter = 0
-texture = ExtResource("2_buqrh")
+texture = ExtResource("2_3rcss")
 expand_mode = 1
 
-[node name="InnerMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer" unique_id=2046005815]
-layout_mode = 0
-offset_right = 505.44
-offset_bottom = 702.0
+[node name="SideMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer" unique_id=734456691]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 86
-theme_override_constants/margin_top = 67
-theme_override_constants/margin_right = 88
-theme_override_constants/margin_bottom = 97
+mouse_filter = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_right = 39
 
-[node name="HBoxContainer" type="VBoxContainer" parent="BoardBody/PanelContainer/InnerMarginContainer" unique_id=1911792534]
+[node name="TopBarMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer/SideMarginContainer" unique_id=900199226]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = -73
+
+[node name="CloseBoardButton" parent="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer" unique_id=1662553915 instance=ExtResource("5_pupaf")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="CanvasMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer/SideMarginContainer" unique_id=2046005815]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 9
+theme_override_constants/margin_top = 46
+theme_override_constants/margin_bottom = 109
 
-[node name="HBoxContainer" type="HBoxContainer" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer" unique_id=1012407466]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-
-[node name="CloseBoardButton" type="TextureButton" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer/HBoxContainer" unique_id=630998031]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("7_pupaf")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="CanvasMask" type="Panel" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer" unique_id=2030027232]
+[node name="CanvasMask" type="Panel" parent="BoardBody/PanelContainer/SideMarginContainer/CanvasMarginContainer" unique_id=2030027232]
 clip_children = 1
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_yv7nh")
 
-[node name="Canvas" type="ColorRect" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer/CanvasMask" unique_id=274993721]
+[node name="Canvas" type="ColorRect" parent="BoardBody/PanelContainer/SideMarginContainer/CanvasMarginContainer/CanvasMask" unique_id=274993721]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,41 +102,36 @@ size_flags_vertical = 3
 color = Color(1, 0.45882353, 1, 0)
 script = ExtResource("2_xghm6")
 
-[node name="CanvasInput" type="Node" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer/CanvasMask/Canvas" unique_id=1370747605]
+[node name="CanvasInput" type="Node" parent="BoardBody/PanelContainer/SideMarginContainer/CanvasMarginContainer/CanvasMask/Canvas" unique_id=1370747605]
 script = ExtResource("3_xghm6")
 
-[node name="CanvasSync" type="Node" parent="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer/CanvasMask/Canvas" unique_id=1027418581]
+[node name="CanvasSync" type="Node" parent="BoardBody/PanelContainer/SideMarginContainer/CanvasMarginContainer/CanvasMask/Canvas" unique_id=1027418581]
 unique_name_in_owner = true
 script = ExtResource("4_lp1ro")
 
-[node name="MarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer/InnerMarginContainer" unique_id=2114821507]
+[node name="ToolbarMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer/SideMarginContainer" unique_id=2003411021]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_top = 627
+theme_override_constants/margin_bottom = 16
 
-[node name="CanvasToolbar" type="VBoxContainer" parent="BoardBody/PanelContainer/InnerMarginContainer/MarginContainer" unique_id=2008008622]
+[node name="CanvasToolbar" type="HBoxContainer" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer" unique_id=1210117102]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CanvasUndoButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1346789380 instance=ExtResource("5_pupaf")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-size_flags_horizontal = 0
-alignment = 2
+texture_normal = ExtResource("7_buqrh")
 
-[node name="CanvasUndoButton" type="TextureButton" parent="BoardBody/PanelContainer/InnerMarginContainer/MarginContainer/CanvasToolbar" unique_id=1740345755]
-custom_minimum_size = Vector2(32, 32)
+[node name="CanvasClearButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1417908231 instance=ExtResource("5_pupaf")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-texture_normal = ExtResource("4_pupaf")
-texture_pressed = ExtResource("5_g3lsc")
-ignore_texture_size = true
-stretch_mode = 5
+texture_normal = ExtResource("8_pupaf")
 
-[node name="CanvasClearButton" type="TextureButton" parent="BoardBody/PanelContainer/InnerMarginContainer/MarginContainer/CanvasToolbar" unique_id=1896935866]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture_normal = ExtResource("2_3rcss")
-texture_pressed = ExtResource("3_buqrh")
-ignore_texture_size = true
-stretch_mode = 5
-
-[connection signal="pressed" from="BoardBody/PanelContainer/InnerMarginContainer/HBoxContainer/HBoxContainer/CloseBoardButton" to="." method="_on_close_board_button_pressed"]
-[connection signal="pressed" from="BoardBody/PanelContainer/InnerMarginContainer/MarginContainer/CanvasToolbar/CanvasUndoButton" to="." method="_on_canvas_undo_button_pressed"]
-[connection signal="pressed" from="BoardBody/PanelContainer/InnerMarginContainer/MarginContainer/CanvasToolbar/CanvasClearButton" to="." method="_on_canvas_clear_button_pressed"]
+[connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer/CloseBoardButton" to="." method="_on_close_board_button_pressed"]
+[connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar/CanvasUndoButton" to="." method="_on_canvas_undo_button_pressed"]
+[connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar/CanvasClearButton" to="." method="_on_canvas_clear_button_pressed"]
