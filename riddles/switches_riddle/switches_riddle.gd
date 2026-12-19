@@ -9,6 +9,7 @@ extends CanvasLayer
 @export var final_grid: Array[bool] = []
 @export var button_size: Vector2 = Vector2(115, 115)
 @export var lit_texture: Texture2D
+@export var state_prefix: String
 
 @onready var grid = $GridContainer
 
@@ -21,6 +22,7 @@ var red = Color.from_rgba8(189, 9, 10, 255)
 signal riddle_completed
 
 func _ready():
+	apply_riddle_state()
 	grid.columns = columns
 	
 	if active_grid.size() != rows * columns:
@@ -77,7 +79,7 @@ func check_grid():
 
 
 func _on_button_clicked(row, col):
-	if not GameState.get_room_state(room_id, 'switches_riddle', false): # TODO: podmienić
+	if not GameState.get_flag(state_prefix + '_switches_riddle', false, 'shared'):
 		change_button_state(row, col)
 		change_button_state(row + 1, col)
 		change_button_state(row - 1, col)
@@ -86,3 +88,8 @@ func _on_button_clicked(row, col):
 		
 		riddle_solved = check_grid()
 	
+	
+	
+func apply_riddle_state():
+	if GameState.get_flag(state_prefix + '_switches_riddle', false, 'shared'):
+		active_grid = final_grid

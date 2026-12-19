@@ -93,7 +93,7 @@ func generate_button(i, delta):
 
 
 func _on_step_pressed(col_index: int, delta: int) -> void:
-	if GameState.get_room_state('sam_room_2', 'letter_lock_riddle', false) or letters.is_empty(): # TODO: podmienić
+	if GameState.get_flag('sam_letter_lock_riddle', false, 'shared'):
 		return
 
 	indices[col_index] = posmod(indices[col_index] + delta, letters.size())
@@ -105,6 +105,6 @@ func _on_step_pressed(col_index: int, delta: int) -> void:
 
 
 func apply_riddle_state():
-	if GameState.get_room_state('sam_room_2', 'letter_lock_riddle', false): # TODO: podmienić
+	if GameState.get_flag('sam_letter_lock_riddle', false, 'shared'):
 		initial_word = target_word
 		letter_lock_closeup.texture = texture_opened

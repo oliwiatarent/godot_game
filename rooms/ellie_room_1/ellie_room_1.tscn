@@ -109,6 +109,7 @@ offset_bottom = 147.0
 
 [node name="Desk" type="Area2D" parent="." unique_id=623008743 groups=["interactive"]]
 script = ExtResource("4_rupc2")
+interact_distance = 200.0
 metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="DeskCollision" type="CollisionPolygon2D" parent="Desk" unique_id=1591527268]

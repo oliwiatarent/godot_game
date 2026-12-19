@@ -46,7 +46,7 @@ func _on_window_interacted() -> void:
 	change_active_all(false)
 	window_closeup.show()
 	
-	if GameState.get_room_state(ROOM_ID, 'switches_riddle', false): # TODO: podmienić
+	if GameState.get_flag('sam_switches_riddle', false, 'shared'):
 		window_lit_tube.show()
 		symbol.show()
 		
@@ -106,12 +106,12 @@ func _on_door_close_button_pressed() -> void:
 	
 	
 func _on_switches_riddle_completed():
-	GameState.set_room_state(ROOM_ID, 'switches_riddle', true) # TODO: podmienić
+	GameState.set_flag('sam_switches_riddle', true, 'shared')
 	lit_tube.show()
 	
 	
 func _on_letter_lock_riddle_completed():
-	GameState.set_room_state(ROOM_ID, 'letter_lock_riddle', true)
+	GameState.set_flag('sam_letter_lock_riddle', true, 'shared')
 	test_door_open.show()
 	lock_open.show()
 	
@@ -123,18 +123,17 @@ func change_active_all(active):
 	set_item_active(door_right, active)
 	set_item_active(door_left, active)
 	
-	if GameState.get_room_state(ROOM_ID, 'letter_lock_riddle', false): # TODO: podmienić
+	if GameState.get_flag('sam_letter_lock_riddle', false, 'shared'):
 		set_item_active(door_middle, active)
 
 
-# TODO: podmienić
 func apply_room_state():
 	set_item_active(door_middle, false)
 	
-	if GameState.get_room_state(ROOM_ID, 'switches_riddle', false):
+	if GameState.get_flag('sam_switches_riddle', false, 'shared'):
 		lit_tube.show()
 	
-	if GameState.get_room_state(ROOM_ID, 'letter_lock_riddle', false):
+	if GameState.get_flag('sam_letter_lock_riddle', false, 'shared'):
 		test_door_open.show()
 		lock_open.show()
 		set_item_active(door_middle, true)

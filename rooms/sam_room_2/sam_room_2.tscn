@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://10hmnlaacsnn" path="res://assets/rooms/Sam_room_2/sym_spine.png" id="11_aquak"]
 [ext_resource type="Texture2D" uid="uid://blmu41c5ogyit" path="res://assets/rooms/Sam_room_2/sym_claws.png" id="12_q7ow6"]
 [ext_resource type="Texture2D" uid="uid://dqju5rjrb5bj" path="res://assets/rooms/Sam_room_2/sym_sucker.png" id="13_vi811"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="14_4nvji"]
+[ext_resource type="PackedScene" uid="uid://pufwwjdlq0q4" path="res://hud/close_button/close_button.tscn" id="14_4nvji"]
 [ext_resource type="Texture2D" uid="uid://dj5t5bk30amnm" path="res://assets/rooms/Sam_room_2/obj_sam_switch_panel_closeup.png" id="15_lgcb6"]
 [ext_resource type="Texture2D" uid="uid://7kwksck6glyk" path="res://assets/rooms/Sam_room_2/obj_sam_door_captain_locked.png" id="17_gpu6f"]
 [ext_resource type="PackedScene" uid="uid://dxqtutiyfyv8m" path="res://riddles/switches_riddle/switches_riddle.tscn" id="17_q7ow6"]
@@ -249,6 +249,7 @@ room_id = "sam_room_2"
 final_grid = Array[bool]([true, true, false, false, true, false, true, false, false, false, false, true, true, false, true, true])
 button_size = Vector2(143, 140)
 lit_texture = ExtResource("18_vi811")
+state_prefix = "sam"
 
 [node name="GridContainer" parent="PanelCloseup/SwitchesRiddle" index="0" unique_id=54202536]
 anchors_preset = -1
@@ -302,7 +303,6 @@ offset_bottom = 149.0
 [node name="LetterLockRiddle" parent="." unique_id=728671676 instance=ExtResource("21_vi811")]
 visible = false
 size = Vector2(120, 85)
-font_size = null
 
 [connection signal="pressed" from="WindowCloseup/CloseButton" to="." method="_on_window_close_button_pressed"]
 [connection signal="pressed" from="PanelCloseup/CloseButton" to="." method="_on_panel_close_button_pressed"]
