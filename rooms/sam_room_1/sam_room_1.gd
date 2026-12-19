@@ -45,7 +45,7 @@ func _on_locker_extended_input_event(_viewport: Node, event: InputEvent, _shape_
 		extended_locker.hide()
 		opened_locker.show()
 		
-		if not GameState.get_room_state(ROOM_ID, 'access_card_picked_up', false):
+		if not GameState.get_room_state(ROOM_ID, 'sam_access_card_01_picked_up', false):
 			set_item_active(card, true)
 		else:
 			set_item_active(card, false)
@@ -77,7 +77,7 @@ func _on_door_interacted() -> void:
 	if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
 		change_door_status()
 	handle_window_operation()
-		
+
 
 func _on_door_extended_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -104,7 +104,7 @@ func _on_panel_interacted() -> void:
 		
 		
 func _on_close_riddle_button_pressed():
-	if GameState.get_room_state(ROOM_ID, 'riddle_completed', false):
+	if GameState.get_flag('comm_riddle_solved', false, "shared"):
 		change_active_all(true)
 	else:
 		set_item_active(panel, true)
@@ -114,12 +114,10 @@ func _on_close_riddle_button_pressed():
 	
 
 func _on_voice_connection_established():
-	GameState.set_room_state(ROOM_ID, 'riddle_completed', true)
-	
 	if not window_opened:
 		change_active_all(true)
-	
-	
+
+
 func change_active_all(active: bool):
 	set_item_active(locker, active)
 	set_item_active(panel, active)
@@ -142,8 +140,8 @@ func apply_room_state():
 	
 	var panel_on = GameState.get_room_state(ROOM_ID, 'panel_turned_on', false)
 	panel_glow.visible = panel_on
-
-	var riddle_completed = GameState.get_room_state(ROOM_ID, 'riddle_completed', false)
+	
+	var riddle_completed = GameState.get_flag('comm_riddle_solved', false, "shared")
 	if not riddle_completed:
 		set_item_active(locker, false)
 		set_item_active(door, false)
@@ -151,9 +149,8 @@ func apply_room_state():
 	if GameState.get_room_state(ROOM_ID, 'door_unlocked', false):
 		room_reader_unlocked.show()
 
-	
+
 func change_door_status():
 	door_collision.disabled = false
 	reader_unlocked.visible = true
 	set_item_active(card_drop_area, false)
-	

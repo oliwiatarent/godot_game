@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="5_f37i0"]
 [ext_resource type="Texture2D" uid="uid://b3updqdmw4r0y" path="res://assets/rooms/Ellie_room_1/obj_ellie_board_closeup_pic.png" id="6_f37i0"]
 [ext_resource type="Texture2D" uid="uid://sdhoxyy5t2mj" path="res://assets/rooms/Ellie_room_1/obj_ellie_board_closeup_no_pic.png" id="7_f37i0"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="8_f37i0"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="8_f37i0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4l57x"]
 vertices = PackedVector2Array(1739, 1032, 1926, 1086, -2, 1081, -1, 1050, 581, 844, 528, 827, 527, 801, 668, 802, 668, 835, 723, 871, 582, 852, 722, 836, 1151, 931, 1737, 968, 997, 930, 1150, 870, 1299, 870, 1455, 871, 1299, 803, 1362, 804, 428, 890, 865, 870, 997, 870, 338, 848, 1571, 866)

@@ -11,6 +11,11 @@ func _ready() -> void:
 	
 	dot_angle = calculate_radar_properties()
 	EventBus.communication_riddle.connect(_on_message_received)
+	
+	if GameState.get_flag("comm_riddle_solved", false, "shared"):
+		EventBus.enable_objects.emit()
+		EventBus.enable_communication.emit()
+		return
 
 
 func _process(delta: float) -> void:
@@ -20,25 +25,25 @@ func _process(delta: float) -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if not GameState.get_room_state(ROOM_ID, 'sam_waiting_for_response', false):
+	if not GameState.get_flag('comm_sam_waiting_for_response', false):
 		return
 		
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_Y:
 			append_log('Y')
-			GameState.set_room_state(ROOM_ID, 'sam_waiting_for_response', false)
-			GameState.set_room_state(ROOM_ID, 'waiting_for_response', true)
+			GameState.set_flag('comm_sam_waiting_for_response', false)
+			GameState.set_flag('comm_waiting_for_response', true)
 			MultiplayerManager.send_message('CommunicationRiddle;ellie_responded')
 	
 	
 func _on_message_received(message: String):
 	if message == 'sam_button_pressed':
 		append_log('Attempt to establish communication [Y]')
-		GameState.set_room_state(ROOM_ID, 'sam_waiting_for_response', true)
+		GameState.set_flag('comm_sam_waiting_for_response', true)
 		
 	if message == 'sam_second_button_pressed':
 		append_log('Voice transmission established')
-		GameState.set_room_state(ROOM_ID, 'waiting_for_response', false)
+		GameState.set_flag('comm_waiting_for_response', false)
 		EventBus.enable_objects.emit()
 		EventBus.enable_communication.emit()
 		MultiplayerManager.send_message('CommunicationRiddle;ellie_connection_established')

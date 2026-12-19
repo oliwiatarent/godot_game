@@ -13,7 +13,8 @@ extends Control
 @onready var copy_code_button = $CenterContainer/HostPanel/CodeBar/CopyCodeButton
 @onready var host_status_label = $CenterContainer/HostPanel/StatusLabel
 @onready var join_status_label = $CenterContainer/JoinPanel/StatusLabel
-@onready var start_game_button = $CenterContainer/HostPanel/Buttons/StartGameButton
+@onready var continue_game_button = $CenterContainer/HostPanel/Buttons/ContinueGameButton
+@onready var new_game_button = $CenterContainer/HostPanel/Buttons/NewGameButton
 @onready var connect_button = $CenterContainer/JoinPanel/Buttons/ConnectButton
 @onready var code_input = $CenterContainer/JoinPanel/Input/CodeInput
 @onready var popup_dialog = $PopupDialog
@@ -24,11 +25,11 @@ func _ready() -> void:
 	MultiplayerManager.connection_succeeded.connect(_on_connection_succeeded)
 	MultiplayerManager.connection_failed.connect(_on_connection_failed)
 	MultiplayerManager.connection_started.connect(_on_connection_started)
+	MultiplayerManager.player_connected.connect(_on_player_connected)
 	MultiplayerManager.player_disconnected.connect(_on_player_disconnected)
 	MultiplayerManager.host_code_received.connect(_on_host_code_received)
 	MultiplayerManager.api_error.connect(_on_api_error)
 	
-	multiplayer.peer_connected.connect(_on_player_connected)
 	options_panel.closed.connect(_on_options_closed)
 	
 	if MultiplayerManager.last_disconnect_reason != "":
@@ -46,8 +47,10 @@ func show_panel(target_panel: Control) -> void:
 
 func reset_host_ui():
 	host_status_label.text = "Awaiting server response..."
-	start_game_button.disabled = true
+	continue_game_button.disabled = true
+	new_game_button.disabled = true
 	copy_code_button.visible = false
+	continue_game_button.visible = GameState.has_save_file()
 
 func unlock_join_ui():
 	connect_button.disabled = false
@@ -88,7 +91,14 @@ func _on_lobby_back_button_pressed() -> void:
 
 # Host Panel
 
-func _on_start_game_button_pressed() -> void:
+func _on_continue_game_button_pressed() -> void:
+	if GameState.load_game() == OK:
+		MultiplayerManager.start_multiplayer_game()
+	else:
+		host_status_label.text = "Failed to load save file."
+
+func _on_new_game_button_pressed() -> void:
+	GameState.reset_state()
 	MultiplayerManager.start_multiplayer_game()
 
 func _on_cancel_host_button_pressed() -> void:
@@ -145,17 +155,19 @@ func _on_api_error(reason: String) -> void:
 	join_status_label.text = reason
 	unlock_join_ui()
 
-func _on_player_connected(_id: int) -> void:
+func _on_player_connected() -> void:
 	if multiplayer.is_server():
 		host_status_label.text = "Player connected. Ready to start."
-		start_game_button.disabled = false
+		continue_game_button.disabled = false
+		new_game_button.disabled = false
 	else:
 		join_status_label.text = "Connected. Waiting for host to start..."
 
 func _on_player_disconnected() -> void:
 	if multiplayer.is_server():
 		host_status_label.text = "Player left. Room is open again."
-		start_game_button.disabled = true
+		continue_game_button.disabled = true
+		new_game_button.disabled = true
 
 func _on_copy_code_button_pressed() -> void:
 	if MultiplayerManager.current_code == "":

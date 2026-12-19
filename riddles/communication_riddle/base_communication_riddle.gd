@@ -22,9 +22,8 @@ func _ready():
 
 
 func waiting_log(delta, message):
-	if GameState.get_room_state(self.get('ROOM_ID'), 'waiting_for_response', false):
+	if GameState.get_flag('comm_waiting_for_response', false):
 		time_elapsed += delta
-
 		if time_elapsed >= 2.0:
 			time_elapsed = 0.0
 			append_log(message)
@@ -55,30 +54,30 @@ func change_radar_objects(dot_angle, delta, fade_speed, diff_1, diff_2):
 		radar_dot.modulate.a = 1.0
 	else:
 		radar_dot.modulate.a = move_toward(radar_dot.modulate.a, 0.0, delta * fade_speed)
-		
-		
+
+
 func append_log(new_message: String) -> void:
 	prompts.text += '> ' + new_message + '\n'
-	GameState.set_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', prompts.text)
+	GameState.set_flag('comm_riddle_prompts', prompts.text)
 		
 	await get_tree().process_frame
 	await get_tree().process_frame
 	scroll_container.scroll_vertical = scroll_container.get_v_scroll_bar().max_value
-	
-	
+
+
 func update_prompts():
-	prompts.text = GameState.get_room_state(self.get('ROOM_ID'), 'communication_riddle_prompts', '')
+	prompts.text = GameState.get_flag('comm_riddle_prompts', '')
 	
 	scroll_prompts_to_bottom()
-		
-		
+
+
 func _on_close_button_pressed() -> void:
 	riddle_closed.emit()
-	
-	
+
+
 func _on_visibility_changed():
 	scroll_prompts_to_bottom()
-	
+
 
 func scroll_prompts_to_bottom():
 	await get_tree().process_frame
