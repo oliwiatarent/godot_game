@@ -68,8 +68,8 @@ theme_override_constants/margin_right = 39
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 34
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = -73
 
 [node name="CloseBoardButton" parent="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer" unique_id=1662553915 instance=ExtResource("5_pupaf")]
 unique_name_in_owner = true
