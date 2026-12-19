@@ -15,7 +15,7 @@
 [ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
 [ext_resource type="Texture2D" uid="uid://b2cl07c7ai2p0" path="res://assets/items/item_01_karta_dostepu.png" id="12_qcbfl"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="16_ttexi"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="16_ttexi"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
 vertices = PackedVector2Array(1501, 768, 1921, 991, 1922, 1083, 606, 1081, 609, 984, 1184, 772, 736, 774, 513, 922, 513, 849, 359, 849, 357, 877, 210, 870, 419, 764, 475, 769, 551, 724, 723, 728)

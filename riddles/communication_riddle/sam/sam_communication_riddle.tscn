@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cwkbq7fre1p1u" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_panel_screen_on.png" id="6_xt065"]
 [ext_resource type="Texture2D" uid="uid://b7uummsb3uinp" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_sos_button_down.png" id="7_xt065"]
 [ext_resource type="Texture2D" uid="uid://bd3agbmrj75tw" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_sos_button_up.png" id="9_xt065"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="10_1p2j1"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="10_1p2j1"]
 [ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="14_yjvk0"]
 [ext_resource type="Texture2D" uid="uid://c25g1muwerqj3" path="res://assets/rooms/Sam_room_1/radar_panel/obj_sam_radar_dot.png" id="16_8buvy"]
 

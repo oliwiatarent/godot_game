@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bj3ddv6t5llms" path="res://assets/hud/drawing_board/ui_drawing_tablet_no_island.png" id="3_buqrh"]
 [ext_resource type="Script" uid="uid://bekkd2ofep1cq" path="res://hud/drawing_board/canvas_input.gd" id="3_xghm6"]
 [ext_resource type="Script" uid="uid://n48dd63i33rj" path="res://hud/drawing_board/canvas_sync.gd" id="4_lp1ro"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="5_pupaf"]
 [ext_resource type="Texture2D" uid="uid://dngju7pk8h6k2" path="res://assets/hud/drawing_board/ui_tablet_undo.png" id="7_buqrh"]
-[ext_resource type="Texture2D" uid="uid://cgxbuay57wfnd" path="res://assets/hud/close_button.png" id="7_pupaf"]
 [ext_resource type="Texture2D" uid="uid://dijxbyg6qgwyc" path="res://assets/hud/drawing_board/ui_tablet_clear.png" id="8_pupaf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7nh"]
@@ -71,15 +71,11 @@ mouse_filter = 2
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 34
 
-[node name="CloseBoardButton" type="TextureButton" parent="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer" unique_id=630998031]
+[node name="CloseBoardButton" parent="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer" unique_id=1662553915 instance=ExtResource("5_pupaf")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(38, 38)
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 0
-texture_normal = ExtResource("7_pupaf")
-ignore_texture_size = true
-stretch_mode = 0
 
 [node name="CanvasMarginContainer" type="MarginContainer" parent="BoardBody/PanelContainer/SideMarginContainer" unique_id=2046005815]
 layout_mode = 2
@@ -124,21 +120,17 @@ layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="CanvasUndoButton" type="TextureButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1740345755]
+[node name="CanvasUndoButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1346789380 instance=ExtResource("5_pupaf")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("7_buqrh")
-ignore_texture_size = true
-stretch_mode = 5
 
-[node name="CanvasClearButton" type="TextureButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1896935866]
+[node name="CanvasClearButton" parent="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar" unique_id=1417908231 instance=ExtResource("5_pupaf")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("8_pupaf")
-ignore_texture_size = true
-stretch_mode = 5
 
 [connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer/CloseBoardButton" to="." method="_on_close_board_button_pressed"]
 [connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar/CanvasUndoButton" to="." method="_on_canvas_undo_button_pressed"]
