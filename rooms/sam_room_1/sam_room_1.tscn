@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://h5im48b5ispa" path="res://assets/rooms/Sam_room_1/item_keycard.png" id="10_0scn8"]
 [ext_resource type="Texture2D" uid="uid://d35isgydh7vd0" path="res://assets/rooms/Sam_room_1/obj_sam_door_right_locked.png" id="10_crou2"]
 [ext_resource type="PackedScene" uid="uid://d0u8c1ve2j4v" path="res://riddles/communication_riddle/sam/sam_communication_riddle.tscn" id="10_nc8jo"]
-[ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="11_vyql7"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="16_ttexi"]
 
@@ -23,11 +23,15 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(609, 984, 513, 922, 513
 agent_radius = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crou2"]
-shader = ExtResource("12_0scn8")
+shader = ExtResource("11_vyql7")
 shader_parameter/blur_amount = 2.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_irhwn"]
 radius = 952.53766
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbbk3"]
+shader = ExtResource("11_vyql7")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8b08o"]
 size = Vector2(458, 1002)
@@ -191,7 +195,7 @@ visible = false
 z_index = 1
 
 [node name="Blur" type="ColorRect" parent="DoorExtended" unique_id=1109882031]
-material = SubResource("ShaderMaterial_crou2")
+material = SubResource("ShaderMaterial_jbbk3")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

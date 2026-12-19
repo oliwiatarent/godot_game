@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://r7iv8i1pf67s"]
+
+[ext_resource type="Script" uid="uid://bfcfv0f4jkgiy" path="res://riddles/letter_lock_riddle/sam/sam_letter_lock_riddle.gd" id="1_6ly3j"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="2_8ec25"]
+[ext_resource type="Texture2D" uid="uid://bbg0a77x2wf08" path="res://assets/rooms/Sam_room_2/obj_sam_letter_lock_closeup.png" id="3_7f00p"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="4_wy1u8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vcq77"]
+shader = ExtResource("2_8ec25")
+shader_parameter/blur_amount = 2.5
+
+[node name="LetterLockRiddle" type="CanvasLayer" unique_id=728671676]
+script = ExtResource("1_6ly3j")
+size = null
+
+[node name="Blur" type="ColorRect" parent="." unique_id=745955388]
+material = SubResource("ShaderMaterial_vcq77")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="LetterLockCloseup" type="Sprite2D" parent="." unique_id=1068699348]
+position = Vector2(960, 540)
+texture = ExtResource("3_7f00p")
+
+[node name="UpButtonsRow" type="HBoxContainer" parent="." unique_id=960391888]
+offset_left = 733.0
+offset_top = 365.0
+offset_right = 1553.0
+offset_bottom = 432.0
+theme_override_constants/separation = 50
+
+[node name="UpLettersRow" type="HBoxContainer" parent="." unique_id=631567024]
+offset_left = 723.0
+offset_top = 501.0
+offset_right = 1562.0
+offset_bottom = 587.0
+theme_override_constants/separation = 25
+
+[node name="LettersRow" type="HBoxContainer" parent="." unique_id=418764139]
+offset_left = 741.0
+offset_top = 592.0
+offset_right = 1580.0
+offset_bottom = 678.0
+theme_override_constants/separation = 25
+
+[node name="DownLettersRow" type="HBoxContainer" parent="." unique_id=1414635198]
+offset_left = 726.0
+offset_top = 677.0
+offset_right = 1565.0
+offset_bottom = 763.0
+theme_override_constants/separation = 25
+
+[node name="DownButtonsRow" type="HBoxContainer" parent="." unique_id=871492863]
+offset_left = 732.0
+offset_top = 825.0
+offset_right = 1553.0
+offset_bottom = 893.0
+theme_override_constants/separation = 50
+
+[node name="CloseButton" parent="." unique_id=1662553915 instance=ExtResource("4_wy1u8")]
+offset_left = 1743.0
+offset_top = 171.0
+offset_right = 1813.0
+offset_bottom = 241.0

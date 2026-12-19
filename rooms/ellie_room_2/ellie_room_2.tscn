@@ -1,24 +1,33 @@
 [gd_scene format=3 uid="uid://d1uox31sloev2"]
 
-[ext_resource type="Texture2D" uid="uid://bbvjwf5xa0myw" path="res://assets/rooms/Ellie_room_2/Ellie_pokoj_techniczny.jpeg" id="1_5h12a"]
 [ext_resource type="Script" uid="uid://bdmq5xolvhj2d" path="res://rooms/ellie_room_2/ellie_room_2.gd" id="1_e7aap"]
+[ext_resource type="Texture2D" uid="uid://cnnwwndbdivql" path="res://assets/rooms/Ellie_room_2/bg_ellie_room2_normal.png" id="2_e7aap"]
+[ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="3_vmnb5"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="4_r6b1d"]
+[ext_resource type="Texture2D" uid="uid://bqxdmxcsqrvd1" path="res://assets/rooms/Ellie_room_2/obj_ellie_logbook_closeup.png" id="5_trkvr"]
+[ext_resource type="Texture2D" uid="uid://s4mc6dm0bo2t" path="res://assets/rooms/Ellie_room_2/obj_ellie_logbook_switch_hint.png" id="6_iny0o"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="7_w6dc5"]
+[ext_resource type="PackedScene" uid="uid://coia8weurxh4p" path="res://riddles/letter_lock_riddle/ellie/ellie_decryptor_riddle.tscn" id="8_trkvr"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_5h12a"]
-vertices = PackedVector2Array(1387, 997, 1600, 1083, 130, 1082, 598, 1006, 317, 967, 604, 969)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(317, 967, 604, 969, 598, 1006, 1387, 997, 1600, 1083, 147, 1081)])
+vertices = PackedVector2Array(1322, 780, 1430, 799, 1799, 1058, 1802, 1079, 0, 1079, 0, 1061, 443, 876, 320, 873, 614, 779, 555, 792)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), PackedInt32Array(5, 7, 6), PackedInt32Array(8, 0, 6, 9)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 1061, 320, 873, 443, 876, 555, 792, 614, 779, 1322, 780, 1430, 799, 1799, 1058, 1802, 1079, 0, 1079)])
 agent_radius = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08ydx"]
+shader = ExtResource("4_r6b1d")
+shader_parameter/blur_amount = 2.5
 
 [node name="EllieRoom2" type="Node" unique_id=23112742]
 script = ExtResource("1_e7aap")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=2000543380]
-position = Vector2(350.32593, 989.6732)
+position = Vector2(350.71082, 919.3175)
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1247685314]
-position = Vector2(968, 543)
-scale = Vector2(0.71191394, 0.711914)
-texture = ExtResource("1_5h12a")
+[node name="Background" type="Sprite2D" parent="." unique_id=810906664]
+position = Vector2(960, 540)
+texture = ExtResource("2_e7aap")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=1035702333]
 visible = false
@@ -27,17 +36,83 @@ visible = false
 polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
 
 [node name="RoomObjects" type="CollisionPolygon2D" parent="Boundaries" unique_id=49215680]
-polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1600, 1082, 1388, 996, 604, 1005, 605, 968, 319, 966, 131, 1082, 2, 1081)
+polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1802, 1080, 1799, 1057, 1432, 800, 1321, 779, 614, 779, 554, 791, 442, 875, 326, 871, 8, 1056, 2, 1081)
 
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=671056862]
 navigation_polygon = SubResource("NavigationPolygon_5h12a")
 
-[node name="Door" type="Area2D" parent="." unique_id=1968990135 groups=["interactive"]]
-position = Vector2(968, 543)
-scale = Vector2(0.71191394, 0.711914)
+[node name="Door" type="Area2D" parent="." unique_id=379547663 groups=["interactive"]]
+script = ExtResource("3_vmnb5")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
-[node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=697745354]
-position = Vector2(-3035.4792, -726.2113)
-polygon = PackedVector2Array(1706.6669, 269.6955, 1696.8342, 1483.3252, 1858.3706, 1483.3252, 2042.3816, 1365.3335, 2045.1909, 353.97534, 1736.1648, 264.07684)
+[node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=135958810]
+polygon = PackedVector2Array(75, 206, 294, 281, 292, 887, 78, 1016)
 
-[connection signal="input_event" from="Door" to="." method="_on_door_input_event"]
+[node name="MeasurePoint" type="Marker2D" parent="Door" unique_id=1832622235]
+position = Vector2(195.57204, 660.3391)
+
+[node name="Decryptor" type="Area2D" parent="." unique_id=613872936 groups=["interactive"]]
+script = ExtResource("3_vmnb5")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="DecryptorCollision" type="CollisionPolygon2D" parent="Decryptor" unique_id=1651509080]
+position = Vector2(846, 280)
+polygon = PackedVector2Array(24, 233, 206, 233, 213, 349, 17, 349)
+
+[node name="MeasurePoint" type="Marker2D" parent="Decryptor" unique_id=1131759228]
+position = Vector2(957.9234, 573.5501)
+
+[node name="Logbook" type="Area2D" parent="." unique_id=1854332994 groups=["interactive"]]
+script = ExtResource("3_vmnb5")
+interact_distance = 150.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="LogbookCollision" type="CollisionPolygon2D" parent="Logbook" unique_id=1816564507]
+position = Vector2(463, 362)
+polygon = PackedVector2Array(-10, 292, 37, 269, 75, 261, 132, 281, 55, 316)
+
+[node name="MeasurePoint" type="Marker2D" parent="Logbook" unique_id=592250945]
+position = Vector2(557.72815, 658.0738)
+
+[node name="LogbookCloseup" type="Area2D" parent="." unique_id=891910687]
+visible = false
+z_index = 1
+
+[node name="Blur" type="ColorRect" parent="LogbookCloseup" unique_id=644491191]
+material = SubResource("ShaderMaterial_08ydx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="LogbookCloseup" type="Sprite2D" parent="LogbookCloseup" unique_id=830007628]
+position = Vector2(981, 541)
+texture = ExtResource("5_trkvr")
+
+[node name="LogbookSwitchHint" type="Sprite2D" parent="LogbookCloseup" unique_id=1990370431]
+position = Vector2(626, 327.00003)
+rotation = -0.17453292
+scale = Vector2(0.64849186, 0.64849186)
+texture = ExtResource("6_iny0o")
+
+[node name="CloseButton" parent="LogbookCloseup" unique_id=1662553915 instance=ExtResource("7_w6dc5")]
+offset_left = 1602.0
+offset_top = 108.0
+offset_right = 1672.0
+offset_bottom = 178.0
+
+[node name="DecryptorRiddle" parent="." unique_id=1598568655 instance=ExtResource("8_trkvr")]
+visible = false
+column_count = 5
+size = Vector2(130, 90)
+button_size = Vector2(150, 170)
+h_separation = 65
+button_h_separation = 88
+
+[connection signal="pressed" from="LogbookCloseup/CloseButton" to="." method="_on_logbook_close_button_pressed"]

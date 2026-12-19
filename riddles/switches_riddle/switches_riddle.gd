@@ -1,17 +1,24 @@
+@tool
 extends CanvasLayer
 
 @export_group('Riddle Parameters')
+@export var room_id: String = ''
 @export var rows: int = 4
 @export var columns: int = 4
 @export var active_grid: Array[bool] = []
 @export var final_grid: Array[bool] = []
+@export var button_size: Vector2 = Vector2(115, 115)
+@export var lit_texture: Texture2D
 
 @onready var grid = $GridContainer
-var buttons_list
+
+var buttons_list = []
 var riddle_solved = false
 
 var green = Color.from_rgba8(44, 199, 92, 255)
 var red = Color.from_rgba8(189, 9, 10, 255)
+
+signal riddle_completed
 
 func _ready():
 	grid.columns = columns
@@ -27,28 +34,30 @@ func _ready():
 func generate_grid():
 	for row in range(rows):
 		for col in range(columns):
-			var button = Button.new()
-			button.custom_minimum_size = Vector2(200, 200)
-
-			var style_normal = StyleBoxFlat.new()
-			style_normal.corner_radius_top_left = 100
-			style_normal.corner_radius_top_right = 100
-			style_normal.corner_radius_bottom_left = 100
-			style_normal.corner_radius_bottom_right = 100
-			
-			if active_grid[row * columns + col] == true:
-				style_normal.bg_color = green
-			else:
-				style_normal.bg_color = red
-			
-			button.add_theme_stylebox_override("normal", style_normal)
-			button.add_theme_stylebox_override("hover", style_normal)
-			button.add_theme_stylebox_override("pressed", style_normal)
+			var button = TextureButton.new()
+			button.custom_minimum_size = button_size
+			button.ignore_texture_size = true
+			button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			button.pressed.connect(_on_button_clicked.bind(row, col))
 
 			grid.add_child(button)
-			
-	buttons_list = grid.get_children()
+			buttons_list.append(button)
+			refresh_all_buttons()
+	
+	
+func refresh_all_buttons() -> void:
+	for i in range(buttons_list.size()):
+		update_single_button_visual(i)
+
+
+func update_single_button_visual(index: int) -> void:
+	if index < 0 or index >= buttons_list.size():
+		return
+
+	var button = buttons_list[index]
+	var is_lit = active_grid[index]
+	button.texture_normal = lit_texture if is_lit else null
 
 
 func change_button_state(row, col):
@@ -58,24 +67,17 @@ func change_button_state(row, col):
 	var index = row * columns + col
 	active_grid[index] = not active_grid[index]
 	
-	var button = buttons_list[index]
-	var style = button.get_theme_stylebox("normal") as StyleBoxFlat
-	
-	if style:
-		if active_grid[index] == true:
-			style.bg_color = green
-		else:
-			style.bg_color = red
+	update_single_button_visual(index)
 			
 			
 func check_grid():
 	if active_grid == final_grid:
-		print('Rozwiazano zagadke')
+		riddle_completed.emit()
 	return active_grid == final_grid
 
 
 func _on_button_clicked(row, col):
-	if not riddle_solved:
+	if not GameState.get_room_state(room_id, 'switches_riddle', false): # TODO: podmienić
 		change_button_state(row, col)
 		change_button_state(row + 1, col)
 		change_button_state(row - 1, col)

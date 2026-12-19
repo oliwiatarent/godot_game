@@ -35,7 +35,7 @@ func _on_locker_interacted() -> void:
 	if window_opened:
 		return
 	
-	set_item_active(panel, false)
+	change_active_all(false)
 	extended_locker.show()
 	handle_window_operation()
 
@@ -64,8 +64,7 @@ func _on_locker_opened_input_event(_viewport: Node, event: InputEvent, _shape_id
 func _on_locker_close_button_pressed() -> void:
 	opened_locker.hide()
 	extended_locker.hide()
-	set_item_active(card, false)
-	set_item_active(panel, true)
+	change_active_all(true)
 	handle_window_operation()
 
 
@@ -84,7 +83,7 @@ func _on_door_extended_input_event(_viewport: Node, event: InputEvent, _shape_id
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		EventBus.enable_walking.emit()
 		window_opened = false
-		main_controller.change_room(ROOM_RIGHT)
+		main_controller.change_room(ROOM_RIGHT, 'Left')
 
 
 func _on_door_close_button_pressed() -> void:

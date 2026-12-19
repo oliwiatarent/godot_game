@@ -10,6 +10,9 @@ const game_intro = preload("res://hud/game_intro/game_intro.tscn")
 const sam_room_1 = preload("res://rooms/sam_room_1/sam_room_1.tscn")
 const ellie_room_1 = preload("res://rooms/ellie_room_1/ellie_room_1.tscn")
 
+const sam_room_2 = preload("res://rooms/sam_room_2/sam_room_2.tscn")
+const ellie_room_2 = preload("res://rooms/ellie_room_2/ellie_room_2.tscn")
+
 const ellie_frames = preload("res://players/ellie_frames.tres")
 
 var spawn_point_prefix = 'SpawnPoint'

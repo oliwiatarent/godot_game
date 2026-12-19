@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://ds4y1ohorvopq" path="res://assets/rooms/Ellie_room_1/bg_ellie_room1_normal.png" id="2_f37i0"]
 [ext_resource type="Texture2D" uid="uid://cbgislwm82a6j" path="res://assets/rooms/Ellie_room_1/obj_ellie_room1_board_no_pic.png" id="3_f37i0"]
 [ext_resource type="PackedScene" uid="uid://cjg4n6yprixqb" path="res://riddles/communication_riddle/ellie/ellie_communication_riddle.tscn" id="4_8gpuk"]
-[ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="4_k3gim"]
 [ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="4_rupc2"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="5_f37i0"]
 [ext_resource type="Texture2D" uid="uid://b3updqdmw4r0y" path="res://assets/rooms/Ellie_room_1/obj_ellie_board_closeup_pic.png" id="6_f37i0"]
 [ext_resource type="Texture2D" uid="uid://sdhoxyy5t2mj" path="res://assets/rooms/Ellie_room_1/obj_ellie_board_closeup_no_pic.png" id="7_f37i0"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="8_f37i0"]
@@ -20,7 +20,7 @@ agent_radius = 0.0
 size = Vector2(284, 233.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k3gim"]
-shader = ExtResource("4_k3gim")
+shader = ExtResource("5_f37i0")
 shader_parameter/blur_amount = 2.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8b08o"]
