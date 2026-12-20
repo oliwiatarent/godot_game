@@ -36,7 +36,7 @@ shader_parameter/blur_amount = 2.5
 script = ExtResource("1_8d6ml")
 
 [node name="SpawnPointLeft" type="Marker2D" parent="." unique_id=1742251972]
-position = Vector2(397.0569, 859.4402)
+position = Vector2(294.2556, 956.9995)
 gizmo_extents = 417.9
 
 [node name="SpawnPointRight" type="Marker2D" parent="." unique_id=2059248208]

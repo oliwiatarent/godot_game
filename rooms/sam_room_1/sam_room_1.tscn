@@ -103,6 +103,7 @@ polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 676, 2057, 
 position = Vector2(1645.9697, 572.73883)
 
 [node name="ReaderUnlocked" type="Sprite2D" parent="." unique_id=863968731]
+visible = false
 modulate = Color(1, 1, 1, 0.5254902)
 position = Vector2(1811, 509)
 texture = ExtResource("5_vyql7")
