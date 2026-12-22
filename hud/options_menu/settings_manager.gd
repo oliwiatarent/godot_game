@@ -1,5 +1,7 @@
 extends Node
 
+signal keybindings_updated
+
 const SETTINGS_FILE = "user://settings.tres"
 
 var settings_data: SettingsData = SettingsData.new()
@@ -53,6 +55,26 @@ func apply_settings() -> void:
 			new_event.button_index = -val
 			InputMap.action_add_event(action, new_event)
 	
+	keybindings_updated.emit()
+	
 	for bus_name in settings_data.sound_levels:
 		pass
 		# TODO: aplikowanie poziomów głośności
+
+func get_action_key_text(action: StringName) -> String:
+	var events = InputMap.action_get_events(action)
+	if events.is_empty():
+		return "None"
+	
+	var event = events[0]
+	if event is InputEventKey:
+		var code = event.keycode if event.keycode != 0 else event.physical_keycode
+		return OS.get_keycode_string(code)
+	elif event is InputEventMouseButton:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT: return "LMB"
+			MOUSE_BUTTON_RIGHT: return "RMB"
+			MOUSE_BUTTON_MIDDLE: return "MMB"
+			_: return "MB" + str(event.button_index)
+	
+	return event.as_text()

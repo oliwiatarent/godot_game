@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://byh41tqb6n12a"]
+
+[ext_resource type="StyleBox" uid="uid://b1kaxnn2rb7xq" path="res://assets/styles/rounded_label.tres" id="1_segl1"]
+[ext_resource type="Script" uid="uid://b1oppscoddpo5" path="res://hud/labels/hud_key_label/hud_key_label.gd" id="2_xr5ny"]
+
+[node name="HudKeyLabel" type="Label" unique_id=1091101419]
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("1_segl1")
+text = "I"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_xr5ny")
