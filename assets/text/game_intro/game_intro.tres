@@ -4,28 +4,26 @@
 
 [resource]
 script = ExtResource("1_ay140")
-host_story_text = "[b]Transkrypcja nagrania numer 348, nieudana próba wysłania:[/b]
+host_story_text = "[b]Transcript of recording number 348, failed transmission attempt:[/b]
 
-[i]Dzień sześćset… sześćset osiemdziesiąty… a może sześćset dziewięćdziesiąty? Cholera, nie mam bladego pojęcia. Czy to ważne? Mówi Sam, starszy specjalista do spraw katalogowania Przebudzonych, bla bla bla. Jestem zamknięty w tej podwodnej bazie już ponad dwa lata.
-Dwa lata, słyszycie?! Mam nadzieję, że tak, bo powoli tracę tutaj głowę!
+[i]Day six hundred… six hundred and eighty… or maybe six hundred and ninety? Dammit, I have no clue. Does it even matter? This is Sam, Senior Specialist for Cataloging the Awakened, blah blah blah. I have been trapped in this underwater base for over two years now.
+Two years, do you hear me?! I hope so, because I am slowly losing my mind down here!
 
-Nie ma się do kogo odezwać, wszyscy zginęli podczas pierwszego ataku Przebudzonych przed dwoma laty. Tylko ja miałem szczęście… szczęście? Dobre sobie! Razem z resztą załogi do śmieci poszły wszystkie łodzie ratunkowe. Także ten… mam się całkiem nieźle!
+There is no one to talk to, everyone died during the first attack of the Awakened two years ago. Only I got lucky… lucky? Yeah, right! All the escape pods went straight to the scrap heap along with the rest of the crew. So yeah… I am doing just great!
 
-Nie wiem, czy jest jakikolwiek sens wysyłać te wiadomości. Albo codzienny sygnał SOS. Kogo ja oszukuję, przecież i tak nigdy nikt ich nie usłyszy. Nasze systemy maskujące świetnie o to zadbają. W każdym razie… gdyby jednak ktoś kiedyś przechwycił którąś z moich transmisji… proszę, przekażcie je mojej żonie, Ellie. Jest największą miłością mojego życia, moim całym światem. Zapewne już wyprawiła mi pogrzeb…
+I do not know if there is any point in sending these messages. Or the daily SOS signal. Who am I kidding, no one is ever going to hear them anyway. Our cloaking systems will make sure of that. In any case… if someone ever does intercept one of my transmissions… please, pass them on to my wife, Ellie. She is the greatest love of my life, my whole world. She has probably already held my funeral…
 
-Mimo wszystko – Ellie, jeśli tego słuchasz… przepraszam. Wiem, że tysiąc razy powtarzałaś mi, że ta praca dla rządu to nic dobrego i kiedyś odbije mi się to czkawką. Gdybym cię tylko wtedy posłuchał… ale nie posłuchałem i teraz obydwoje za to płacimy. Dlatego… dlatego
-wybacz mi, skarbie. Wybacz mi, proszę…
+Still, Ellie, if you are listening to this… I am sorry. I know you told me a thousand times that working for the government was no good and that it would come back to bite me. If only I had listened to you back then… but I did not, and now we are both paying the price. So… so forgive me, darling. Please forgive me…
 
-No nic, idę wysłać kolejny sygnał SOS. W końcu, co innego mam tu do roboty, póki nie zabraknie mi zapasów jedzenia i wody… Sam, koniec transmisji, wyślij.[/i]"
-client_story_text = "[b]Fragment pamiętnika:[/b]
+Well, I am off to send another SOS signal. After all, what else do I have to do down here until I run out of food and water… Sam, end transmission, send.[/i]"
+client_story_text = "[b]Diary entry:[/b]
 
-[i]Dwa lata, cztery miesiące i osiemnaście dni. Tyle czasu minęło, odkąd ostatni raz widziałam twarz mojego ukochanego. Mojego męża, Sama. Przez cały ten czas nawet na chwilę nie straciłam nadziei. Nie pozwoliłam, żeby do mojego serca wkradły się jakiekolwiek wątpliwości. On żyje, czuję to. Ja to wiem!
+[i]Two years, four months, and eighteen days. That is how long it has been since I last saw the face of my beloved. My husband, Sam. Throughout all this time, I have not lost hope for even a single moment. I refused to let any doubt creep into my heart. He is alive, I can feel it. I just know it!
 
-Dwa lata bezowocnych poszukiwań. Dwa lata, w trakcie których przepuściłam cały nasz majątek na profesjonalny sprzęt śledzący, na wszystkie te sonary, radary, potężne komputery zdolne do hakowania nawet najpilniej strzeżonych miejsc. Tysiące dolarów wydane na najemników i ekipy poszukiwawcze, na misje ratunkowe i pomoc armii. Wszystko na nic… Pieniądze się skończyły, zostałam całkiem sama… ale nigdy, przenigdy nie utraciłam nadziei!
+Two years of fruitless searching. Two years during which I spent our entire fortune on professional tracking equipment, on all those sonars, radars, and powerful computers capable of hacking into even the most heavily guarded places. Thousands of dollars spent on mercenaries and search teams, on rescue missions and military assistance. All for nothing… The money ran out, I was left completely alone… yet I never, ever lost hope!
 
-Przez ostatni rok łapię się każdego najmniejszego skrawka informacji, czegokolwiek, co choćby w jednym procencie może mnie do niego doprowadzić. Wiem, że wraz z innymi naukowcami prowadzili jakieś badania na Oceanie Antarktycznym. Wiem, że były to ściśle tajne operacje pod okiem rządu, że wszystkie ich działania skrzętnie monitorowano. Przepłynęłam ten cholerny Ocean już dziesiątki razy… na próżno.
+For the past year, I have been clinging to every tiny scrap of information, anything that could give me even a one percent chance of finding him. I know that he and other scientists were conducting some kind of research in the Southern Ocean. I know these were top secret operations overseen by the government, and that all their activities were closely monitored. I have sailed across that damned ocean dozens of times already… in vain.
 
-Teraz, zmęczona i wykończona, gonię za kolejną złudną iskierką nadziei. Pojedynczy, sekundowy sygnał ze środka Oceanu. Nie był to nawet sygnał ratunkowy, bardziej coś jakby… powiadomienie o nadaniu wiadomości. Nie oczekuję zbyt wiele, ale… och, Sam. Jeśli gdzieś
-tam jesteś, jeśli wciąż żyjesz i czekasz na mnie… wytrzymaj, ukochany. Nie spocznę, póki znów nie weźmiesz mnie w swoje ramiona![/i]"
+Now, tired and exhausted, I am chasing yet another elusive spark of hope. A single, one second signal from the middle of the ocean. It was not even a distress signal, more like… a message transmission notification. I do not expect much, but… oh, Sam. If you are out there somewhere, if you are still alive and waiting for me… hold on, my love. I will not rest until you hold me in your arms again![/i]"
 fast_scroll_multiplier = 4.0
 metadata/_custom_type_script = "uid://drod2sk8q3iyb"
