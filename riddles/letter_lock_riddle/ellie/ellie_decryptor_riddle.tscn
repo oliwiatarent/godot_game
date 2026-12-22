@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://coia8weurxh4p"]
+
+[ext_resource type="Script" uid="uid://dw6ukmcs2sknj" path="res://riddles/letter_lock_riddle/ellie/ellie_decryptor_riddle.gd" id="1_4wua4"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="1_d8ice"]
+[ext_resource type="Texture2D" uid="uid://k6vmbvjy8hef" path="res://assets/rooms/Ellie_room_2/obj_ellie_decryptor_closeup.png" id="2_3xgpi"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="4_k5xf3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xgpi"]
+shader = ExtResource("1_d8ice")
+shader_parameter/blur_amount = 2.5
+
+[node name="DecryptorRiddle" type="CanvasLayer" unique_id=1598568655]
+script = ExtResource("1_4wua4")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=389601934]
+material = SubResource("ShaderMaterial_3xgpi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="DecryptorCloseup" type="Sprite2D" parent="." unique_id=1361371232]
+position = Vector2(960, 540)
+texture = ExtResource("2_3xgpi")
+
+[node name="SymbolsRow" type="HBoxContainer" parent="." unique_id=1411409167]
+offset_left = 450.0
+offset_top = 325.0
+offset_right = 1461.0
+offset_bottom = 532.0
+
+[node name="ButtonsLettersRow" type="HBoxContainer" parent="." unique_id=780343763]
+offset_left = 457.0
+offset_top = 730.0
+offset_right = 1465.0
+offset_bottom = 825.0
+
+[node name="CloseButton" parent="." unique_id=1662553915 instance=ExtResource("4_k5xf3")]
+offset_left = 1688.0
+offset_top = 132.0
+offset_right = 1758.0
+offset_bottom = 202.0

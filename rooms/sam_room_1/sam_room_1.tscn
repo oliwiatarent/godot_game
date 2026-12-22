@@ -12,9 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://h5im48b5ispa" path="res://assets/rooms/Sam_room_1/item_keycard.png" id="10_0scn8"]
 [ext_resource type="Texture2D" uid="uid://d35isgydh7vd0" path="res://assets/rooms/Sam_room_1/obj_sam_door_right_locked.png" id="10_crou2"]
 [ext_resource type="PackedScene" uid="uid://d0u8c1ve2j4v" path="res://riddles/communication_riddle/sam/sam_communication_riddle.tscn" id="10_nc8jo"]
-[ext_resource type="Shader" uid="uid://cbjjevu2tlsu5" path="res://riddles/communication_riddle/sam/sam_communication_riddle.gdshader" id="12_0scn8"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="11_vyql7"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
-[ext_resource type="Texture2D" uid="uid://b2cl07c7ai2p0" path="res://assets/items/item_01_karta_dostepu.png" id="12_qcbfl"]
 [ext_resource type="PackedScene" uid="uid://nbmipa4syxv3" path="res://rooms/interactables/inspectable_item/inspectable_item.tscn" id="13_crou2"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="16_ttexi"]
 
@@ -25,11 +24,15 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(609, 984, 473, 880, 357
 agent_radius = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crou2"]
-shader = ExtResource("12_0scn8")
+shader = ExtResource("11_vyql7")
 shader_parameter/blur_amount = 2.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_irhwn"]
 radius = 952.53766
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbbk3"]
+shader = ExtResource("11_vyql7")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8b08o"]
 size = Vector2(458, 1002)
@@ -52,6 +55,7 @@ position = Vector2(969, 639)
 texture = ExtResource("3_crou2")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=1446041254]
+visible = false
 
 [node name="ScreenBoundaries" type="CollisionPolygon2D" parent="Boundaries" unique_id=1456958526]
 polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
@@ -60,6 +64,7 @@ polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
 polygon = PackedVector2Array(-1, 1, 1921, 1, 1921, 1005, 1920, 1080, 1919, 992, 1504, 767, 1310, 768, 1267, 729, 1198, 728, 1183, 777, 736, 775, 725, 729, 553, 723, 474, 770, 423, 765, 209, 870, 333, 874, 384, 856, 492, 877, 518, 914, 610, 984, 607, 1083, 2, 1081)
 
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1882325018]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_8b08o")
 
 [node name="Panel" type="Area2D" parent="." unique_id=700962028 groups=["interactive"]]
@@ -98,6 +103,7 @@ polygon = PackedVector2Array(1760, 360, 1761, 908, 1977, 1026, 1982, 676, 2057, 
 position = Vector2(1645.9697, 572.73883)
 
 [node name="ReaderUnlocked" type="Sprite2D" parent="." unique_id=863968731]
+visible = false
 modulate = Color(1, 1, 1, 0.5254902)
 position = Vector2(1811, 509)
 texture = ExtResource("5_vyql7")
@@ -184,24 +190,12 @@ offset_top = 66.0
 offset_right = 1336.0
 offset_bottom = 136.0
 
-[node name="Keycard" parent="." unique_id=1769548073 instance=ExtResource("4_6t00p")]
-position = Vector2(960, 932)
-scale = Vector2(2, 2)
-item_id = "sam_access_card_01"
-label = "Use this access card to open a door."
-picked_up_state = "sam_access_card_01_picked_up"
-room = "sam_room_1"
-
-[node name="ItemIcon" parent="Keycard" index="0" unique_id=1423757491]
-scale = Vector2(0.039840646, 0.03984064)
-texture = ExtResource("12_qcbfl")
-
 [node name="DoorExtended" type="Area2D" parent="." unique_id=686376230]
 visible = false
 z_index = 1
 
 [node name="Blur" type="ColorRect" parent="DoorExtended" unique_id=1109882031]
-material = SubResource("ShaderMaterial_crou2")
+material = SubResource("ShaderMaterial_jbbk3")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -263,6 +257,5 @@ visible = false
 [connection signal="pressed" from="DoorExtended/DoorCloseButton" to="." method="_on_door_close_button_pressed"]
 
 [editable path="LockerOpened/Card"]
-[editable path="Keycard"]
 [editable path="DoorExtended/CardDropArea"]
 [editable path="LeftDoorInspect"]

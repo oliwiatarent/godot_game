@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbvjwf5xa0myw"
-path="res://.godot/imported/Ellie_pokoj_techniczny.jpeg-5b19e4c8bc5417bcf9d9d45bc4459332.ctex"
+uid="uid://7kwksck6glyk"
+path="res://.godot/imported/obj_sam_door_captain_locked.png-2f4c733c3a195ea3ba8f34695dc52285.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/Ellie_room_2/Ellie_pokoj_techniczny.jpeg"
-dest_files=["res://.godot/imported/Ellie_pokoj_techniczny.jpeg-5b19e4c8bc5417bcf9d9d45bc4459332.ctex"]
+source_file="res://assets/rooms/Sam_room_2/obj_sam_door_captain_locked.png"
+dest_files=["res://.godot/imported/obj_sam_door_captain_locked.png-2f4c733c3a195ea3ba8f34695dc52285.ctex"]
 
 [params]
 

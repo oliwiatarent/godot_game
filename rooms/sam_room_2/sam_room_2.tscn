@@ -1,32 +1,55 @@
 [gd_scene format=3 uid="uid://ia2ju0il7eln"]
 
 [ext_resource type="Script" uid="uid://bmhov4r0dun85" path="res://rooms/sam_room_2/sam_room_2.gd" id="1_8d6ml"]
-[ext_resource type="Texture2D" uid="uid://cvxrpwxsvjmoh" path="res://assets/rooms/Sam_room_2/Sam_pokoj_2.jpeg" id="2_xfxro"]
+[ext_resource type="Texture2D" uid="uid://du82vg5cy4df6" path="res://assets/rooms/Sam_room_2/bg_sam_corridor.png" id="2_yrgp8"]
+[ext_resource type="Texture2D" uid="uid://q2rhllq21jfe" path="res://assets/rooms/Sam_room_2/obj_sam_corridor_lock_open.png" id="3_qtt2n"]
+[ext_resource type="Texture2D" uid="uid://cuwxfjmx5qvf8" path="res://assets/rooms/Sam_room_2/obj_sam_corridor_testdoor_open.png" id="4_kcg18"]
+[ext_resource type="Texture2D" uid="uid://b7ih6jmtrxinj" path="res://assets/rooms/Sam_room_2/obj_sam_corridor_captain_reader_unlocked.png" id="5_evsmr"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="6_6xw6y"]
+[ext_resource type="Script" uid="uid://c4l2130pqd17r" path="res://rooms/interactables/interactable_area/interactable_area.gd" id="6_aquak"]
+[ext_resource type="Texture2D" uid="uid://dfuxskodo5807" path="res://assets/rooms/Sam_room_2/obj_sam_window_closeup.png" id="7_jbbk3"]
+[ext_resource type="Texture2D" uid="uid://dsnp6rlow3hv4" path="res://assets/rooms/Sam_room_2/obj_sam_window_tube5_lit.png" id="8_lgcb6"]
+[ext_resource type="Texture2D" uid="uid://23se5gmdwckc" path="res://assets/rooms/Sam_room_2/sym_rib_eye.png" id="9_20xcq"]
+[ext_resource type="Texture2D" uid="uid://dduwhi5vd2r08" path="res://assets/rooms/Sam_room_2/sym_tentacle_spiral.png" id="10_gpu6f"]
+[ext_resource type="Texture2D" uid="uid://10hmnlaacsnn" path="res://assets/rooms/Sam_room_2/sym_spine.png" id="11_aquak"]
+[ext_resource type="Texture2D" uid="uid://blmu41c5ogyit" path="res://assets/rooms/Sam_room_2/sym_claws.png" id="12_q7ow6"]
+[ext_resource type="Texture2D" uid="uid://dqju5rjrb5bj" path="res://assets/rooms/Sam_room_2/sym_sucker.png" id="13_vi811"]
+[ext_resource type="PackedScene" uid="uid://pufwwjdlq0q4" path="res://hud/close_button/close_button.tscn" id="14_4nvji"]
+[ext_resource type="Texture2D" uid="uid://dj5t5bk30amnm" path="res://assets/rooms/Sam_room_2/obj_sam_switch_panel_closeup.png" id="15_lgcb6"]
+[ext_resource type="Texture2D" uid="uid://7kwksck6glyk" path="res://assets/rooms/Sam_room_2/obj_sam_door_captain_locked.png" id="17_gpu6f"]
+[ext_resource type="PackedScene" uid="uid://dxqtutiyfyv8m" path="res://riddles/switches_riddle/switches_riddle.tscn" id="17_q7ow6"]
+[ext_resource type="Texture2D" uid="uid://b8g1axds6nd3o" path="res://assets/rooms/Sam_room_2/obj_sam_door_captain_reader_unlocked.png" id="18_aquak"]
+[ext_resource type="Texture2D" uid="uid://dujhoqnr065gh" path="res://assets/rooms/Sam_room_2/obj_sam_switch_button_lit.png" id="18_vi811"]
+[ext_resource type="PackedScene" uid="uid://r7iv8i1pf67s" path="res://riddles/letter_lock_riddle/sam/sam_letter_lock_riddle.tscn" id="21_vi811"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7fhwk"]
-vertices = PackedVector2Array(1922, 1083, 0, 1080, 446, 861, 557, 862, 676, 811, 1841, 806, 1920, 838)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5, 6)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(446, 861, 557, 862, 676, 811, 1841, 806, 1920, 838, 1922, 1083, 0, 1080)])
+vertices = PackedVector2Array(1924, 981, 1922, 1083, 0, 1080, -1, 980, 340, 819, 1580, 819)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-1, 980, 340, 819, 1580, 819, 1924, 981, 1922, 1083, 0, 1080)])
 agent_radius = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2dymd"]
+shader = ExtResource("6_6xw6y")
+shader_parameter/blur_amount = 2.5
 
 [node name="SamRoom2" type="Node" unique_id=555774167]
 script = ExtResource("1_8d6ml")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1742251972]
-position = Vector2(315.1834, 985.77124)
+[node name="SpawnPointLeft" type="Marker2D" parent="." unique_id=1742251972]
+position = Vector2(294.2556, 956.9995)
 gizmo_extents = 417.9
 
-[node name="Door" type="Area2D" parent="SpawnPoint" unique_id=930720027 groups=["interactive"]]
-visible = false
+[node name="SpawnPointRight" type="Marker2D" parent="." unique_id=2059248208]
+position = Vector2(1576.0162, 864.8334)
+gizmo_extents = 417.9
 
-[node name="DoorCollision" type="CollisionPolygon2D" parent="SpawnPoint/Door" unique_id=1938750516]
-visible = false
-polygon = PackedVector2Array(1759, 323, 1759, 930, 1862.7867, 980.7986, 1996, 1046, 1996, 251)
+[node name="SpawnPointMiddle" type="Marker2D" parent="." unique_id=1467181977]
+position = Vector2(961.8917, 869.09814)
+gizmo_extents = 417.9
 
-[node name="Background" type="Sprite2D" parent="." unique_id=375639654]
-position = Vector2(1248, 538)
-scale = Vector2(0.8164063, 0.8164063)
-texture = ExtResource("2_xfxro")
+[node name="Background" type="Sprite2D" parent="." unique_id=100561851]
+position = Vector2(960, 540)
+texture = ExtResource("2_yrgp8")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=1493126318]
 visible = false
@@ -35,21 +58,254 @@ visible = false
 polygon = PackedVector2Array(0, 1080, 1920, 1080, 1920, 1088, 0, 1088)
 
 [node name="RoomObjects" type="CollisionPolygon2D" parent="Boundaries" unique_id=812059334]
-polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1921, 839, 1845, 808, 675, 812, 555, 862, 456, 863, -3, 1080, -1, 1079)
+polygon = PackedVector2Array(-1, 1, 1921, 1, 1923, 1081, 1921, 981, 1580, 819, 341, 817, 2, 979, -3, 1080, -1, 1079)
 
 [node name="FloorBoundaries" type="NavigationRegion2D" parent="." unique_id=1713214279]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_7fhwk")
 
-[node name="DoorLeft" type="Area2D" parent="." unique_id=1452542865 groups=["interactive"]]
+[node name="LockOpen" type="Sprite2D" parent="." unique_id=1526750519]
+visible = false
+position = Vector2(1265, 495)
+texture = ExtResource("3_qtt2n")
+
+[node name="TestDoorOpen" type="Sprite2D" parent="." unique_id=1102643925]
+visible = false
+position = Vector2(960, 566)
+texture = ExtResource("4_kcg18")
+
+[node name="CaptainReaderUnlocked" type="Sprite2D" parent="." unique_id=931074559]
+visible = false
+position = Vector2(1863, 550)
+texture = ExtResource("5_evsmr")
+
+[node name="WindowTubeLit" type="Sprite2D" parent="." unique_id=715665243]
+visible = false
+position = Vector2(555.87506, 532.28375)
+scale = Vector2(0.34203267, 0.34203273)
+texture = ExtResource("8_lgcb6")
+
+[node name="DoorLeft" type="Area2D" parent="." unique_id=1106229989 groups=["interactive"]]
+script = ExtResource("6_aquak")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
 [node name="DoorLeftCollision" type="CollisionPolygon2D" parent="DoorLeft" unique_id=884497589]
-polygon = PackedVector2Array(73, 258, 28, 320, 30, 1032, 58, 1038, 353, 909, 350, 361, 321, 311, 120, 255)
+polygon = PackedVector2Array(83, 939, 285, 844, 288, 299, 80, 225)
 
-[node name="Door" type="Area2D" parent="." unique_id=1014547878 groups=["interactive"]]
+[node name="MeasurePoint" type="Marker2D" parent="DoorLeft" unique_id=97057372]
+position = Vector2(194.78108, 598.0429)
+
+[node name="DoorMiddle" type="Area2D" parent="." unique_id=1379961725 groups=["interactive"]]
 visible = false
+script = ExtResource("6_aquak")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
 
-[node name="DoorCollision" type="CollisionPolygon2D" parent="Door" unique_id=349739492]
+[node name="DoorMiddleCollision" type="CollisionPolygon2D" parent="DoorMiddle" unique_id=349739492]
+position = Vector2(-409, -229)
+polygon = PackedVector2Array(1182, 540, 1181, 1048, 1558, 1048, 1556, 537)
+
+[node name="MeasurePoint" type="Marker2D" parent="DoorMiddle" unique_id=57696396]
+position = Vector2(960.4937, 595.59656)
+
+[node name="DoorRight" type="Area2D" parent="." unique_id=1182170106 groups=["interactive"]]
+script = ExtResource("6_aquak")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="DoorRightCollision" type="CollisionPolygon2D" parent="DoorRight" unique_id=1264939293]
+position = Vector2(362, -443)
+polygon = PackedVector2Array(1275, 740, 1273, 1289, 1470, 1382, 1474, 1048, 1534, 1051, 1533, 961, 1474, 961, 1474, 663)
+
+[node name="MeasurePoint" type="Marker2D" parent="DoorRight" unique_id=1224014900]
+position = Vector2(1726.2064, 596.81976)
+
+[node name="Window" type="Area2D" parent="." unique_id=1573182440 groups=["interactive"]]
+script = ExtResource("6_aquak")
+interact_distance = 200.0
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="WindowCollision" type="CollisionPolygon2D" parent="Window" unique_id=1874881026]
+position = Vector2(-839, -229)
+polygon = PackedVector2Array(1205, 590, 1205, 893, 1577, 894, 1579, 592)
+
+[node name="MeasurePoint" type="Marker2D" parent="Window" unique_id=658481587]
+position = Vector2(546.4721, 539.9224)
+
+[node name="Lock" type="Area2D" parent="." unique_id=1662957114 groups=["interactive"]]
+script = ExtResource("6_aquak")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="LockCollision" type="CollisionPolygon2D" parent="Lock" unique_id=2052079314]
+position = Vector2(-84, -206)
+polygon = PackedVector2Array(1274, 727, 1274, 803, 1418, 802, 1416, 726)
+
+[node name="MeasurePoint" type="Marker2D" parent="Lock" unique_id=1506302175]
+position = Vector2(1263.5602, 553.90814)
+
+[node name="Panel" type="Area2D" parent="." unique_id=1344766822 groups=["interactive"]]
+script = ExtResource("6_aquak")
+metadata/_custom_type_script = "uid://c4l2130pqd17r"
+
+[node name="PanelCollision" type="CollisionPolygon2D" parent="Panel" unique_id=1849880077]
+position = Vector2(116, -250)
+polygon = PackedVector2Array(1274, 727, 1274, 863, 1411, 863, 1411, 726)
+
+[node name="MeasurePoint" type="Marker2D" parent="Panel" unique_id=1677419337]
+position = Vector2(1468.2609, 550.0939)
+
+[node name="WindowCloseup" type="Area2D" parent="." unique_id=1942448734]
 visible = false
-polygon = PackedVector2Array(1759, 323, 1759, 930, 1862.7867, 980.7986, 1996, 1046, 1996, 251)
+z_index = 1
 
-[connection signal="input_event" from="DoorLeft" to="." method="_on_door_left_input_event"]
+[node name="Blur" type="ColorRect" parent="WindowCloseup" unique_id=2050438067]
+material = SubResource("ShaderMaterial_2dymd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="TextureWindowCloseup" type="Sprite2D" parent="WindowCloseup" unique_id=166681475]
+position = Vector2(960, 540)
+texture = ExtResource("7_jbbk3")
+
+[node name="WindowTube5Lit" type="Sprite2D" parent="WindowCloseup" unique_id=608461408]
+visible = false
+position = Vector2(965, 600)
+texture = ExtResource("8_lgcb6")
+
+[node name="SymbolRibEye" type="Sprite2D" parent="WindowCloseup" unique_id=1426911979]
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(583.99994, 595)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("9_20xcq")
+
+[node name="SymbolTentacleSpiral" type="Sprite2D" parent="WindowCloseup" unique_id=197533820]
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(808, 594)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_gpu6f")
+
+[node name="SymbolSpine" type="Sprite2D" parent="WindowCloseup" unique_id=1817649251]
+visible = false
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(988, 596)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("11_aquak")
+
+[node name="SymClaws" type="Sprite2D" parent="WindowCloseup" unique_id=897651136]
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(1201, 605)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("12_q7ow6")
+
+[node name="SymTentacleSpiral" type="Sprite2D" parent="WindowCloseup" unique_id=1483019436]
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(1378, 514)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("10_gpu6f")
+
+[node name="SymSucker" type="Sprite2D" parent="WindowCloseup" unique_id=687918732]
+modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
+position = Vector2(1376, 659)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_vi811")
+
+[node name="CloseButton" parent="WindowCloseup" unique_id=1487152662 instance=ExtResource("14_4nvji")]
+offset_left = 1542.0
+offset_top = 103.0
+offset_right = 1612.0
+offset_bottom = 173.0
+
+[node name="PanelCloseup" type="Area2D" parent="." unique_id=1123873895]
+visible = false
+z_index = 1
+
+[node name="Blur" type="ColorRect" parent="PanelCloseup" unique_id=560583504]
+material = SubResource("ShaderMaterial_2dymd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="TexturePanelCloseup" type="Sprite2D" parent="PanelCloseup" unique_id=1595435772]
+position = Vector2(994, 552)
+texture = ExtResource("15_lgcb6")
+
+[node name="SwitchesRiddle" parent="PanelCloseup" unique_id=1152953858 instance=ExtResource("17_q7ow6")]
+visible = false
+room_id = "sam_room_2"
+final_grid = Array[bool]([true, true, false, false, true, false, true, false, false, false, false, true, true, false, true, true])
+button_size = Vector2(143, 140)
+lit_texture = ExtResource("18_vi811")
+state_prefix = "sam"
+
+[node name="GridContainer" parent="PanelCloseup/SwitchesRiddle" index="0" unique_id=54202536]
+anchors_preset = -1
+anchor_left = 0.53900003
+anchor_top = 0.532
+anchor_right = 0.53900003
+anchor_bottom = 0.532
+offset_left = -304.88013
+offset_top = -309.56
+offset_right = 340.11987
+offset_bottom = 355.44
+theme_override_constants/v_separation = 20
+
+[node name="CloseButton" parent="PanelCloseup" unique_id=1068425736 instance=ExtResource("14_4nvji")]
+offset_left = 1443.0
+offset_top = 158.0
+offset_right = 1513.0
+offset_bottom = 228.0
+
+[node name="DoorRightCloseup" type="Area2D" parent="." unique_id=943211402]
+visible = false
+z_index = 1
+
+[node name="Blur" type="ColorRect" parent="DoorRightCloseup" unique_id=1629775382]
+material = SubResource("ShaderMaterial_2dymd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.637)
+
+[node name="DoorCaptainLocked" type="Sprite2D" parent="DoorRightCloseup" unique_id=751835167]
+position = Vector2(960, 540)
+texture = ExtResource("17_gpu6f")
+
+[node name="DoorCaptainReaderUnlocked" type="Sprite2D" parent="DoorRightCloseup" unique_id=1524706801]
+visible = false
+position = Vector2(1163, 483)
+texture = ExtResource("18_aquak")
+
+[node name="CloseButton" parent="DoorRightCloseup" unique_id=1800486748 instance=ExtResource("14_4nvji")]
+offset_left = 1280.0
+offset_top = 79.0
+offset_right = 1350.0
+offset_bottom = 149.0
+
+[node name="LetterLockRiddle" parent="." unique_id=728671676 instance=ExtResource("21_vi811")]
+visible = false
+size = Vector2(120, 85)
+
+[connection signal="pressed" from="WindowCloseup/CloseButton" to="." method="_on_window_close_button_pressed"]
+[connection signal="pressed" from="PanelCloseup/CloseButton" to="." method="_on_panel_close_button_pressed"]
+[connection signal="pressed" from="DoorRightCloseup/CloseButton" to="." method="_on_door_close_button_pressed"]
+
+[editable path="PanelCloseup/SwitchesRiddle"]
