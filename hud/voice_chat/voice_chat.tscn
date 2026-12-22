@@ -1,19 +1,33 @@
 [gd_scene format=3 uid="uid://bnta1a83nie7g"]
 
 [ext_resource type="Script" uid="uid://ddwhfjvlcp7i7" path="res://hud/voice_chat/voice_chat.gd" id="1_wnq0v"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="2_qd6mj"]
+[ext_resource type="Texture2D" uid="uid://dg1cv6tkljfw" path="res://assets/hud/voice_chat/ui_push_to_talk.png" id="3_i2hw0"]
+[ext_resource type="PackedScene" uid="uid://byh41tqb6n12a" path="res://hud/labels/hud_key_label.tscn" id="4_i2hw0"]
 
-[node name="VoiceChat" type="Control" unique_id=2024313841]
-layout_mode = 3
-anchors_preset = 0
+[node name="VoiceChat" type="CanvasLayer" unique_id=1500586270]
+layer = 16
 script = ExtResource("1_wnq0v")
 
-[node name="PushToTalkButton" type="Button" parent="." unique_id=196973378]
+[node name="PushToTalkButton" parent="." unique_id=1662553915 instance=ExtResource("2_qd6mj")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1265.0
+offset_top = -153.81006
+offset_right = 1416.0
+offset_bottom = -0.20239258
+grow_vertical = 0
+texture_normal = ExtResource("3_i2hw0")
+flip_h = true
+
+[node name="HudKeyLabel" parent="PushToTalkButton" unique_id=1091101419 instance=ExtResource("4_i2hw0")]
 layout_mode = 0
-offset_left = 934.0
-offset_top = 1014.0
-offset_right = 1034.0
-offset_bottom = 1045.0
-text = "Push to talk"
+offset_left = 14.0
+offset_top = 102.0
+offset_right = 43.0
+offset_bottom = 138.0
+text = "V"
 
 [connection signal="button_down" from="PushToTalkButton" to="." method="_on_push_to_talk_button_button_down"]
 [connection signal="button_up" from="PushToTalkButton" to="." method="_on_push_to_talk_button_button_up"]

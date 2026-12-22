@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="5_pupaf"]
 [ext_resource type="Texture2D" uid="uid://dngju7pk8h6k2" path="res://assets/hud/drawing_board/ui_tablet_undo.png" id="7_buqrh"]
 [ext_resource type="Texture2D" uid="uid://dijxbyg6qgwyc" path="res://assets/hud/drawing_board/ui_tablet_clear.png" id="8_pupaf"]
+[ext_resource type="PackedScene" uid="uid://byh41tqb6n12a" path="res://hud/labels/hud_key_label.tscn" id="10_pupaf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7nh"]
 bg_color = Color(1, 1, 1, 1)
@@ -131,6 +132,14 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("8_pupaf")
+
+[node name="HudKeyLabel" parent="." unique_id=1091101419 instance=ExtResource("10_pupaf")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 1026.0
+offset_right = 116.0
+offset_bottom = 1062.0
+text = "Tab"
 
 [connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/TopBarMarginContainer/CloseBoardButton" to="." method="_on_close_board_button_pressed"]
 [connection signal="pressed" from="BoardBody/PanelContainer/SideMarginContainer/ToolbarMarginContainer/CanvasToolbar/CanvasUndoButton" to="." method="_on_canvas_undo_button_pressed"]
