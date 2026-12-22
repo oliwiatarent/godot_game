@@ -13,6 +13,7 @@ extends Control
 @onready var close_board_button: TextureButton = %CloseBoardButton
 @onready var undo_button: TextureButton = %CanvasUndoButton
 @onready var clear_button: TextureButton = %CanvasClearButton
+@onready var hud_key_label: Label = %HudKeyLabel
 
 var tween: Tween
 var visible_y: float
@@ -42,6 +43,7 @@ func _ready() -> void:
 
 func set_board_active(is_active: bool) -> void:
 	panel_container.visible = is_active
+	hud_key_label.visible = is_active
 
 func set_board_open(open_state: bool) -> void:
 	if is_open == open_state:

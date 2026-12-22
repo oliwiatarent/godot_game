@@ -134,6 +134,7 @@ layout_mode = 2
 texture_normal = ExtResource("8_pupaf")
 
 [node name="HudKeyLabel" parent="." unique_id=1091101419 instance=ExtResource("10_pupaf")]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 62.0
 offset_top = 1026.0
