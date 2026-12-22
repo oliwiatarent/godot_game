@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d0u8c1ve2j4v" path="res://riddles/communication_riddle/sam/sam_communication_riddle.tscn" id="10_nc8jo"]
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="11_vyql7"]
 [ext_resource type="Texture2D" uid="uid://cdlqpmuspmxxd" path="res://assets/rooms/Sam_room_1/obj_sam_door_reader_unlocked.png" id="12_a88op"]
-[ext_resource type="PackedScene" uid="uid://nbmipa4syxv3" path="res://rooms/inspectable_item.tscn" id="13_crou2"]
+[ext_resource type="PackedScene" uid="uid://nbmipa4syxv3" path="res://rooms/interactables/inspectable_item/inspectable_item.tscn" id="13_crou2"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="16_ttexi"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8b08o"]
@@ -240,7 +240,6 @@ offset_bottom = 114.0
 position = Vector2(93, 503)
 info_text = "That door won't be here much longer..."
 display_time = 3.0
-one_shot = true
 
 [node name="CollisionShape2D" parent="LeftDoorInspect" index="0" unique_id=467028015]
 position = Vector2(5.0000005, 138.99997)

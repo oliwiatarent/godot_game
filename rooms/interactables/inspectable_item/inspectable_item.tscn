@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://nbmipa4syxv3"]
 
-[ext_resource type="Script" uid="uid://dfgjkm6810pf5" path="res://rooms/inspectable_item.gd" id="1_r7mje"]
+[ext_resource type="Script" uid="uid://dfgjkm6810pf5" path="res://rooms/interactables/inspectable_item/inspectable_item.gd" id="1_r7mje"]
 
 [node name="InspectableItem" type="Area2D" unique_id=1554368502]
 script = ExtResource("1_r7mje")
