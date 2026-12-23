@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ci3fdpp8fq2h3"]
+
+[ext_resource type="StyleBox" uid="uid://dm2ajxpym88kk" path="res://assets/styles/menu_button.tres" id="1_16cm6"]
+[ext_resource type="FontVariation" uid="uid://b4gn4dqrvja62" path="res://assets/fonts/VT323-Menu-Variation.tres" id="1_ftxt8"]
+[ext_resource type="Texture2D" uid="uid://crv804nmx1su0" path="res://assets/hud/menu/ui_menu_button.png" id="2_ftxt8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ftxt8"]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 19.0
+texture = ExtResource("2_ftxt8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0v2av"]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 19.0
+texture = ExtResource("2_ftxt8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1.25, 1.25, 1.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fg0uf"]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 19.0
+texture = ExtResource("2_ftxt8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="TextureButton" type="Button" unique_id=421965736]
+offset_right = 128.0
+offset_bottom = 70.0
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_ftxt8")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("1_16cm6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ftxt8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0v2av")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fg0uf")
+text = "Play"

@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://dwnhjch065ry4"]
 
 [ext_resource type="Script" uid="uid://41hw0kd3mkxn" path="res://hud/main_menu/main_menu.gd" id="1_1cdh1"]
-[ext_resource type="Texture2D" uid="uid://bv3c3qdcmubuq" path="res://assets/rooms/office/office.png" id="2_2piht"]
+[ext_resource type="Texture2D" uid="uid://bnjv43yxmcp31" path="res://assets/hud/menu/bg_main_menu.png" id="2_qa22u"]
 [ext_resource type="PackedScene" uid="uid://cjo786nrwb2j3" path="res://hud/options_menu/options_menu.tscn" id="3_2piht"]
+[ext_resource type="Texture2D" uid="uid://bqnjimh0y3oj" path="res://assets/hud/menu/bg_main_menu_awakened.png" id="3_kd0vy"]
+[ext_resource type="Texture2D" uid="uid://b1nfkbi6gy72h" path="res://assets/hud/menu/ui_title.png" id="4_b1w5f"]
+[ext_resource type="Texture2D" uid="uid://brpbslh1aoq62" path="res://assets/hud/menu/ui_title_screen_glow.png" id="5_b1w5f"]
+[ext_resource type="PackedScene" uid="uid://ci3fdpp8fq2h3" path="res://hud/buttons/main_menu_button.tscn" id="5_kd0vy"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="7_e6uov"]
+[ext_resource type="Texture2D" uid="uid://bm1rn6dpw8qu4" path="res://assets/icons/copy.png" id="8_4gscg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pq2sg"]
+font_size = 34
 
 [sub_resource type="LabelSettings" id="LabelSettings_yv7nh"]
 line_spacing = 6.285
-font_size = 22
-
-[sub_resource type="LabelSettings" id="LabelSettings_pq2sg"]
-font_size = 32
+font_size = 28
 
 [node name="MainMenu" type="Control" unique_id=1473890120]
 layout_mode = 3
@@ -22,159 +28,203 @@ script = ExtResource("1_1cdh1")
 metadata/_edit_use_anchors_ = true
 
 [node name="Background" type="TextureRect" parent="." unique_id=211067118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qa22u")
+
+[node name="Awakened" type="TextureRect" parent="." unique_id=765172261]
 modulate = Color(0.737193, 0.7371929, 0.7371929, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = 671.0
+offset_right = -1198.0669
+offset_bottom = -222.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_2piht")
+texture = ExtResource("3_kd0vy")
+expand_mode = 1
+stretch_mode = 4
+flip_h = true
 
-[node name="PopupDialog" type="AcceptDialog" parent="." unique_id=657663551]
-oversampling_override = 1.0
-title = ""
-initial_position = 1
-exclusive = false
-unresizable = true
-popup_window = true
-
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=189836079]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1252891091]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -325.0
+offset_right = 325.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1710696835]
+[node name="MainPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1374451915]
 visible = false
 layout_mode = 2
 
-[node name="Title" type="Label" parent="CenterContainer/MainPanel" unique_id=1902643546]
+[node name="Title" type="TextureRect" parent="CenterContainer/MainPanel" unique_id=802186645]
+modulate = Color(1.1, 1.1, 1.1, 1)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
-text = "I'm under the water"
-label_settings = SubResource("LabelSettings_yv7nh")
-horizontal_alignment = 1
+size_flags_vertical = 3
+texture = ExtResource("4_b1w5f")
+expand_mode = 5
+stretch_mode = 5
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/MainPanel" unique_id=1166533799]
-custom_minimum_size = Vector2(-1, 30)
+[node name="FlashingLight" type="TextureRect" parent="CenterContainer/MainPanel/Title" unique_id=1352121153]
+modulate = Color(1.1, 1.1, 1.1, 1)
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 0
+size_flags_vertical = 3
+texture = ExtResource("5_b1w5f")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="HSeparator" type="Control" parent="CenterContainer/MainPanel" unique_id=1888678542]
+custom_minimum_size = Vector2(-1, 60)
 layout_mode = 2
 
-[node name="MainButtons" type="VBoxContainer" parent="CenterContainer/MainPanel" unique_id=1804593962]
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/MainPanel" unique_id=1804593962]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
-[node name="PlayButton" type="Button" parent="CenterContainer/MainPanel/MainButtons" unique_id=1382369763]
+[node name="PlayButton" parent="CenterContainer/MainPanel/Buttons" unique_id=421965736 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
-text = "Play"
 
-[node name="OptionsButton" type="Button" parent="CenterContainer/MainPanel/MainButtons" unique_id=1504299093]
+[node name="OptionsButton" parent="CenterContainer/MainPanel/Buttons" unique_id=1509955685 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MainPanel/MainButtons" unique_id=260685201]
+[node name="QuitButton" parent="CenterContainer/MainPanel/Buttons" unique_id=282869557 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
 text = "Quit"
 
-[node name="LobbyPanel" type="VBoxContainer" parent="CenterContainer" unique_id=880628092]
+[node name="LobbyPanel" type="VBoxContainer" parent="CenterContainer" unique_id=23309782]
 visible = false
 layout_mode = 2
 
-[node name="Title" type="Label" parent="CenterContainer/LobbyPanel" unique_id=1888725987]
+[node name="Title" type="TextureRect" parent="CenterContainer/LobbyPanel" unique_id=1660785719]
+modulate = Color(1.1, 1.1, 1.1, 1)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
-text = "I'm under the water"
-label_settings = SubResource("LabelSettings_yv7nh")
-horizontal_alignment = 1
+size_flags_vertical = 3
+texture = ExtResource("4_b1w5f")
+expand_mode = 5
+stretch_mode = 5
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/LobbyPanel" unique_id=758779660]
-custom_minimum_size = Vector2(-1, 30)
+[node name="FlashingLight" type="TextureRect" parent="CenterContainer/LobbyPanel/Title" unique_id=1091476038]
+modulate = Color(1.1, 1.1, 1.1, 1)
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 0
+size_flags_vertical = 3
+texture = ExtResource("5_b1w5f")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="HSeparator" type="Control" parent="CenterContainer/LobbyPanel" unique_id=239508497]
+custom_minimum_size = Vector2(-1, 60)
 layout_mode = 2
 
-[node name="Buttons" type="VBoxContainer" parent="CenterContainer/LobbyPanel" unique_id=1305246596]
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/LobbyPanel" unique_id=2079382974]
 custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="HostButton" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1505495736 instance=ExtResource("5_kd0vy")]
+layout_mode = 2
+text = "Host"
+
+[node name="JoinButton" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1991429561 instance=ExtResource("5_kd0vy")]
+layout_mode = 2
+text = "Join"
+
+[node name="BackButton" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1666717964 instance=ExtResource("5_kd0vy")]
+layout_mode = 2
+text = "Back
+"
+
+[node name="HostPanel" type="VBoxContainer" parent="CenterContainer" unique_id=775529850]
+layout_mode = 2
+
+[node name="CodeBar" type="HBoxContainer" parent="CenterContainer/HostPanel" unique_id=1256651632]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
-[node name="HostButton" type="Button" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1216906605]
+[node name="CodeLabel" type="Label" parent="CenterContainer/HostPanel/CodeBar" unique_id=1558254942]
 layout_mode = 2
-text = "Host"
-
-[node name="JoinButton" type="Button" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1511353458]
-layout_mode = 2
-text = "Join"
-
-[node name="BackButton" type="Button" parent="CenterContainer/LobbyPanel/Buttons" unique_id=1009925106]
-layout_mode = 2
-text = "Back"
-
-[node name="HostPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1470128108]
-layout_mode = 2
-
-[node name="CodeBar" type="HBoxContainer" parent="CenterContainer/HostPanel" unique_id=78491640]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="CodeLabel" type="Label" parent="CenterContainer/HostPanel/CodeBar" unique_id=506371005]
-layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Waiting for room code..."
 label_settings = SubResource("LabelSettings_pq2sg")
 horizontal_alignment = 1
 
-[node name="CopyCodeButton" type="Button" parent="CenterContainer/HostPanel/CodeBar" unique_id=1664064061]
+[node name="CopyCodeButton" parent="CenterContainer/HostPanel/CodeBar" unique_id=975940335 instance=ExtResource("7_e6uov")]
+modulate = Color(0.85814106, 0.85814106, 0.85814106, 1)
+custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
-text = "Copy"
-icon_alignment = 1
+texture_normal = ExtResource("8_4gscg")
 
-[node name="StatusLabel" type="Label" parent="CenterContainer/HostPanel" unique_id=883612506]
+[node name="HSeparator" type="Control" parent="CenterContainer/HostPanel" unique_id=263594715]
+custom_minimum_size = Vector2(-1, 12)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/HostPanel" unique_id=1756400080]
 layout_mode = 2
 text = "Awaiting server response..."
 label_settings = SubResource("LabelSettings_yv7nh")
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/HostPanel" unique_id=188208247]
-custom_minimum_size = Vector2(-1, 30)
+[node name="HSeparator2" type="Control" parent="CenterContainer/HostPanel" unique_id=1257054278]
+custom_minimum_size = Vector2(-1, 50)
 layout_mode = 2
 
-[node name="Buttons" type="VBoxContainer" parent="CenterContainer/HostPanel" unique_id=203009560]
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/HostPanel" unique_id=1650032648]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
-[node name="ContinueGameButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=1070177411]
+[node name="ContinueGameButton" parent="CenterContainer/HostPanel/Buttons" unique_id=555183673 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
 text = "Continue"
 
-[node name="NewGameButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=251715294]
+[node name="NewGameButton" parent="CenterContainer/HostPanel/Buttons" unique_id=717655850 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
-text = "New game"
+text = "New Game"
 
-[node name="CancelButton" type="Button" parent="CenterContainer/HostPanel/Buttons" unique_id=1918364401]
+[node name="CancelButton" parent="CenterContainer/HostPanel/Buttons" unique_id=633255342 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
 text = "Cancel
 "
 
-[node name="JoinPanel" type="VBoxContainer" parent="CenterContainer" unique_id=89110102]
+[node name="JoinPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1101109486]
 visible = false
 layout_mode = 2
 
-[node name="StatusLabel" type="Label" parent="CenterContainer/JoinPanel" unique_id=185261208]
+[node name="StatusLabel" type="Label" parent="CenterContainer/JoinPanel" unique_id=759765043]
 layout_mode = 2
 text = "Join game"
 label_settings = SubResource("LabelSettings_yv7nh")
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/JoinPanel" unique_id=614766693]
+[node name="HSeparator" type="Control" parent="CenterContainer/JoinPanel" unique_id=284027658]
 custom_minimum_size = Vector2(-1, 30)
 layout_mode = 2
 
-[node name="Input" type="VBoxContainer" parent="CenterContainer/JoinPanel" unique_id=1566056114]
+[node name="Input" type="VBoxContainer" parent="CenterContainer/JoinPanel" unique_id=523658479]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="CodeInput" type="LineEdit" parent="CenterContainer/JoinPanel/Input" unique_id=556294416]
+[node name="CodeInput" type="LineEdit" parent="CenterContainer/JoinPanel/Input" unique_id=558087969]
 layout_mode = 2
 placeholder_text = "Enter a code"
 alignment = 1
@@ -185,31 +235,39 @@ emoji_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 
-[node name="Spacer" type="Control" parent="CenterContainer/JoinPanel/Input" unique_id=328959131]
-custom_minimum_size = Vector2(0, 12)
+[node name="HSeparator" type="Control" parent="CenterContainer/JoinPanel/Input" unique_id=671031376]
+custom_minimum_size = Vector2(-1, 30)
 layout_mode = 2
 
-[node name="Buttons" type="VBoxContainer" parent="CenterContainer/JoinPanel" unique_id=1129806171]
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer/JoinPanel" unique_id=1221357742]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
-[node name="ConnectButton" type="Button" parent="CenterContainer/JoinPanel/Buttons" unique_id=1646758616]
+[node name="ConnectButton" parent="CenterContainer/JoinPanel/Buttons" unique_id=605481665 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
 text = "Connect"
 
-[node name="BackButton" type="Button" parent="CenterContainer/JoinPanel/Buttons" unique_id=1231704999]
+[node name="BackButton" parent="CenterContainer/JoinPanel/Buttons" unique_id=1655548289 instance=ExtResource("5_kd0vy")]
 layout_mode = 2
-text = "Back
-"
+text = "Back"
 
 [node name="OptionsMenu" parent="CenterContainer" unique_id=1300551176 instance=ExtResource("3_2piht")]
 visible = false
 layout_mode = 2
 
-[connection signal="pressed" from="CenterContainer/MainPanel/MainButtons/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CenterContainer/MainPanel/MainButtons/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="CenterContainer/MainPanel/MainButtons/QuitButton" to="." method="_on_quit_button_pressed"]
+[node name="PopupDialog" type="AcceptDialog" parent="." unique_id=657663551]
+oversampling_override = 1.0
+title = ""
+initial_position = 1
+exclusive = false
+unresizable = true
+popup_window = true
+
+[connection signal="pressed" from="CenterContainer/MainPanel/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MainPanel/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MainPanel/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="CenterContainer/LobbyPanel/Buttons/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="CenterContainer/LobbyPanel/Buttons/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="CenterContainer/LobbyPanel/Buttons/BackButton" to="." method="_on_lobby_back_button_pressed"]

@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3 uid="uid://b4gn4dqrvja62"]
+
+[ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="1_d1iwb"]
+
+[resource]
+base_font = ExtResource("1_d1iwb")
+variation_embolden = 0.3
+spacing_glyph = 4
