@@ -1,4 +1,3 @@
-@tool
 extends CanvasLayer
 
 @export_group('Riddle Parameters')

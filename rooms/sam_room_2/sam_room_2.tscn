@@ -195,26 +195,27 @@ texture = ExtResource("10_gpu6f")
 [node name="SymbolSpine" type="Sprite2D" parent="WindowCloseup" unique_id=1817649251]
 visible = false
 modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
-position = Vector2(988, 596)
-scale = Vector2(0.2, 0.2)
+position = Vector2(988, 554.00006)
+scale = Vector2(0.14101563, 0.14101563)
 texture = ExtResource("11_aquak")
 
-[node name="SymClaws" type="Sprite2D" parent="WindowCloseup" unique_id=897651136]
+[node name="SymbolClaws" type="Sprite2D" parent="WindowCloseup" unique_id=897651136]
+visible = false
 modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
-position = Vector2(1201, 605)
-scale = Vector2(0.25, 0.25)
+position = Vector2(989, 645.00006)
+scale = Vector2(0.14746091, 0.14746091)
 texture = ExtResource("12_q7ow6")
 
-[node name="SymTentacleSpiral" type="Sprite2D" parent="WindowCloseup" unique_id=1483019436]
+[node name="SymbolTentacleSpiral2" type="Sprite2D" parent="WindowCloseup" unique_id=1483019436]
 modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
-position = Vector2(1378, 514)
-scale = Vector2(0.25, 0.25)
+position = Vector2(1203, 612)
+scale = Vector2(0.20703125, 0.20703125)
 texture = ExtResource("10_gpu6f")
 
-[node name="SymSucker" type="Sprite2D" parent="WindowCloseup" unique_id=687918732]
+[node name="SymbolSucker" type="Sprite2D" parent="WindowCloseup" unique_id=687918732]
 modulate = Color(0.76862043, 0.95281494, 0.92947316, 0.85)
-position = Vector2(1376, 659)
-scale = Vector2(0.25, 0.25)
+position = Vector2(1374, 608)
+scale = Vector2(0.26757813, 0.26757813)
 texture = ExtResource("13_vi811")
 
 [node name="CloseButton" parent="WindowCloseup" unique_id=1487152662 instance=ExtResource("14_4nvji")]

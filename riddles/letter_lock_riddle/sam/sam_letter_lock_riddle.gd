@@ -1,4 +1,3 @@
-@tool
 extends BaseLetterLockRiddle
 
 @onready var up_buttons_row: HBoxContainer = $UpButtonsRow
@@ -98,6 +97,7 @@ func _on_step_pressed(col_index: int, delta: int) -> void:
 
 	indices[col_index] = posmod(indices[col_index] + delta, letters.size())
 	refresh_column(col_index)
+	animate_step(col_index, delta)
 
 	if get_current_word() == target_word:
 		riddle_completed.emit()
@@ -108,3 +108,28 @@ func apply_riddle_state():
 	if GameState.get_flag('sam_letter_lock_riddle', false, 'shared'):
 		initial_word = target_word
 		letter_lock_closeup.texture = texture_opened
+		
+		
+func animate_step(col_index: int, delta: int) -> void:
+	var middle_label = labels[col_index]
+	var up_label = labels_up[col_index]
+	var down_label = labels_down[col_index]
+
+	var shift_y = 18.0 * float(delta)
+
+	for label in [middle_label, up_label, down_label]:
+		label.pivot_offset = label.size * 0.5
+		label.modulate.a = 0.35
+
+	middle_label.position.y = shift_y
+	up_label.position.y = shift_y
+	down_label.position.y = shift_y
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
+
+	for label in [middle_label, up_label, down_label]:
+		tween.tween_property(label, "position:y", 0.0, 0.16)
+		tween.tween_property(label, "modulate:a", 1.0, 0.16)

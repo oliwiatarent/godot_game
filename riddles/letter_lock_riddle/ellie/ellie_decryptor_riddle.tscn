@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dw6ukmcs2sknj" path="res://riddles/letter_lock_riddle/ellie/ellie_decryptor_riddle.gd" id="1_4wua4"]
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="1_d8ice"]
 [ext_resource type="Texture2D" uid="uid://k6vmbvjy8hef" path="res://assets/rooms/Ellie_room_2/obj_ellie_decryptor_closeup.png" id="2_3xgpi"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="4_k5xf3"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="4_k5xf3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3xgpi"]
 shader = ExtResource("1_d8ice")
@@ -31,12 +31,14 @@ offset_left = 450.0
 offset_top = 325.0
 offset_right = 1461.0
 offset_bottom = 532.0
+theme_override_constants/separation = 25
 
 [node name="ButtonsLettersRow" type="HBoxContainer" parent="." unique_id=780343763]
 offset_left = 457.0
 offset_top = 730.0
 offset_right = 1465.0
 offset_bottom = 825.0
+theme_override_constants/separation = 50
 
 [node name="CloseButton" parent="." unique_id=1662553915 instance=ExtResource("4_k5xf3")]
 offset_left = 1688.0

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfcfv0f4jkgiy" path="res://riddles/letter_lock_riddle/sam/sam_letter_lock_riddle.gd" id="1_6ly3j"]
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="2_8ec25"]
 [ext_resource type="Texture2D" uid="uid://bbg0a77x2wf08" path="res://assets/rooms/Sam_room_2/obj_sam_letter_lock_closeup.png" id="3_7f00p"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/close_button/close_button.tscn" id="4_wy1u8"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="4_wy1u8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vcq77"]
 shader = ExtResource("2_8ec25")
@@ -11,7 +11,6 @@ shader_parameter/blur_amount = 2.5
 
 [node name="LetterLockRiddle" type="CanvasLayer" unique_id=728671676]
 script = ExtResource("1_6ly3j")
-size = null
 
 [node name="Blur" type="ColorRect" parent="." unique_id=745955388]
 material = SubResource("ShaderMaterial_vcq77")

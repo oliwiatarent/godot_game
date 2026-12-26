@@ -1,4 +1,3 @@
-@tool
 extends BaseLetterLockRiddle
 class_name DecryptorRiddle
 
@@ -65,6 +64,7 @@ func _on_column_button_pressed(col) -> void:
 	letter_indices[col] = posmod(letter_indices[col] + 1, col_letters.length())
 
 	refresh_column(col)
+	animate_column(col)
 
 
 func refresh_column(col: int) -> void:
@@ -94,3 +94,26 @@ func generate_symbol_button(i):
 	symbol_button.pressed.connect(_on_column_button_pressed.bind(i))
 	symbols_row.add_child(symbol_button)
 	symbol_buttons.append(symbol_button)
+	
+	
+func animate_column(col: int) -> void:
+	var symbol_button = symbol_buttons[col]
+	var lbl := letter_labels[col]
+
+	symbol_button.pivot_offset = symbol_button.size * 0.5
+	lbl.pivot_offset = lbl.size * 0.5
+
+	symbol_button.modulate.a = 0.25
+	symbol_button.scale = Vector2(0.85, 0.85)
+	lbl.modulate.a = 0.25
+	lbl.scale = Vector2(0.85, 0.85)
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_BACK)
+
+	tween.tween_property(symbol_button, "modulate:a", 1.0, 0.18)
+	tween.tween_property(symbol_button, "scale", Vector2.ONE, 0.22)
+	tween.tween_property(lbl, "modulate:a", 1.0, 0.18)
+	tween.tween_property(lbl, "scale", Vector2.ONE, 0.22)
