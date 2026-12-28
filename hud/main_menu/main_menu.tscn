@@ -153,6 +153,7 @@ text = "Back
 "
 
 [node name="HostPanel" type="VBoxContainer" parent="CenterContainer" unique_id=775529850]
+visible = false
 layout_mode = 2
 
 [node name="CodeBar" type="HBoxContainer" parent="CenterContainer/HostPanel" unique_id=1256651632]
@@ -207,7 +208,6 @@ text = "Cancel
 "
 
 [node name="JoinPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1101109486]
-visible = false
 layout_mode = 2
 
 [node name="StatusLabel" type="Label" parent="CenterContainer/JoinPanel" unique_id=759765043]
@@ -225,7 +225,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="CodeInput" type="LineEdit" parent="CenterContainer/JoinPanel/Input" unique_id=558087969]
+custom_minimum_size = Vector2(244.13, 50)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 placeholder_text = "Enter a code"
 alignment = 1
 max_length = 6

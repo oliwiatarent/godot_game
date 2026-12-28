@@ -1,6 +1,6 @@
 extends MarginContainer
 
-@onready var container = $VerticalContainer
+@onready var container = $ScrollContainer/VerticalContainer
 
 var is_remapping: bool = false
 var action_name: String = ''

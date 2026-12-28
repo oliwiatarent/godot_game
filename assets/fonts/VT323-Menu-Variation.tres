@@ -5,4 +5,4 @@
 [resource]
 base_font = ExtResource("1_d1iwb")
 variation_embolden = 0.3
-spacing_glyph = 4
+spacing_glyph = 2
