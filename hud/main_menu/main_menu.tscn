@@ -7,8 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://b1nfkbi6gy72h" path="res://assets/hud/menu/ui_title.png" id="4_b1w5f"]
 [ext_resource type="Texture2D" uid="uid://brpbslh1aoq62" path="res://assets/hud/menu/ui_title_screen_glow.png" id="5_b1w5f"]
 [ext_resource type="PackedScene" uid="uid://ci3fdpp8fq2h3" path="res://hud/buttons/main_menu_button.tscn" id="5_kd0vy"]
+[ext_resource type="Shader" uid="uid://v08wuxrw74px" path="res://shaders/underwater.gdshader" id="6_c3h5o"]
 [ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="7_e6uov"]
 [ext_resource type="Texture2D" uid="uid://bm1rn6dpw8qu4" path="res://assets/icons/copy.png" id="8_4gscg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4gscg"]
+shader = ExtResource("6_c3h5o")
+shader_parameter/water_y = 0.671
+shader_parameter/strength = 0.004
+shader_parameter/speed = 3.0
+shader_parameter/frequency = 10.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_pq2sg"]
 font_size = 34
@@ -25,7 +33,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1cdh1")
-awakened_y_max_ratio = 0.75
 morse_unit = 0.2
 metadata/_edit_use_anchors_ = true
 
@@ -71,6 +78,7 @@ layout_mode = 2
 
 [node name="Title" type="TextureRect" parent="CenterContainer/MainPanel" unique_id=802186645]
 modulate = Color(1.1, 1.1, 1.1, 1)
+material = SubResource("ShaderMaterial_4gscg")
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 size_flags_vertical = 3

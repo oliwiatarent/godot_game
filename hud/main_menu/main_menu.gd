@@ -2,7 +2,7 @@ extends Control
 
 @export_group("Awakened Animation")
 @export_range(0.0, 1.0) var awakened_y_min_ratio: float = 0.35
-@export_range(0.0, 1.0) var awakened_y_max_ratio: float = 0.65
+@export_range(0.0, 1.0) var awakened_y_max_ratio: float = 0.75
 @export var awakened_bob_ratio: float = 0.01
 @export var awakened_interval_min: float = 5.0
 @export var awakened_interval_max: float = 20.0
