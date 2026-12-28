@@ -51,6 +51,8 @@ expand_margin_left = 18.0
 expand_margin_right = 18.0
 
 [resource]
+Button/font_sizes/font_size = 20
+CheckBox/font_sizes/font_size = 16
 CheckBox/icons/checked = ExtResource("1_6ow4s")
 CheckBox/icons/checked_disabled = ExtResource("2_ugl1v")
 CheckBox/icons/unchecked = ExtResource("3_jfxcg")
@@ -67,3 +69,4 @@ HSlider/icons/grabber_highlight = ExtResource("7_ueq1j")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_31ecd")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_6h778")
 HSlider/styles/slider = SubResource("StyleBoxTexture_m0cfm")
+Label/font_sizes/font_size = 24

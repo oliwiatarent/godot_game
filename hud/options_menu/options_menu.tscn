@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://crv804nmx1su0" path="res://assets/hud/menu/ui_menu_button.png" id="5_b8m0g"]
 [ext_resource type="PackedScene" uid="uid://ci3fdpp8fq2h3" path="res://hud/buttons/main_menu_button.tscn" id="8_vek7q"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ocqe"]
+content_margin_bottom = 16.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ksibk"]
 content_margin_left = 32.0
 content_margin_top = 18.0
@@ -56,12 +59,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -406.5
-offset_top = -473.0
+offset_top = -430.0
 offset_right = 406.5
 offset_bottom = 464.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 12
+theme_override_constants/separation = 24
 
 [node name="OptionsLabel" type="Label" parent="VerticalContainer" unique_id=1455624232]
 layout_mode = 2
@@ -70,22 +73,23 @@ text = "Options"
 horizontal_alignment = 1
 
 [node name="Margin" type="MarginContainer" parent="VerticalContainer" unique_id=1847714573]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
 [node name="TabContainer" type="TabContainer" parent="VerticalContainer" unique_id=1207094057]
 layout_mode = 2
+theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("3_b8m0g")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/panel = ExtResource("2_6jjge")
+theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_7ocqe")
 theme_override_styles/tab_unselected = ExtResource("4_wrjma")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_ksibk")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_ogec3")
 tab_alignment = 1
-current_tab = 2
+current_tab = 0
 
 [node name="Gameplay" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1410559112]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -169,6 +173,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Display" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=636847719]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15

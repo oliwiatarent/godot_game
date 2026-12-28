@@ -14,23 +14,24 @@ extends Control
 @export var morse_unit: float = 0.15
 @export var message_interval: float = 1.0
 
-@onready var main_panel: VBoxContainer = $CenterContainer/MainPanel
-@onready var lobby_panel: VBoxContainer = $CenterContainer/LobbyPanel
-@onready var options_panel = $CenterContainer/OptionsMenu
-@onready var host_panel = $CenterContainer/HostPanel
-@onready var join_panel = $CenterContainer/JoinPanel
+@onready var main_panel: VBoxContainer = $CenterContainer/VBoxContainer/MainPanel
+@onready var lobby_panel: VBoxContainer = $CenterContainer/VBoxContainer/LobbyPanel
+@onready var options_panel: Control  = $CenterContainer/VBoxContainer/OptionsMenu
+@onready var host_panel: VBoxContainer  = $CenterContainer/VBoxContainer/HostPanel
+@onready var join_panel: VBoxContainer  = $CenterContainer/VBoxContainer/JoinPanel
 @onready var panels: Array[Control] = [
 	main_panel, lobby_panel, options_panel, host_panel, join_panel
 ]
 
-@onready var host_code_label = $CenterContainer/HostPanel/CodeBar/CodeLabel
-@onready var copy_code_button = $CenterContainer/HostPanel/CodeBar/CopyCodeButton
-@onready var host_status_label = $CenterContainer/HostPanel/StatusLabel
-@onready var join_status_label = $CenterContainer/JoinPanel/StatusLabel
-@onready var continue_game_button = $CenterContainer/HostPanel/Buttons/ContinueGameButton
-@onready var new_game_button = $CenterContainer/HostPanel/Buttons/NewGameButton
-@onready var connect_button = $CenterContainer/JoinPanel/Buttons/ConnectButton
-@onready var code_input = $CenterContainer/JoinPanel/Input/CodeInput
+@onready var title: TextureRect = $CenterContainer/VBoxContainer/Title
+@onready var host_code_label: Label = $CenterContainer/VBoxContainer/HostPanel/CodeBar/CodeLabel
+@onready var copy_code_button = $CenterContainer/VBoxContainer/HostPanel/CodeBar/CopyCodeButton
+@onready var host_status_label = $CenterContainer/VBoxContainer/HostPanel/StatusLabel
+@onready var join_status_label = $CenterContainer/VBoxContainer/JoinPanel/StatusLabel
+@onready var continue_game_button = $CenterContainer/VBoxContainer/HostPanel/Buttons/ContinueGameButton
+@onready var new_game_button = $CenterContainer/VBoxContainer/HostPanel/Buttons/NewGameButton
+@onready var connect_button = $CenterContainer/VBoxContainer/JoinPanel/Buttons/ConnectButton
+@onready var code_input = $CenterContainer/VBoxContainer/JoinPanel/Input/CodeInput
 @onready var popup_dialog = $PopupDialog
 
 @onready var awakened: TextureRect = $Awakened
@@ -76,6 +77,7 @@ func show_panel(target_panel: Control) -> void:
 			panel.visible = false
 			continue
 		panel.visible = true
+	title.visible = target_panel in [main_panel, lobby_panel]
 
 func reset_host_ui():
 	host_status_label.text = "Awaiting server response..."
