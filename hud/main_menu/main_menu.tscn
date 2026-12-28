@@ -25,6 +25,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1cdh1")
+awakened_y_max_ratio = 0.75
+morse_unit = 0.2
 metadata/_edit_use_anchors_ = true
 
 [node name="Background" type="TextureRect" parent="." unique_id=211067118]
@@ -65,7 +67,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MainPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1374451915]
-visible = false
 layout_mode = 2
 
 [node name="Title" type="TextureRect" parent="CenterContainer/MainPanel" unique_id=802186645]
@@ -78,6 +79,7 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="FlashingLight" type="TextureRect" parent="CenterContainer/MainPanel/Title" unique_id=1352121153]
+unique_name_in_owner = true
 modulate = Color(1.1, 1.1, 1.1, 1)
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 0
@@ -208,6 +210,7 @@ text = "Cancel
 "
 
 [node name="JoinPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1101109486]
+visible = false
 layout_mode = 2
 
 [node name="StatusLabel" type="Label" parent="CenterContainer/JoinPanel" unique_id=759765043]
