@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://crv804nmx1su0" path="res://assets/hud/menu/ui_menu_button.png" id="1_078gm"]
 [ext_resource type="FontVariation" uid="uid://dcwc7cadebgv0" path="res://assets/fonts/VT323-Medium.tres" id="1_81epl"]
 [ext_resource type="Texture2D" uid="uid://bs833gomwku60" path="res://assets/hud/menu/ui_keycap.png" id="1_eff20"]
+[ext_resource type="StyleBox" uid="uid://bkt4ebgmllslj" path="res://assets/styles/accept_dialog.tres" id="1_hd7qi"]
 [ext_resource type="FontVariation" uid="uid://dpahhptep64i7" path="res://assets/fonts/VT323-Large.tres" id="1_jungl"]
 [ext_resource type="StyleBox" uid="uid://bqyfoul43e130" path="res://assets/styles/button_keycap.tres" id="2_gaobj"]
 [ext_resource type="Texture2D" uid="uid://bsycxoi0nc4gu" path="res://assets/hud/menu/ui_menu_button_medium.png" id="2_jrpol"]
@@ -23,6 +24,55 @@
 [ext_resource type="FontVariation" uid="uid://cq4p5mgrfw6wd" path="res://assets/fonts/VT323-Small.tres" id="13_hd7qi"]
 [ext_resource type="StyleBox" uid="uid://cvyvh5qbmefa4" path="res://assets/styles/input_field.tres" id="19_1wn1r"]
 [ext_resource type="Texture2D" uid="uid://d0j4kn7l8ttbl" path="res://assets/hud/menu/ui_code_field.png" id="20_nv6t3"]
+[ext_resource type="StyleBox" uid="uid://digytd14bel2a" path="res://assets/styles/settings_panel.tres" id="24_w0lbt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaobj"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.2784314, 0.32941177, 0.3647059, 1)
+shadow_color = Color(0.38170326, 0.38170323, 0.38170323, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_600w1"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+texture = ExtResource("5_wlpk7")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87qap"]
+bg_color = Color(0.6, 0.6, 0.6, 0.05882353)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67t17"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+texture = ExtResource("5_wlpk7")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1.25, 1.25, 1.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cqecq"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+texture = ExtResource("5_wlpk7")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+modulate_color = Color(0.8, 0.8, 0.8, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hd7qi"]
 content_margin_left = 32.0
@@ -271,8 +321,19 @@ modulate_color = Color(0.8, 0.8, 0.8, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jq7o6"]
 content_margin_bottom = 16.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0lbt"]
+bg_color = Color(0.23137255, 0.27450982, 0.29803923, 1)
+
 [resource]
+AcceptDialog/styles/embedded_border = ExtResource("1_hd7qi")
+AcceptDialog/styles/embedded_unfocused_border = ExtResource("1_hd7qi")
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_gaobj")
 Button/font_sizes/font_size = 20
+Button/styles/disabled = SubResource("StyleBoxTexture_600w1")
+Button/styles/focus = SubResource("StyleBoxFlat_87qap")
+Button/styles/hover = SubResource("StyleBoxTexture_67t17")
+Button/styles/normal = ExtResource("11_cn8il")
+Button/styles/pressed = SubResource("StyleBoxTexture_cqecq")
 ButtonKeycap/base_type = &"Button"
 ButtonKeycap/styles/disabled = SubResource("StyleBoxTexture_hd7qi")
 ButtonKeycap/styles/hover = SubResource("StyleBoxTexture_jqgtl")
@@ -334,3 +395,5 @@ TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_53tyc")
 TabContainer/styles/tab_selected = ExtResource("8_hd7qi")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_ueq1j")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxEmpty_jq7o6")
+Window/styles/embedded_border = SubResource("StyleBoxFlat_w0lbt")
+Window/styles/embedded_unfocused_border = ExtResource("24_w0lbt")

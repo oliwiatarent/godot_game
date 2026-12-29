@@ -32,7 +32,6 @@ offset_right = 406.5
 offset_bottom = 464.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 28
 
 [node name="OptionsLabel" type="Label" parent="VerticalContainer" unique_id=1455624232]
 layout_mode = 2
@@ -213,7 +212,7 @@ text = "Save"
 oversampling_override = 1.0
 title = ""
 initial_position = 1
-size = Vector2i(442, 100)
+size = Vector2i(442, 134)
 keep_title_visible = false
 ok_button_text = "Save"
 dialog_text = "You have unsaved changes. Do you want to save them?"
