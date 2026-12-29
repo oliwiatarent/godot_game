@@ -14,8 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://10hmnlaacsnn" path="res://assets/rooms/Sam_room_2/sym_spine.png" id="11_aquak"]
 [ext_resource type="Texture2D" uid="uid://blmu41c5ogyit" path="res://assets/rooms/Sam_room_2/sym_claws.png" id="12_q7ow6"]
 [ext_resource type="Texture2D" uid="uid://dqju5rjrb5bj" path="res://assets/rooms/Sam_room_2/sym_sucker.png" id="13_vi811"]
-[ext_resource type="PackedScene" uid="uid://pufwwjdlq0q4" path="res://hud/close_button/close_button.tscn" id="14_4nvji"]
 [ext_resource type="Texture2D" uid="uid://dj5t5bk30amnm" path="res://assets/rooms/Sam_room_2/obj_sam_switch_panel_closeup.png" id="15_lgcb6"]
+[ext_resource type="Script" uid="uid://to6lvmwqrmrx" path="res://hud/buttons/button_custom.gd" id="15_vi811"]
 [ext_resource type="Texture2D" uid="uid://7kwksck6glyk" path="res://assets/rooms/Sam_room_2/obj_sam_door_captain_locked.png" id="17_gpu6f"]
 [ext_resource type="PackedScene" uid="uid://dxqtutiyfyv8m" path="res://riddles/switches_riddle/switches_riddle.tscn" id="17_q7ow6"]
 [ext_resource type="Texture2D" uid="uid://b8g1axds6nd3o" path="res://assets/rooms/Sam_room_2/obj_sam_door_captain_reader_unlocked.png" id="18_aquak"]
@@ -217,11 +217,13 @@ position = Vector2(1376, 659)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("13_vi811")
 
-[node name="CloseButton" parent="WindowCloseup" unique_id=1487152662 instance=ExtResource("14_4nvji")]
+[node name="CloseButton" type="TextureButton" parent="WindowCloseup" unique_id=147732804]
 offset_left = 1542.0
 offset_top = 103.0
 offset_right = 1612.0
 offset_bottom = 173.0
+script = ExtResource("15_vi811")
+metadata/_custom_type_script = "uid://to6lvmwqrmrx"
 
 [node name="PanelCloseup" type="Area2D" parent="." unique_id=1123873895]
 visible = false
@@ -263,11 +265,13 @@ offset_right = 340.11987
 offset_bottom = 355.44
 theme_override_constants/v_separation = 20
 
-[node name="CloseButton" parent="PanelCloseup" unique_id=1068425736 instance=ExtResource("14_4nvji")]
+[node name="CloseButton" type="TextureButton" parent="PanelCloseup" unique_id=1128655458]
 offset_left = 1443.0
 offset_top = 158.0
 offset_right = 1513.0
 offset_bottom = 228.0
+script = ExtResource("15_vi811")
+metadata/_custom_type_script = "uid://to6lvmwqrmrx"
 
 [node name="DoorRightCloseup" type="Area2D" parent="." unique_id=943211402]
 visible = false
@@ -294,18 +298,16 @@ visible = false
 position = Vector2(1163, 483)
 texture = ExtResource("18_aquak")
 
-[node name="CloseButton" parent="DoorRightCloseup" unique_id=1800486748 instance=ExtResource("14_4nvji")]
+[node name="CloseButton" type="TextureButton" parent="DoorRightCloseup" unique_id=136949391]
 offset_left = 1280.0
 offset_top = 79.0
 offset_right = 1350.0
 offset_bottom = 149.0
+script = ExtResource("15_vi811")
+metadata/_custom_type_script = "uid://to6lvmwqrmrx"
 
 [node name="LetterLockRiddle" parent="." unique_id=728671676 instance=ExtResource("21_vi811")]
 visible = false
 size = Vector2(120, 85)
-
-[connection signal="pressed" from="WindowCloseup/CloseButton" to="." method="_on_window_close_button_pressed"]
-[connection signal="pressed" from="PanelCloseup/CloseButton" to="." method="_on_panel_close_button_pressed"]
-[connection signal="pressed" from="DoorRightCloseup/CloseButton" to="." method="_on_door_close_button_pressed"]
 
 [editable path="PanelCloseup/SwitchesRiddle"]

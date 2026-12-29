@@ -43,10 +43,9 @@ horizontal_alignment = 1
 [node name="TabContainer" type="TabContainer" parent="VerticalContainer" unique_id=1207094057]
 layout_mode = 2
 tab_alignment = 1
-current_tab = 3
+current_tab = 0
 
 [node name="Gameplay" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1410559112]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -174,6 +173,7 @@ layout_mode = 2
 size_flags_horizontal = 2
 
 [node name="Key Bindings" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=365462538]
+visible = false
 custom_maximum_size = Vector2(-1, 650)
 layout_mode = 2
 theme_override_constants/margin_left = 15

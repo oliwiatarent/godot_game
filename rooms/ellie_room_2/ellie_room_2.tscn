@@ -6,7 +6,7 @@
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="4_r6b1d"]
 [ext_resource type="Texture2D" uid="uid://bqxdmxcsqrvd1" path="res://assets/rooms/Ellie_room_2/obj_ellie_logbook_closeup.png" id="5_trkvr"]
 [ext_resource type="Texture2D" uid="uid://s4mc6dm0bo2t" path="res://assets/rooms/Ellie_room_2/obj_ellie_logbook_switch_hint.png" id="6_iny0o"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/buton_custom.tscn" id="7_w6dc5"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/button_custom.tscn" id="7_w6dc5"]
 [ext_resource type="PackedScene" uid="uid://coia8weurxh4p" path="res://riddles/letter_lock_riddle/ellie/ellie_decryptor_riddle.tscn" id="8_trkvr"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_5h12a"]

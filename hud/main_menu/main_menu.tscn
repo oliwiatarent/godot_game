@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b1nfkbi6gy72h" path="res://assets/hud/menu/ui_title.png" id="4_b1w5f"]
 [ext_resource type="Texture2D" uid="uid://brpbslh1aoq62" path="res://assets/hud/menu/ui_title_screen_glow.png" id="5_b1w5f"]
 [ext_resource type="Shader" uid="uid://v08wuxrw74px" path="res://shaders/underwater.gdshader" id="6_c3h5o"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/buton_custom.tscn" id="7_e6uov"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/button_custom.tscn" id="7_e6uov"]
 [ext_resource type="Texture2D" uid="uid://bm1rn6dpw8qu4" path="res://assets/icons/copy.png" id="8_4gscg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4gscg"]

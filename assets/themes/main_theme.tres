@@ -302,6 +302,7 @@ ButtonSmall/styles/disabled = SubResource("StyleBoxTexture_078gm")
 ButtonSmall/styles/hover = SubResource("StyleBoxTexture_jungl")
 ButtonSmall/styles/normal = ExtResource("11_cn8il")
 ButtonSmall/styles/pressed = SubResource("StyleBoxTexture_7cwyu")
+CheckBox/constants/icon_max_width = 30
 CheckBox/font_sizes/font_size = 16
 CheckBox/icons/checked = ExtResource("4_doivh")
 CheckBox/icons/checked_disabled = ExtResource("5_078gm")

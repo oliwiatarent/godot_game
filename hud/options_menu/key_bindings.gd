@@ -11,7 +11,6 @@ var action_display_names: Dictionary = {
 	"move_down": "Move Down",
 	"move_left": "Move Left",
 	"left_mouse_click": "Left Mouse Click",
-	"action": "Action",
 	"slot_1": "Slot 1",
 	"slot_2": "Slot 2",
 	"slot_3": "Slot 3",
