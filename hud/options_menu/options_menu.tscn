@@ -32,6 +32,7 @@ offset_right = 406.5
 offset_bottom = 464.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 24
 
 [node name="OptionsLabel" type="Label" parent="VerticalContainer" unique_id=1455624232]
 layout_mode = 2
@@ -42,9 +43,10 @@ horizontal_alignment = 1
 [node name="TabContainer" type="TabContainer" parent="VerticalContainer" unique_id=1207094057]
 layout_mode = 2
 tab_alignment = 1
-current_tab = 0
+current_tab = 1
 
 [node name="Gameplay" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1410559112]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -72,7 +74,6 @@ layout_mode = 2
 size_flags_horizontal = 2
 
 [node name="Sound" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1905614015]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -94,7 +95,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Music Volume"
 
-[node name="MusicVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/MusicVolumeContainer" unique_id=166083090]
+[node name="MusicVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/MusicVolumeContainer" unique_id=166083090 groups=["interactive"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -109,7 +110,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "SFX Volume"
 
-[node name="SFXVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/SFXVolumeContainer" unique_id=1908123450]
+[node name="SFXVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/SFXVolumeContainer" unique_id=1908123450 groups=["interactive"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -124,7 +125,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Communication Volume"
 
-[node name="CommunicationVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/CommunicationVolumeContainer" unique_id=585173429]
+[node name="CommunicationVolumeSlider" type="HSlider" parent="VerticalContainer/TabContainer/Sound/VerticalContainer/CommunicationVolumeContainer" unique_id=585173429 groups=["interactive"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

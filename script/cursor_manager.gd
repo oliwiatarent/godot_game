@@ -38,7 +38,7 @@ func check_intersection() -> bool:
 	if hovered_control:
 		var parent = hovered_control
 		while parent:
-			if parent is BaseButton or parent.is_in_group("interactive"):
+			if parent is BaseButton or parent.is_in_group("interactive") or parent is TabContainer:
 				found_interactable = true
 				break
 			parent = parent.get_parent()
@@ -107,15 +107,19 @@ func _reset_cursor_delayed() -> void:
 		
 		
 func change_default_cursor(node: Node) -> void:
-	if node is BaseButton:
+	if node is BaseButton or node.is_in_group("interactive"):
 		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	elif node is TabContainer:
+		node.get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for child in node.get_children():
 		change_default_cursor(child)
 		
 		
 func _on_node_added(node: Node) -> void:
-	if node is BaseButton:
+	if node is BaseButton or node.is_in_group("interactive"):
 		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	elif node is TabContainer:
+		node.get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		
 		
 func set_cursor_arrow():
