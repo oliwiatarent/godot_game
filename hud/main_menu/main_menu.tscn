@@ -6,9 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bqnjimh0y3oj" path="res://assets/hud/menu/bg_main_menu_awakened.png" id="3_kd0vy"]
 [ext_resource type="Texture2D" uid="uid://b1nfkbi6gy72h" path="res://assets/hud/menu/ui_title.png" id="4_b1w5f"]
 [ext_resource type="Texture2D" uid="uid://brpbslh1aoq62" path="res://assets/hud/menu/ui_title_screen_glow.png" id="5_b1w5f"]
-[ext_resource type="PackedScene" uid="uid://ci3fdpp8fq2h3" path="res://hud/buttons/main_menu_button.tscn" id="5_kd0vy"]
 [ext_resource type="Shader" uid="uid://v08wuxrw74px" path="res://shaders/underwater.gdshader" id="6_c3h5o"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="7_e6uov"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/buton_custom.tscn" id="7_e6uov"]
 [ext_resource type="Texture2D" uid="uid://bm1rn6dpw8qu4" path="res://assets/icons/copy.png" id="8_4gscg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4gscg"]
@@ -107,15 +106,19 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 16
 
-[node name="PlayButton" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=421965736 instance=ExtResource("5_kd0vy")]
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=1288242806]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
+text = "Play"
 
-[node name="OptionsButton" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=1509955685 instance=ExtResource("5_kd0vy")]
+[node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=170945839]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Options"
 
-[node name="QuitButton" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=282869557 instance=ExtResource("5_kd0vy")]
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/MainPanel/Buttons" unique_id=1065750595]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Quit"
 
 [node name="LobbyPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=23309782]
@@ -128,16 +131,19 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 16
 
-[node name="HostButton" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=1505495736 instance=ExtResource("5_kd0vy")]
+[node name="HostButton" type="Button" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=1505455558]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Host"
 
-[node name="JoinButton" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=1991429561 instance=ExtResource("5_kd0vy")]
+[node name="JoinButton" type="Button" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=999600302]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Join"
 
-[node name="BackButton" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=1666717964 instance=ExtResource("5_kd0vy")]
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/LobbyPanel/Buttons" unique_id=1726625927]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Back
 "
 
@@ -183,18 +189,20 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
-[node name="ContinueGameButton" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=555183673 instance=ExtResource("5_kd0vy")]
+[node name="ContinueGameButton" type="Button" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=157847786]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Continue"
 
-[node name="NewGameButton" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=717655850 instance=ExtResource("5_kd0vy")]
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=539592872]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "New Game"
 
-[node name="CancelButton" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=633255342 instance=ExtResource("5_kd0vy")]
+[node name="CancelButton" type="Button" parent="CenterContainer/VBoxContainer/HostPanel/Buttons" unique_id=1485633827]
 layout_mode = 2
-text = "Cancel
-"
+theme_type_variation = &"ButtonMedium"
+text = "Cancel"
 
 [node name="JoinPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1101109486]
 visible = false
@@ -211,6 +219,7 @@ custom_minimum_size = Vector2(-1, 30)
 layout_mode = 2
 
 [node name="Input" type="VBoxContainer" parent="CenterContainer/VBoxContainer/JoinPanel" unique_id=523658479]
+custom_minimum_size = Vector2(275, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
@@ -237,12 +246,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
-[node name="ConnectButton" parent="CenterContainer/VBoxContainer/JoinPanel/Buttons" unique_id=605481665 instance=ExtResource("5_kd0vy")]
+[node name="ConnectButton" type="Button" parent="CenterContainer/VBoxContainer/JoinPanel/Buttons" unique_id=1888135871]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Connect"
 
-[node name="BackButton" parent="CenterContainer/VBoxContainer/JoinPanel/Buttons" unique_id=1655548289 instance=ExtResource("5_kd0vy")]
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/JoinPanel/Buttons" unique_id=2083071286]
 layout_mode = 2
+theme_type_variation = &"ButtonMedium"
 text = "Back"
 
 [node name="OptionsMenu" parent="CenterContainer/VBoxContainer" unique_id=1300551176 instance=ExtResource("3_2piht")]

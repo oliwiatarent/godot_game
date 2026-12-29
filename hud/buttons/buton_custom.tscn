@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://pbq4ftl70xx5"]
+
+[ext_resource type="Texture2D" uid="uid://cgxbuay57wfnd" path="res://assets/hud/close_button.png" id="1_fh7ey"]
+[ext_resource type="Script" uid="uid://to6lvmwqrmrx" path="res://hud/buttons/button_custom.gd" id="2_s23b6"]
+
+[node name="TextureButton" type="TextureButton" unique_id=402063108]
+offset_right = 70.0
+offset_bottom = 70.0
+texture_normal = ExtResource("1_fh7ey")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_s23b6")
+metadata/_custom_type_script = "uid://to6lvmwqrmrx"

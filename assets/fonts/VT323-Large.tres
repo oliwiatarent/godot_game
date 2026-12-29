@@ -1,0 +1,5 @@
+[gd_resource type="FontVariation" format=3 uid="uid://dpahhptep64i7"]
+
+[resource]
+variation_embolden = 0.1
+spacing_glyph = 2

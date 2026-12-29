@@ -1,6 +1,6 @@
 @tool
 extends TextureButton
-class_name InteractiveButton
+class_name ButtonCustom
 
 const COLOR_NORMAL = Color(1.0, 1.0, 1.0, 1.0)
 const COLOR_HOVER = Color(1.25, 1.25, 1.25, 1.0)

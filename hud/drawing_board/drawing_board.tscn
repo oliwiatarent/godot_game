@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bj3ddv6t5llms" path="res://assets/hud/drawing_board/ui_drawing_tablet_no_island.png" id="3_buqrh"]
 [ext_resource type="Script" uid="uid://bekkd2ofep1cq" path="res://hud/drawing_board/canvas_input.gd" id="3_xghm6"]
 [ext_resource type="Script" uid="uid://n48dd63i33rj" path="res://hud/drawing_board/canvas_sync.gd" id="4_lp1ro"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="5_pupaf"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/buton_custom.tscn" id="5_pupaf"]
 [ext_resource type="Texture2D" uid="uid://dngju7pk8h6k2" path="res://assets/hud/drawing_board/ui_tablet_undo.png" id="7_buqrh"]
 [ext_resource type="Texture2D" uid="uid://dijxbyg6qgwyc" path="res://assets/hud/drawing_board/ui_tablet_clear.png" id="8_pupaf"]
 

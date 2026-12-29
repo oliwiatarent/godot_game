@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dw8tiqghfasv1"]
-
-[ext_resource type="StyleBox" uid="uid://dm2ajxpym88kk" path="res://assets/styles/menu_button.tres" id="2_q7ffo"]
-
-[node name="TextureButton" type="PanelContainer" unique_id=2017166329]
-offset_right = 128.0
-offset_bottom = 70.0
-theme_override_styles/panel = ExtResource("2_q7ffo")

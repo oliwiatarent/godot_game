@@ -2,42 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cmjfvpsot0khc" path="res://hud/options_menu/display.gd" id="1_b30cw"]
 [ext_resource type="Script" uid="uid://cj2h4kh163wve" path="res://hud/options_menu/options_menu.gd" id="1_v3qye"]
-[ext_resource type="Theme" uid="uid://ci267en4ufh7f" path="res://assets/themes/options_theme.tres" id="1_wrjma"]
-[ext_resource type="FontFile" uid="uid://bqknx0s5mon3" path="res://assets/fonts/VT323-Regular.ttf" id="2_3yf3l"]
-[ext_resource type="StyleBox" uid="uid://digytd14bel2a" path="res://assets/styles/settings_panel.tres" id="2_6jjge"]
+[ext_resource type="Theme" uid="uid://ci267en4ufh7f" path="res://assets/themes/main_theme.tres" id="1_wrjma"]
 [ext_resource type="Script" uid="uid://df6icihahey3s" path="res://hud/options_menu/gameplay.gd" id="2_4565f"]
 [ext_resource type="Script" uid="uid://c11l2tocjrjc2" path="res://hud/options_menu/sound.gd" id="2_fld8f"]
 [ext_resource type="Script" uid="uid://x22ldkxht33m" path="res://hud/options_menu/key_bindings.gd" id="2_s88r4"]
-[ext_resource type="FontVariation" uid="uid://b4gn4dqrvja62" path="res://assets/fonts/VT323-Menu-Variation.tres" id="3_b8m0g"]
-[ext_resource type="StyleBox" uid="uid://dm2ajxpym88kk" path="res://assets/styles/menu_button.tres" id="4_wrjma"]
-[ext_resource type="Texture2D" uid="uid://crv804nmx1su0" path="res://assets/hud/menu/ui_menu_button.png" id="5_b8m0g"]
-[ext_resource type="PackedScene" uid="uid://ci3fdpp8fq2h3" path="res://hud/buttons/main_menu_button.tscn" id="8_vek7q"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ocqe"]
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ksibk"]
-content_margin_left = 32.0
-content_margin_top = 18.0
-content_margin_right = 32.0
-content_margin_bottom = 19.0
-texture = ExtResource("5_b8m0g")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
-modulate_color = Color(1.25, 1.25, 1.25, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ogec3"]
-content_margin_left = 32.0
-content_margin_top = 18.0
-content_margin_right = 32.0
-content_margin_bottom = 19.0
-texture = ExtResource("5_b8m0g")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
 
 [node name="OptionsMenu" type="Control" unique_id=1300551176]
 layout_mode = 3
@@ -59,12 +27,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -406.5
-offset_top = -430.0
+offset_top = -417.0
 offset_right = 406.5
 offset_bottom = 464.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 24
+theme_override_constants/separation = 28
 
 [node name="OptionsLabel" type="Label" parent="VerticalContainer" unique_id=1455624232]
 layout_mode = 2
@@ -72,22 +40,10 @@ theme_override_font_sizes/font_size = 40
 text = "Options"
 horizontal_alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="VerticalContainer" unique_id=1847714573]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
 [node name="TabContainer" type="TabContainer" parent="VerticalContainer" unique_id=1207094057]
 layout_mode = 2
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("3_b8m0g")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/panel = ExtResource("2_6jjge")
-theme_override_styles/tabbar_background = SubResource("StyleBoxEmpty_7ocqe")
-theme_override_styles/tab_unselected = ExtResource("4_wrjma")
-theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_ksibk")
-theme_override_styles/tab_selected = SubResource("StyleBoxTexture_ogec3")
 tab_alignment = 1
-current_tab = 1
+current_tab = 3
 
 [node name="Gameplay" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1410559112]
 visible = false
@@ -115,9 +71,10 @@ text = "Autosave"
 [node name="AutosaveCheckBox" type="CheckBox" parent="VerticalContainer/TabContainer/Gameplay/VerticalContainer/AutosaveContainer" unique_id=1844583434]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 2
 
 [node name="Sound" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=1905614015]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -214,10 +171,9 @@ text = "Fullscreen enabled"
 [node name="FullScreenCheckBox" type="CheckBox" parent="VerticalContainer/TabContainer/Display/VerticalContainer/FullScreenContainer" unique_id=343890264]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 2
 
 [node name="Key Bindings" type="MarginContainer" parent="VerticalContainer/TabContainer" unique_id=365462538]
-visible = false
 custom_maximum_size = Vector2(-1, 650)
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -243,16 +199,14 @@ theme_override_constants/separation = 20
 layout_mode = 2
 alignment = 1
 
-[node name="BackButton" parent="VerticalContainer/HBoxContainer" unique_id=2122959648 instance=ExtResource("8_vek7q")]
+[node name="BackButton" type="Button" parent="VerticalContainer/HBoxContainer" unique_id=1570253365]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_3yf3l")
-theme_override_font_sizes/font_size = 26
+theme_type_variation = &"ButtonMedium"
 text = "Back"
 
-[node name="SaveSettingsButton" parent="VerticalContainer/HBoxContainer" unique_id=1000780659 instance=ExtResource("8_vek7q")]
+[node name="SaveSettingsButton" type="Button" parent="VerticalContainer/HBoxContainer" unique_id=1103233488]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_3yf3l")
-theme_override_font_sizes/font_size = 26
+theme_type_variation = &"ButtonMedium"
 text = "Save"
 
 [node name="SaveChangesDialog" type="ConfirmationDialog" parent="." unique_id=1064528941]
