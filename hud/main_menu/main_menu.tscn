@@ -197,6 +197,7 @@ text = "Cancel
 "
 
 [node name="JoinPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1101109486]
+visible = false
 layout_mode = 2
 
 [node name="StatusLabel" type="Label" parent="CenterContainer/VBoxContainer/JoinPanel" unique_id=759765043]

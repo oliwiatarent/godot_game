@@ -8,7 +8,7 @@ func _ready() -> void:
 
 
 func _update_ui_state() -> void:
-	autosave_check_box.button_pressed = SettingsManager.settings_data.autosave_enabled
+	autosave_check_box.set_pressed_no_signal(SettingsManager.settings_data.autosave_enabled)
 
 
 func _on_autosave_check_box_toggled(toggled_on: bool) -> void:
