@@ -9,6 +9,8 @@ var is_mouse_button_pressed: bool = false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	arrow_img = arrow_img.get_image()
 	arrow_img.resize(32, 32, Image.INTERPOLATE_LANCZOS)
 	
