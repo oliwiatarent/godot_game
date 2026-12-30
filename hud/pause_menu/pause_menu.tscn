@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://qt0mis8400vl"]
 
 [ext_resource type="Script" uid="uid://crokw4wigypnv" path="res://hud/pause_menu/pause_menu.gd" id="1_ior63"]
+[ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="2_aa17q"]
 [ext_resource type="PackedScene" uid="uid://cjo786nrwb2j3" path="res://hud/options_menu/options_menu.tscn" id="2_hn7br"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hn7br"]
+shader = ExtResource("2_aa17q")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="Theme" id="Theme_ior63"]
 Button/font_sizes/font_size = 30
@@ -12,12 +17,13 @@ layer = 64
 script = ExtResource("1_ior63")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1894782811]
+material = SubResource("ShaderMaterial_hn7br")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.32172796, 0.32172796, 0.32172787, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="PauseContainer" type="VBoxContainer" parent="." unique_id=1242568649]
 anchors_preset = 8
@@ -46,28 +52,34 @@ horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="PauseContainer" unique_id=1552177530]
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Resume"
 
 [node name="SaveButton" type="Button" parent="PauseContainer" unique_id=1722074263]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Save"
 
 [node name="LoadButton" type="Button" parent="PauseContainer" unique_id=10077642]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Load"
 
 [node name="OptionsButton" type="Button" parent="PauseContainer" unique_id=2042391000]
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Options"
 
 [node name="MainMenuButton" type="Button" parent="PauseContainer" unique_id=171918297]
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Exit to Main Menu"
 
 [node name="QuitButton" type="Button" parent="PauseContainer" unique_id=1232255766]
 layout_mode = 2
+theme_type_variation = &"ButtonSmall"
 text = "Exit"
 
 [node name="OptionsMenu" parent="." unique_id=1300551176 instance=ExtResource("2_hn7br")]

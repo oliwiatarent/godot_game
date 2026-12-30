@@ -1,6 +1,6 @@
 extends MarginContainer
 
-@onready var container = $VerticalContainer
+@onready var container = $ScrollContainer/VerticalContainer
 
 var is_remapping: bool = false
 var action_name: String = ''
@@ -11,7 +11,6 @@ var action_display_names: Dictionary = {
 	"move_down": "Move Down",
 	"move_left": "Move Left",
 	"left_mouse_click": "Left Mouse Click",
-	"action": "Action",
 	"slot_1": "Slot 1",
 	"slot_2": "Slot 2",
 	"slot_3": "Slot 3",
@@ -53,6 +52,8 @@ func create_key_nodes():
 		label.text = action_display_names[action]
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.theme_type_variation = &"ButtonKeycap"
+		button.toggle_mode = true
 		
 		var action_events = InputMap.action_get_events(action)
 		if action_events.size() > 0:
@@ -79,7 +80,8 @@ func update_button_text() -> void:
 
 
 func _on_button_pressed(button, event) -> void:
-	if is_remapping:
+	if is_remapping and clicked_button != null:
+		clicked_button.set_pressed_no_signal(false)
 		update_button_text()
 			
 	is_remapping = true
@@ -95,6 +97,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouseButton:
 		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 			is_remapping = false
+			clicked_button.set_pressed_no_signal(false)
 			update_button_text()
 			get_viewport().set_input_as_handled()
 			return
@@ -109,6 +112,7 @@ func _input(event: InputEvent) -> void:
 		SettingsManager.is_modified = true
 		
 		is_remapping = false
+		clicked_button.set_pressed_no_signal(false)
 		update_button_text()
 		
 		get_viewport().set_input_as_handled()

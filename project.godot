@@ -42,6 +42,11 @@ mouse_cursor/tooltip_position_offset=Vector2(-10, -30)
 
 interactive=""
 
+[gui]
+
+theme/custom="uid://ci267en4ufh7f"
+theme/custom_font="uid://bqknx0s5mon3"
+
 [input]
 
 move_up={
