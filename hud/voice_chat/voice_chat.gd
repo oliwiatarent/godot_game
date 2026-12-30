@@ -5,6 +5,8 @@ extends Control
 
 func _ready() -> void:
 	push_to_talk_button.visible = false
+	if GameState.get_flag('comm_riddle_solved', false, 'shared') and MultiplayerManager.vc and push_to_talk_button:
+		push_to_talk_button.visible = MultiplayerManager.vc.can_transmit
 	EventBus.enable_communication.connect(_on_communication_established)
 	
 	

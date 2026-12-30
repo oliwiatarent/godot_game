@@ -34,7 +34,10 @@ func _ready() -> void:
 	board_body.position.y = visible_y if is_open else hidden_y
 	close_board_button.visible = is_open
 	
-	set_board_active(false)
+	if GameState.get_flag('comm_riddle_solved', false, "shared"):
+		set_board_active(true)
+	else:
+		set_board_active(false)
 	set_board_open(false)
 	
 	panel_container.gui_input.connect(_on_panel_container_gui_input)

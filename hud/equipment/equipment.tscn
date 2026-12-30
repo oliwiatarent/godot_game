@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dcb0aj24lshda" path="res://hud/equipment/equipment.gd" id="1_v83qj"]
 [ext_resource type="PackedScene" uid="uid://d0x6uydaywmbl" path="res://hud/slot/slot.tscn" id="2_nd5oq"]
-[ext_resource type="Texture2D" uid="uid://dyoitybp1hs3f" path="res://assets/equipment/eq.png" id="3_x4rkf"]
+[ext_resource type="Texture2D" uid="uid://bu0wad5a27lap" path="res://assets/equipment/eq.png" id="3_x4rkf"]
+[ext_resource type="Script" uid="uid://to6lvmwqrmrx" path="res://hud/close_button/close_button.gd" id="4_v83qj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxgin"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_to1t7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1yu8o"]
 content_margin_bottom = 5.0
@@ -26,12 +31,13 @@ grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 120
+theme_override_constants/margin_bottom = 128
 
 [node name="EquipmentLarge" type="PanelContainer" parent="EquipmentLargeMargin" unique_id=2127945448]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kxgin")
 
 [node name="LargeSlotsContainer" type="GridContainer" parent="EquipmentLargeMargin/EquipmentLarge" unique_id=2067026630]
 layout_mode = 2
@@ -56,6 +62,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="EquipmentSmall" type="PanelContainer" parent="EquipmentSmallMargin" unique_id=948282853]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_to1t7")
 
 [node name="SmallSlotsContainer" type="HBoxContainer" parent="EquipmentSmallMargin/EquipmentSmall" unique_id=1515693827]
 layout_mode = 2
@@ -84,22 +91,24 @@ mouse_filter = 2
 expand_mode = 1
 
 [node name="EquipmentIcon" type="TextureButton" parent="." unique_id=787244806]
-offset_left = 1397.0
-offset_top = 986.0
-offset_right = 1469.0
-offset_bottom = 1058.0
+offset_left = 1300.0
+offset_top = 965.0
+offset_right = 1394.0
+offset_bottom = 1059.0
 texture_normal = ExtResource("3_x4rkf")
-stretch_mode = 0
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_v83qj")
 
 [node name="Label" type="Label" parent="EquipmentIcon" unique_id=725490113]
 layout_mode = 0
-offset_left = -18.0
-offset_top = 38.0
-offset_right = 25.0
-offset_bottom = 85.0
-theme_override_font_sizes/font_size = 30
+offset_left = -3.0
+offset_top = 56.0
+offset_right = 30.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_1yu8o")
-text = "[I]"
+text = "I"
 horizontal_alignment = 1
 vertical_alignment = 1
 

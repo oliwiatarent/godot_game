@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://d0x6uydaywmbl"]
 
 [ext_resource type="Script" uid="uid://b1s4s6jo7xf7b" path="res://hud/slot/slot.gd" id="1_p28do"]
+[ext_resource type="Texture2D" uid="uid://c3sgl2nqnv0wh" path="res://assets/equipment/ui_inventory_slot.png" id="2_cpi7s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v83qj"]
 
 [node name="Slot" type="PanelContainer" unique_id=1370446212]
+custom_minimum_size = Vector2(96, 96)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_v83qj")
 script = ExtResource("1_p28do")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1118204578]
 layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_cpi7s")
+expand_mode = 1
 
 [node name="ItemIcon" type="TextureRect" parent="." unique_id=97420717]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 expand_mode = 1
