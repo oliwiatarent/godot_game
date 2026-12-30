@@ -4,14 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://d0x6uydaywmbl" path="res://hud/slot/slot.tscn" id="2_nd5oq"]
 [ext_resource type="Texture2D" uid="uid://bu0wad5a27lap" path="res://assets/equipment/eq.png" id="3_x4rkf"]
 [ext_resource type="Script" uid="uid://to6lvmwqrmrx" path="res://hud/buttons/button_custom.gd" id="4_v83qj"]
+[ext_resource type="PackedScene" uid="uid://byh41tqb6n12a" path="res://hud/labels/hud_key_label/hud_key_label.tscn" id="5_keylbl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxgin"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_to1t7"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1yu8o"]
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 0.628)
 
 [node name="Equipment" type="CanvasLayer" unique_id=1069617838 groups=["equipment"]]
 script = ExtResource("1_v83qj")
@@ -100,16 +97,12 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("4_v83qj")
 
-[node name="Label" type="Label" parent="EquipmentIcon" unique_id=725490113]
+[node name="HudKeyLabel" parent="EquipmentIcon" unique_id=1091101419 instance=ExtResource("5_keylbl")]
 layout_mode = 0
-offset_left = -3.0
-offset_top = 56.0
-offset_right = 30.0
-offset_bottom = 89.0
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_1yu8o")
-text = "I"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = -4.0
+offset_top = 58.0
+offset_right = 25.0
+offset_bottom = 94.0
+action_name = &"equipment_action"
 
 [connection signal="pressed" from="EquipmentIcon" to="." method="_on_equipment_icon_pressed"]

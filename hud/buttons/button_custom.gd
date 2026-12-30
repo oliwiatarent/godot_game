@@ -45,3 +45,8 @@ func update_visual_state() -> void:
 		self_modulate = COLOR_HOVER
 	else:
 		self_modulate = COLOR_NORMAL
+
+
+func set_pressed_visual(_pressed: bool) -> void:
+	is_button_pressed = _pressed
+	update_visual_state()

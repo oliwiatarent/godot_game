@@ -11,17 +11,17 @@ var action_display_names: Dictionary = {
 	"move_down": "Move Down",
 	"move_left": "Move Left",
 	"left_mouse_click": "Left Mouse Click",
+	"equipment_action": "Open Equipment",
+	"use_item": "Use Item",
+	"toggle_drawing_board": "Toggle Drawing Board",
+	"push_to_talk": "Push to Talk Button",
+	"next_item": "Next Item",
+	"prev_item": "Previous Item",
 	"slot_1": "Slot 1",
 	"slot_2": "Slot 2",
 	"slot_3": "Slot 3",
 	"slot_4": "Slot 4",
 	"slot_5": "Slot 5",
-	"next_item": "Next Item",
-	"prev_item": "Previous Item",
-	"pause": "Pause",
-	"equipment_action": "Open Equipment",
-	"use_item": "Use Item",
-	"toggle_drawing_board": "Toggle Drawing Board"
 }
 var excluded = ['pause']
 
