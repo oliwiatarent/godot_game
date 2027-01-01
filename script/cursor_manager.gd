@@ -9,6 +9,8 @@ var is_mouse_button_pressed: bool = false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	arrow_img = arrow_img.get_image()
 	arrow_img.resize(32, 32, Image.INTERPOLATE_LANCZOS)
 	
@@ -38,7 +40,7 @@ func check_intersection() -> bool:
 	if hovered_control:
 		var parent = hovered_control
 		while parent:
-			if parent is BaseButton or parent.is_in_group("interactive"):
+			if parent is BaseButton or parent.is_in_group("interactive") or parent is TabContainer:
 				found_interactable = true
 				break
 			parent = parent.get_parent()
@@ -104,24 +106,30 @@ func _reset_cursor_delayed() -> void:
 	else:
 		set_cursor_arrow()
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-		
-		
-func change_default_cursor(node: Node) -> void:
-	if node is BaseButton:
-		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+func change_default_cursor(node: Node) -> void:	
+	if node is Control:
+		if node is BaseButton or node.is_in_group("interactive"):
+			node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		elif node is TabContainer:
+			node.get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for child in node.get_children():
 		change_default_cursor(child)
-		
-		
+
+
 func _on_node_added(node: Node) -> void:
-	if node is BaseButton:
-		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		
-		
+	if node is Control:
+		if node is BaseButton or node.is_in_group("interactive"):
+			node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		elif node is TabContainer:
+			node.get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
 func set_cursor_arrow():
 	Input.set_custom_mouse_cursor(arrow_img, Input.CURSOR_ARROW, Vector2(0, 0))
-	
-		
+
+
 func set_cursor_hand():
 	Input.set_custom_mouse_cursor(hand_img, Input.CURSOR_POINTING_HAND, Vector2(1, 1))
 	

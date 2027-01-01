@@ -2,6 +2,7 @@ extends Control
 
 signal closed
 
+@onready var gameplay_menu = $VerticalContainer/TabContainer/Gameplay
 @onready var display_menu = $VerticalContainer/TabContainer/Display
 @onready var key_bindings_menu = $"VerticalContainer/TabContainer/Key Bindings"
 @onready var sound_menu = $VerticalContainer/TabContainer/Sound
@@ -12,6 +13,7 @@ func _update_ui_state() -> void:
 	display_menu._update_ui_state()
 	key_bindings_menu._update_ui_state()
 	sound_menu._update_ui_state()
+	gameplay_menu._update_ui_state()
 
 func _on_back_button_pressed() -> void:
 	if SettingsManager.is_modified:

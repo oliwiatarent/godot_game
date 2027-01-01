@@ -1,0 +1,14 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bega4mufkf3qe"]
+
+[ext_resource type="Texture2D" uid="uid://crv804nmx1su0" path="res://assets/hud/menu/ui_menu_button.png" id="1_qhy27"]
+
+[resource]
+content_margin_left = 40.0
+content_margin_top = 24.0
+content_margin_right = 40.0
+content_margin_bottom = 25.0
+texture = ExtResource("1_qhy27")
+texture_margin_left = 23.0
+texture_margin_top = 23.0
+texture_margin_right = 23.0
+texture_margin_bottom = 23.0

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ds62lwucfgpnr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qe1ow"]
+font_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
+
+[node name="RoomCodeLabel" type="Label" unique_id=856621469]
+
+[node name="RoomCodeLabel" type="Label" parent="." unique_id=1009254222]
+layout_mode = 0
+offset_left = 1843.0
+offset_right = 1920.0
+offset_bottom = 29.0
+text = "123456"
+label_settings = SubResource("LabelSettings_qe1ow")
+horizontal_alignment = 1
+vertical_alignment = 1

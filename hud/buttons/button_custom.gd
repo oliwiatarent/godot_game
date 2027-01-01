@@ -1,10 +1,10 @@
 @tool
 extends TextureButton
-class_name CloseButton
+class_name ButtonCustom
 
 const COLOR_NORMAL = Color(1.0, 1.0, 1.0, 1.0)
 const COLOR_HOVER = Color(1.25, 1.25, 1.25, 1.0)
-const COLOR_is_button_pressed = Color(0.8, 0.8, 0.8, 1.0)
+const COLOR_PRESSED = Color(0.8, 0.8, 0.8, 1.0)
 
 var is_button_hovered = false
 var is_button_pressed = false
@@ -40,8 +40,13 @@ func _on_button_up() -> void:
 
 func update_visual_state() -> void:
 	if is_button_pressed:
-		self_modulate = COLOR_is_button_pressed
+		self_modulate = COLOR_PRESSED
 	elif is_button_hovered:
 		self_modulate = COLOR_HOVER
 	else:
 		self_modulate = COLOR_NORMAL
+
+
+func set_pressed_visual(_pressed: bool) -> void:
+	is_button_pressed = _pressed
+	update_visual_state()

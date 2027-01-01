@@ -43,7 +43,7 @@ func _update_ui_state() -> void:
 			resolution_option_button.selected = i
 			break
 	
-	fullscreen_check_box.button_pressed = is_fullscreen
+	fullscreen_check_box.set_pressed_no_signal(is_fullscreen)
 	resolution_option_button.disabled = is_fullscreen
 
 

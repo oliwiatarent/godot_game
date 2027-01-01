@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfcfv0f4jkgiy" path="res://riddles/letter_lock_riddle/sam/sam_letter_lock_riddle.gd" id="1_6ly3j"]
 [ext_resource type="Shader" uid="uid://5oiy41tbnq47" path="res://shaders/blur.gdshader" id="2_8ec25"]
 [ext_resource type="Texture2D" uid="uid://bbg0a77x2wf08" path="res://assets/rooms/Sam_room_2/obj_sam_letter_lock_closeup.png" id="3_7f00p"]
-[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/interactive_button.tscn" id="4_wy1u8"]
+[ext_resource type="PackedScene" uid="uid://pbq4ftl70xx5" path="res://hud/buttons/button_custom.tscn" id="4_wy1u8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vcq77"]
 shader = ExtResource("2_8ec25")
@@ -64,7 +64,7 @@ offset_bottom = 893.0
 theme_override_constants/separation = 50
 
 [node name="CloseButton" parent="." unique_id=1662553915 instance=ExtResource("4_wy1u8")]
-offset_left = 1743.0
-offset_top = 171.0
-offset_right = 1813.0
-offset_bottom = 241.0
+offset_left = 1730.0
+offset_top = 190.0
+offset_right = 1800.0
+offset_bottom = 260.0

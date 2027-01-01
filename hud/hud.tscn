@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dk41hq1mkqp0m" path="res://hud/activity_feed/activity_feed.tscn" id="5_svhta"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yv7nh"]
+font_size = 22
 font_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=37407074]
@@ -37,4 +38,3 @@ layer = 10
 [node name="DrawingBoard" parent="." unique_id=665837428 instance=ExtResource("2_318vg")]
 
 [node name="VoiceChat" parent="." unique_id=2024313841 instance=ExtResource("3_318vg")]
-mouse_force_pass_scroll_events = false
